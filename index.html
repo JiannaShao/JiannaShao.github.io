@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="site-loader.css?v=16">
   <script src="site-loader.js?v=1"></script>
   <link rel="stylesheet" href="site-fonts.css?v=4">
-  <link rel="stylesheet" href="site-theme.css?v=28">
+  <link rel="stylesheet" href="site-theme.css?v=30">
 </head>
 <body>
 <div id="site-loader" class="site-loader" role="status" aria-label="Loading">
@@ -155,27 +155,37 @@
           <p class="eyebrow">Experience</p>
           <h2>Resume + CV</h2>
         </div>
-<div class="resume-folders">
-          <div class="resume-folder">
-            <button class="resume-preview-button resume-inline-open resume-peek" id="resume-preview-button" type="button" data-pdf="Resume.pdf" data-preview="Resume-preview.jpg" aria-label="Open my résumé">
-              <span class="resume-peek-stage" aria-hidden="true">
-                <span class="resume-peek-back"></span>
-                <span class="resume-peek-sheet"><img src="Resume-preview.jpg" alt="" width="520" height="673" decoding="async"></span>
-                <span class="resume-peek-pocket"></span>
-              </span>
-              <span class="resume-peek-side"><span class="resume-folder-label">Resume</span><span class="resume-peek-cta"><span class="resume-peek-arrow" aria-hidden="true">←</span> Click to view</span></span>
+<div class="doc-grid">
+          <article class="doc-card">
+            <button class="doc-sheet doc-open" type="button" id="resume-preview-button" data-pdf="Resume.pdf" data-preview="Resume-preview.jpg?v=2" aria-label="Open my résumé">
+              <img src="Resume-preview.jpg?v=2" alt="" width="1040" height="1346" loading="lazy" decoding="async">
+              <span class="doc-zoom" aria-hidden="true">View full page</span>
             </button>
-          </div>
-          <div class="resume-folder">
-            <button class="resume-preview-button resume-inline-open resume-peek" id="cv-preview-button" type="button" data-pdf="CV.pdf" data-preview="CV-preview.jpg" aria-label="Open my research CV">
-              <span class="resume-peek-stage" aria-hidden="true">
-                <span class="resume-peek-back"></span>
-                <span class="resume-peek-sheet"><img src="CV-preview.jpg" alt="" width="520" height="673" decoding="async"></span>
-                <span class="resume-peek-pocket"></span>
-              </span>
-              <span class="resume-peek-side"><span class="resume-folder-label">Research CV</span><span class="resume-peek-cta"><span class="resume-peek-arrow" aria-hidden="true">←</span> Click to view</span></span>
+            <div class="doc-info">
+              <p class="doc-kind">Résumé · 1 page</p>
+              <h3>Resume</h3>
+              <p class="doc-desc">Design, research and work experience at a glance.</p>
+              <div class="doc-actions">
+                <button class="doc-btn doc-open" type="button" data-pdf="Resume.pdf" data-preview="Resume-preview.jpg?v=2" aria-label="View my résumé">View</button>
+                <a class="doc-btn doc-btn-ghost" href="Resume.pdf" download="Jianna-Shao-Resume.pdf">Download PDF</a>
+              </div>
+            </div>
+          </article>
+          <article class="doc-card">
+            <button class="doc-sheet doc-open" type="button" id="cv-preview-button" data-pdf="CV.pdf" data-preview="CV-preview.jpg?v=2" aria-label="Open my research CV">
+              <img src="CV-preview.jpg?v=2" alt="" width="1040" height="1346" loading="lazy" decoding="async">
+              <span class="doc-zoom" aria-hidden="true">View full page</span>
             </button>
-          </div>
+            <div class="doc-info">
+              <p class="doc-kind">Research CV · 1 page</p>
+              <h3>Research CV</h3>
+              <p class="doc-desc">Labs, methods, publications and presentations.</p>
+              <div class="doc-actions">
+                <button class="doc-btn doc-open" type="button" data-pdf="CV.pdf" data-preview="CV-preview.jpg?v=2" aria-label="View my research CV">View</button>
+                <a class="doc-btn doc-btn-ghost" href="CV.pdf" download="Jianna-Shao-CV.pdf">Download PDF</a>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
 
@@ -193,7 +203,7 @@
   </main>
 
   <footer><div class="content"><span>Jianna Shao</span><span>© 2026</span></div></footer>
-  <script src="script.js?v=151"></script>
+  <script src="script.js?v=152"></script>
   <script src="site-chrome.js?v=4"></script>
 </body>
 </html>

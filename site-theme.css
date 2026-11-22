@@ -376,3 +376,122 @@ html body .resume-section .resume-folders{ max-width:100%; box-sizing:border-box
   html body .resume-section .resume-folders #cv-preview-button .resume-peek-side{ align-items:flex-start !important; }
   html body .resume-section .resume-folders .resume-folder:last-child{ align-self:flex-start !important; }
 }
+
+/* =========================================================
+   RESUME + CV — two document cards: a tilted page preview
+   (top of the page, fading out) beside its title and actions
+   ========================================================= */
+html body .resume-section .resume-heading-row{
+  display:block !important;
+}
+html body .resume-section .resume-heading-row > div:first-child{ margin-bottom:clamp(24px, 3vw, 40px); }
+html body .doc-grid{
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:clamp(16px, 2.4vw, 32px);
+}
+html body .doc-card{
+  display:grid;
+  grid-template-columns:minmax(0, 1.05fr) minmax(0, 1fr);
+  gap:clamp(18px, 2.4vw, 32px);
+  align-items:center;
+  background:#F9FCFB;
+  padding:clamp(20px, 2.6vw, 36px);
+  overflow:hidden;
+}
+html body .doc-sheet{
+  position:relative;
+  display:block;
+  width:100%;
+  aspect-ratio:1 / 1.02;          /* shows roughly the top 80% of the page */
+  padding:0;
+  border:0;
+  background:none;
+  cursor:zoom-in;
+  overflow:visible;
+}
+html body .doc-sheet img{
+  position:absolute;
+  inset:0 0 auto 0;
+  width:100%;
+  height:auto;
+  background:#fff;
+  box-shadow:0 1px 2px rgba(24,35,53,.12), 0 18px 40px -18px rgba(24,35,53,.45);
+  transform:rotate(-2.5deg) translateY(4px);
+  transform-origin:50% 0;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease;
+  -webkit-mask-image:linear-gradient(#000 62%, transparent 96%);
+          mask-image:linear-gradient(#000 62%, transparent 96%);
+}
+html body .doc-card:nth-child(2) .doc-sheet img{ transform:rotate(2deg) translateY(4px); }
+html body .doc-zoom{
+  position:absolute;
+  left:50%; bottom:12%;
+  transform:translate(-50%, 6px);
+  padding:8px 14px;
+  background:#182335;
+  color:#F9FCFB;
+  font-family:var(--t-cond);
+  font-size:13px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  opacity:0;
+  transition:opacity .25s ease, transform .25s ease;
+  pointer-events:none;
+  white-space:nowrap;
+}
+@media (hover:hover) and (pointer:fine){
+  html body .doc-sheet:hover img,
+  html body .doc-card:nth-child(2) .doc-sheet:hover img{
+    transform:rotate(0) translateY(-6px) scale(1.02);
+    box-shadow:0 1px 2px rgba(24,35,53,.12), 0 28px 50px -18px rgba(24,35,53,.5);
+  }
+  html body .doc-sheet:hover .doc-zoom{ opacity:1; transform:translate(-50%, 0); }
+}
+html body .doc-sheet:focus-visible{ outline:3px solid #FFB29C; outline-offset:6px; }
+html body .doc-info .doc-kind{
+  margin:0 0 8px;
+  font-family:var(--t-cond);
+  font-size:13px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:#C4593C;
+}
+html body .doc-info h3{
+  margin:0 0 10px;
+  font-size:clamp(26px, 2.4vw, 34px);
+  color:#182335 !important;
+}
+html body .doc-info .doc-desc{
+  margin:0 0 20px;
+  color:var(--t-muted);
+  font-size:15px;
+  line-height:1.6;
+}
+html body .doc-actions{ display:flex; flex-wrap:wrap; gap:10px; }
+html body .doc-btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  min-height:42px; padding:0 18px;
+  border:2px solid #FFB29C;
+  background:#FFB29C; color:#182335;
+  font-family:var(--t-cond); font-weight:500; font-size:15px;
+  letter-spacing:.06em; text-transform:uppercase;
+  text-decoration:none; cursor:pointer;
+  transition:background .2s ease, color .2s ease, border-color .2s ease;
+}
+html body .doc-btn-ghost{ background:transparent; border-color:#182335; }
+@media (hover:hover) and (pointer:fine){
+  html body .doc-btn:hover{ background:#182335; border-color:#182335; color:#F9FCFB; }
+}
+/* narrower windows: one card per row, then stacked inside on phones */
+@media (max-width:1100px){
+  html body .doc-grid{ grid-template-columns:minmax(0, 1fr); }
+  html body .doc-card{ grid-template-columns:minmax(0, 260px) minmax(0, 1fr); }
+}
+@media (max-width:560px){
+  html body .doc-card{ grid-template-columns:minmax(0, 1fr); padding:18px 16px 22px; }
+  html body .doc-sheet{ width:78%; margin:4px auto 0; }
+}
+/* the page preview stays inside its box (it was spilling under the text on phones) */
+html body .doc-sheet{ overflow:hidden; padding:14px 16px 0; box-sizing:border-box; }
+html body .doc-sheet img{ position:relative; inset:auto; display:block; }

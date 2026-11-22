@@ -87,7 +87,7 @@
      the sharp PDF render replaces it once pdf.js has the document. If
      the library can't load, the click opens the PDF itself instead. */
   const resumeCanvasZoom = document.getElementById('resume-canvas-zoom');
-  const docButtons = [...document.querySelectorAll('.resume-peek[data-pdf]')];
+  const docButtons = [...document.querySelectorAll('.doc-open[data-pdf], .resume-peek[data-pdf]')];
   const resumeLightbox = document.getElementById('resume-lightbox');
   const resumeClose = document.getElementById('resume-lightbox-close');
 
