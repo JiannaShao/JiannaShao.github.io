@@ -13,7 +13,7 @@
   var root = document.documentElement;
   root.classList.add('site-loading');
 
-  var MIN_SHOW = 1000;     // ms; avoids a flash when everything is cached
+  var MIN_SHOW = 1100;     // ms; avoids a flash when everything is cached
   var MAX_WAIT = 15000;    // ms; never trap a visitor behind the loader
   var start = Date.now();
 

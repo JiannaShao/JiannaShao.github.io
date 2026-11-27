@@ -7,9 +7,9 @@
 :root{
   --chrome-rail: 58px;
   --chrome-open: 200px;
-  --chrome-bg: #182335;
+  --chrome-bg: #1E2C43;
   --chrome-ink: #F9FCFB;
-  --chrome-navy: #182335;
+  --chrome-navy: #1E2C43;
   --chrome-snake-w: 28px;   /* narrower (was 39px) */
   --chrome-snake-inset: 12px;
 }
@@ -250,7 +250,7 @@ html body #snake-path{
   vector-effect: non-scaling-stroke !important;
 }
 html body #snake-ghost{
-  stroke:rgba(24,35,53,.18) !important;
+  stroke:rgba(30,44,67,.18) !important;
   opacity: 1 !important;
 }
 html body #snake-path{
@@ -530,7 +530,7 @@ html body .side-submenu{ gap: 16px !important; }
 }
 
 /* Palette accents (red) shared across pages */
-:root{ --pal-red:#e15546; --pal-wine:#c8473a; --pal-teal:#c8473a; --pal-deep:#24324a; --pal-ink:#182335; }
+:root{ --pal-red:#e15546; --pal-wine:#c8473a; --pal-teal:#c8473a; --pal-deep:#24324a; --pal-ink:#1E2C43; }
 
 /* =========================================================
    Hover nudge without moving the hit area. Shifting the whole

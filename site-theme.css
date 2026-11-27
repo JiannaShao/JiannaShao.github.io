@@ -1,33 +1,33 @@
 /* =========================================================
    SITE THEME — Miami Nights palette: light grey #ECEDEE page, white #F9FCFB
-   cards, navy #182335 ink + sidebar, salmon #FFB29C buttons +
-   brush, pink #FFCFD2 text highlights only; navy #182335 sidebar + scroller.
+   cards, navy #1E2C43 ink + sidebar, salmon #F8BCAB buttons +
+   brush, pink #FFCFD2 text highlights only; navy #1E2C43 sidebar + scroller.
    ========================================================= */
 :root{
   --t-page:#ECEDEE;
   --t-card:#F9FCFB;
   --t-soft:#FFFFFF;
   --t-fill:#d9dbde;
-  --t-ink:#182335;
+  --t-ink:#1E2C43;
   --t-muted:#4a5468;
   --t-label:#C4593C;
-  --t-line:rgba(24,35,53,.16);
-  --t-stone:#FFB29C;
+  --t-line:rgba(30,44,67,.16);
+  --t-stone:#F8BCAB;
   --t-red:#D96A4C;
   color-scheme:light;
 }
 html, body{ background:var(--t-page) !important; color:var(--t-ink); }
-::selection{ background:#FFCFD2; color:#182335; }
+::selection{ background:#FFCFD2; color:#1E2C43; }
 
 /* sidebar */
-:root{ --chrome-bg:#182335; --chrome-ink:#F9FCFB; }
+:root{ --chrome-bg:#1E2C43; --chrome-ink:#F9FCFB; }
 
 /* props that are paper stay paper */
 html body .ad-s-top{ background:#fbfbf8 !important; }
 html body .ad-s-front{ background:repeating-linear-gradient(#fdfdfb 0 2px, #d8d7d0 2px 3px) !important; }
 html body .ad-s-side{ background:repeating-linear-gradient(#f4f3ee 0 2px, #cfcec6 2px 3px) !important; }
 /* fridge note cards keep dark ink on cream paper */
-html body .sp-magnet-text{ color:#182335 !important; }
+html body .sp-magnet-text{ color:#1E2C43 !important; }
 html body .sp-magnet-text p:not(.small-label){ color:#3a4150 !important; }
 html body .sp-magnet-text .small-label{ color:#C4593C !important; }
 
@@ -73,8 +73,8 @@ html body .back-to-top{ display:inline-flex; padding:10px 18px; }
     box-shadow:none !important;
   }
 }
-html body .contact-action.is-copied{ background:#FFB29C !important; border-color:#FFB29C !important; color:#182335 !important; }
-html body .gx-nav{ border-radius:0; border-color:#182335; background:#D96A4C; }
+html body .contact-action.is-copied{ background:#F8BCAB !important; border-color:#F8BCAB !important; color:#1E2C43 !important; }
+html body .gx-nav{ border-radius:0; border-color:#1E2C43; background:#D96A4C; }
 html body .gx-dot{ border-radius:0; }
 
 /* labels and small caps in a condensed face */
@@ -146,7 +146,7 @@ html body .art-grid-item, html body .art-grid img{
    CARDS ARE WHITE — not another shade of dark blue.
    Inside them the ink flips back to Egyptian blue.
    ========================================================= */
-:root{ --t-card:#F9FCFB; --t-soft:#FFFFFF; --t-line-rgb:24,35,53; }
+:root{ --t-card:#F9FCFB; --t-soft:#FFFFFF; --t-line-rgb:30,44,67; }
 html body .ad-prop,
 html body .ad-prop-media,
 html body .ad-stage .ad-props,
@@ -187,10 +187,10 @@ html body .sketchy-text-panel,
 html body .ss-text,
 html body .static-asset-card,
 html body .sp-takeaway{
-  --t-ink:#182335;
+  --t-ink:#1E2C43;
   --t-muted:#4a5468;
   --t-label:#C4593C;
-  --t-line-rgb:24,35,53;
+  --t-line-rgb:30,44,67;
   color:var(--t-ink);
 }
 
@@ -207,8 +207,8 @@ html body .contact-section{ background:transparent !important; }
 
 /* salmon for secondary accents */
 html body .work-meta b{ color:#D96A4C !important; }
-html body .gx-dot.is-on, html body .gx-dot.is-on:hover{ background:#FFB29C; }
-html body .ad-thumb.is-on{ outline-color:#FFB29C; }
+html body .gx-dot.is-on, html body .gx-dot.is-on:hover{ background:#F8BCAB; }
+html body .ad-thumb.is-on{ outline-color:#F8BCAB; }
 html body .contact-links a span{ color:#D96A4C !important; }
 html body .project-number{ color:#C4593C !important; }
 html body footer{ background:transparent !important; color:var(--t-muted) !important; }
@@ -216,18 +216,18 @@ html body footer{ background:transparent !important; color:var(--t-muted) !impor
 /* =========================================================
    Red sidebar, pink brush + section headings, cream page titles
    ========================================================= */
-:root{ --chrome-bg:#182335; --chrome-ink:#F9FCFB; }
-html body #snake-ghost{ stroke:rgba(24,35,53,.18) !important; }
-html body h2{ color:#182335 !important; }
+:root{ --chrome-bg:#1E2C43; --chrome-ink:#F9FCFB; }
+html body #snake-ghost{ stroke:rgba(30,44,67,.18) !important; }
+html body h2{ color:#1E2C43 !important; }
 html body .work-meta b{ color:#D96A4C !important; }
 html body .dx .dx-title,
 html body .rx .rx-title,
 html body h1.ap-title,
-html body .project-hero h1{ color:#182335 !important; }
+html body .project-hero h1{ color:#1E2C43 !important; }
 /* name on the pink brush */
 html body .hero-name .hero-name-jianna{ color:#F9FCFB !important; }
 html body .hero-name .teal-accent,
-html body .hero-name .hero-name-shao{ color:#182335 !important; }
+html body .hero-name .hero-name-shao{ color:#1E2C43 !important; }
 
 /* =========================================================
    BRIGHTER — cream panels behind sections, images and text.
@@ -249,10 +249,10 @@ html body .rx-present,
 html body .rx-outputs,
 html body main.portfolio{
   background:#F9FCFB !important;
-  --t-ink:#182335;
+  --t-ink:#1E2C43;
   --t-muted:#4a5468;
   --t-label:#C4593C;
-  --t-line-rgb:24,35,53;
+  --t-line-rgb:30,44,67;
   --t-card:#F2F3F4;
   --t-soft:#F7F8F9;
   color:var(--t-ink);
@@ -262,7 +262,7 @@ html body main.portfolio{
 html body .t-panel h2, html body .t-panel h3,
 html body .work-card h3,
 html body .dx-step h2, html body .dx-step h3,
-html body .rx-present h2, html body .rx-outputs h3{ color:#182335 !important; }
+html body .rx-present h2, html body .rx-outputs h3{ color:#1E2C43 !important; }
 html body .t-panel p, html body .work-card p,
 html body .dx-step p, html body .rx-body-wide p, html body .rx-setup p,
 html body .rx-present p, html body .rx-outputs p,
@@ -290,18 +290,18 @@ html body .project-end-links a{
   }
 }
 html body .contact-links a span{ color:#C4593C !important; }
-html body .contact-links a b{ color:#182335 !important; }
+html body .contact-links a b{ color:#1E2C43 !important; }
 html body .resume-folder-label{ color:#C4593C !important; }
 html body .resume-section .resume-folders{ padding:28px 24px !important; gap:28px 40px; flex-shrink:1; }
 
 /* Lily palette touch-ups */
-html body .hero-postcard-hint{ color:#182335 !important; }
+html body .hero-postcard-hint{ color:#1E2C43 !important; }
 html body .section .eyebrow, html body .eyebrow{ color:#D96A4C !important; }
 html body .section-heading,
 html body .project-hero hr,
-html body .section-heading + *{ border-color:rgba(255,178,156,.6) !important; }
-html body .work-result::before{ border-color:#FFB29C !important; }
-html body .resume-lightbox{ background:rgba(24,35,53,.82) !important; }
+html body .section-heading + *{ border-color:rgba(248,188,171,.6) !important; }
+html body .work-result::before{ border-color:#F8BCAB !important; }
+html body .resume-lightbox{ background:rgba(30,44,67,.82) !important; }
 
 /* Miami Nights buttons: salmon with deep-teal text, teal on hover */
 html body .work-card .explore-btn,
@@ -310,9 +310,9 @@ html body .resume-peek-cta,
 html body .back-to-top,
 html body .mobile-notice-primary,
 html body .project-end-links a{
-  background:#FFB29C !important;
-  border-color:#FFB29C !important;
-  color:#182335 !important;
+  background:#F8BCAB !important;
+  border-color:#F8BCAB !important;
+  color:#1E2C43 !important;
 }
 @media (hover:hover) and (pointer:fine){
   html body .work-card .explore-btn:hover,
@@ -320,16 +320,16 @@ html body .project-end-links a{
   html body .resume-peek:hover .resume-peek-cta,
   html body .back-to-top:hover,
   html body .project-end-links a:hover{
-    background:#182335 !important;
-    border-color:#182335 !important;
+    background:#1E2C43 !important;
+    border-color:#1E2C43 !important;
     color:#F9FCFB !important;
   }
 }
-html body .gx-nav{ background:#FFB29C; border-color:#182335; }
+html body .gx-nav{ background:#F8BCAB; border-color:#1E2C43; }
 
 /* Library Work carousel arrows: round, no ring */
-html body .gx-nav{ border-radius:50% !important; border:0 !important; background:#FFB29C !important; color:#182335 !important; box-shadow:0 6px 16px -6px rgba(24,35,53,.35) !important; }
-html body .gx-nav:hover{ background:#182335 !important; color:#F9FCFB !important; }
+html body .gx-nav{ border-radius:50% !important; border:0 !important; background:#F8BCAB !important; color:#1E2C43 !important; box-shadow:0 6px 16px -6px rgba(30,44,67,.35) !important; }
+html body .gx-nav:hover{ background:#1E2C43 !important; color:#F9FCFB !important; }
 
 /* =========================================================
    MOBILE FIT — cards never run past the right edge
@@ -416,7 +416,7 @@ html body .doc-sheet img{
   width:100%;
   height:auto;
   background:#fff;
-  box-shadow:0 1px 2px rgba(24,35,53,.12), 0 18px 40px -18px rgba(24,35,53,.45);
+  box-shadow:0 1px 2px rgba(30,44,67,.12), 0 18px 40px -18px rgba(30,44,67,.45);
   transform:rotate(-2.5deg) translateY(4px);
   transform-origin:50% 0;
   transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease;
@@ -429,7 +429,7 @@ html body .doc-zoom{
   left:50%; bottom:12%;
   transform:translate(-50%, 6px);
   padding:8px 14px;
-  background:#182335;
+  background:#1E2C43;
   color:#F9FCFB;
   font-family:var(--t-cond);
   font-size:13px;
@@ -444,11 +444,11 @@ html body .doc-zoom{
   html body .doc-sheet:hover img,
   html body .doc-card:nth-child(2) .doc-sheet:hover img{
     transform:rotate(0) translateY(-6px) scale(1.02);
-    box-shadow:0 1px 2px rgba(24,35,53,.12), 0 28px 50px -18px rgba(24,35,53,.5);
+    box-shadow:0 1px 2px rgba(30,44,67,.12), 0 28px 50px -18px rgba(30,44,67,.5);
   }
   html body .doc-sheet:hover .doc-zoom{ opacity:1; transform:translate(-50%, 0); }
 }
-html body .doc-sheet:focus-visible{ outline:3px solid #FFB29C; outline-offset:6px; }
+html body .doc-sheet:focus-visible{ outline:3px solid #F8BCAB; outline-offset:6px; }
 html body .doc-info .doc-kind{
   margin:0 0 8px;
   font-family:var(--t-cond);
@@ -460,7 +460,7 @@ html body .doc-info .doc-kind{
 html body .doc-info h3{
   margin:0 0 10px;
   font-size:clamp(26px, 2.4vw, 34px);
-  color:#182335 !important;
+  color:#1E2C43 !important;
 }
 html body .doc-info .doc-desc{
   margin:0 0 20px;
@@ -472,16 +472,16 @@ html body .doc-actions{ display:flex; flex-wrap:wrap; gap:10px; }
 html body .doc-btn{
   display:inline-flex; align-items:center; justify-content:center;
   min-height:42px; padding:0 18px;
-  border:2px solid #FFB29C;
-  background:#FFB29C; color:#182335;
+  border:2px solid #F8BCAB;
+  background:#F8BCAB; color:#1E2C43;
   font-family:var(--t-cond); font-weight:500; font-size:15px;
   letter-spacing:.06em; text-transform:uppercase;
   text-decoration:none; cursor:pointer;
   transition:background .2s ease, color .2s ease, border-color .2s ease;
 }
-html body .doc-btn-ghost{ background:transparent; border-color:#182335; }
+html body .doc-btn-ghost{ background:transparent; border-color:#1E2C43; }
 @media (hover:hover) and (pointer:fine){
-  html body .doc-btn:hover{ background:#182335; border-color:#182335; color:#F9FCFB; }
+  html body .doc-btn:hover{ background:#1E2C43; border-color:#1E2C43; color:#F9FCFB; }
 }
 /* narrower windows: one card per row, then stacked inside on phones */
 @media (max-width:1100px){

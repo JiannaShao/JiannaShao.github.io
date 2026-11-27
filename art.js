@@ -589,10 +589,10 @@ const bench = {
     g.fillStyle = "rgba(0,0,0,.18)";
     g.beginPath(); g.roundRect(30, 38, 196, 196, 46); g.fill();
     g.fillStyle = "#fafafa";
-    g.strokeStyle = "#182335";
+    g.strokeStyle = "#1E2C43";
     g.lineWidth = 10;
     g.beginPath(); g.roundRect(28, 24, 196, 196, 46); g.fill(); g.stroke();
-    g.fillStyle = "#182335";
+    g.fillStyle = "#1E2C43";
     g.font = "700 128px 'Work Sans', Arial, sans-serif";
     g.textAlign = "center";
     g.textBaseline = "middle";

@@ -631,7 +631,7 @@ footer a:hover {
 :root{
     --turquoise:#c8473a !important;
     --turquoise-light:#e8ebea !important;
-    --black:#182335 !important;
+    --black:#1E2C43 !important;
 }
 
 /* Make all text approximately 6px larger than the original design */
@@ -789,7 +789,7 @@ footer a{
 ===================================================== */
 
 :root{
-    --navy:#182335;
+    --navy:#1E2C43;
     --navy2:#24324a;
     --muted:#667080;
     --line:#d9ddda;

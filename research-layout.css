@@ -4,10 +4,10 @@
    between a heading column and a text/image column.
    ========================================================= */
 :root{
-  --rx-navy:#182335;
+  --rx-navy:#1E2C43;
   --rx-ink:#24324a;
   --rx-muted:#5f6b74;
-  --rx-line:rgba(24,35,53,.14);
+  --rx-line:rgba(30,44,67,.14);
   --rx-soft:#eef1f0;
   --rx-arc:#3fd8e8;        /* azure weld arc */
   --rx-arc-hot:#e9fdff;
