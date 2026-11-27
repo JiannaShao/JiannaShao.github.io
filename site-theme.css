@@ -559,3 +559,5 @@ html body .now-roles li span{
 html body .now-roles{ background:#FFFFFF; border:2px solid #F8BCAB; align-items:center; }
 html body .now-roles ul{ align-items:center; }
 html body .now-roles li{ justify-content:center; align-self:stretch; border-left-color:#F8BCAB; }
+html body .gx-merch{ background:#F9FCFB; padding:clamp(18px, 2.6vw, 32px); }
+@media (max-width:700px){ html body .gx-merch{ padding:18px 16px; } }
