@@ -273,3 +273,6 @@ html[data-theme="dark"] body .gx-merch{ background:#364959 !important; }
 html[data-theme="dark"] body .gx-merch-label{ color:#F8BCAB !important; }
 html[data-theme="dark"] body .art-fair{ background:#364959 !important; }
 html[data-theme="dark"] body .art-fair-label{ color:#F8BCAB !important; }
+html[data-theme="dark"] body .rx-rollouts{ background:#364959 !important; }
+html[data-theme="dark"] body .rx-roll figcaption b{ color:#F8BCAB !important; }
+html[data-theme="dark"] body .rx-stack-hint{ color:#C3CBD3 !important; }

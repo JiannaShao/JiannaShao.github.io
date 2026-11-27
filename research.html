@@ -24,13 +24,13 @@
   <meta name="twitter:card" content="summary_large_image">
 
     <link rel="stylesheet" href="research.css?v=11">
-    <link rel="stylesheet" href="research-layout.css?v=16">
+    <link rel="stylesheet" href="research-layout.css?v=18">
   <link rel="stylesheet" href="site-chrome.css?v=21">
   <link rel="stylesheet" href="site-loader.css?v=20">
   <script src="site-loader.js?v=4"></script>
   <link rel="stylesheet" href="site-fonts.css?v=4">
-  <link rel="stylesheet" href="site-theme.css?v=34">
-  <link rel="stylesheet" href="site-dark.css?v=11">
+  <link rel="stylesheet" href="site-theme.css?v=35">
+  <link rel="stylesheet" href="site-dark.css?v=12">
 </head>
 
 
@@ -143,9 +143,15 @@
                 <h2>Programming the path and welding the samples.</h2>
             </div>
             <div class="rx-setup">
-                <figure class="rx-figure rx-figure-diagram">
-                    <img src="web/ResarchImages/Setup.jpg?v=2" alt="The robotic welding cell used for the experiments" width="2000" height="1579" loading="lazy" decoding="async">
-                </figure>
+                <div class="rx-setup-figs">
+                    <figure class="rx-figure rx-figure-diagram">
+                        <img src="web/ResarchImages/Setup.jpg?v=2" alt="The robotic welding cell used for the experiments" width="2000" height="1579" loading="lazy" decoding="async">
+                    </figure>
+                    <figure class="rx-figure rx-figure-diagram">
+                        <img src="web/ResarchImages/grinding-polishing.jpg" alt="Sample preparation steps: grinding papers with water, polishing pads with diamond slurry on a grinder-polisher, then etching the mounted sample" width="1873" height="1500" loading="lazy" decoding="async">
+                        <figcaption>Preparing samples for microscopy: grinding with water, polishing with diamond slurry, then etching.</figcaption>
+                    </figure>
+                </div>
                 <div class="rx-setup-text">
                     <p>I program an ABB industrial robot paired with a Fronius GMAW welder in RobotStudio to deposit steel beads along curved toolpaths, across a matrix of toolpath radius, wire feed rate and travel speed.</p>
                     <p>I collected and analyzed more than 1,000 bead width measurements in MATLAB. To check them, I section samples on a waterjet cutter, mount them in acrylic, then grind, polish and etch them for optical microscopy, using the cross-sections to validate the caliper measurements and spot porosity defects.</p>
@@ -183,6 +189,10 @@
                     <img src="web/ResarchImages/PlateDiagram.jpg?v=2" alt="A welded sample plate with six numbered curves" width="2000" height="1993" loading="lazy" decoding="async">
                     <figcaption>One of the many samples that were welded and then measured. 346 curves were measured in total.</figcaption>
                 </figure>
+                <figure class="rx-figure rx-figure-span">
+                    <img src="web/ResarchImages/ampsim.jpg" alt="AMPSim thermal simulation: top-view temperature profiles of a melt pool moving along a curved toolpath" width="2400" height="1379" loading="lazy" decoding="async">
+                    <figcaption>Simulating the melt pool with the Eagar-Tsai heat source model: the temperature profile of the moving weld pool, seen from above, as it travels along a curved toolpath.</figcaption>
+                </figure>
             </div>
         </section>
 
@@ -202,9 +212,14 @@
 
         <!-- 05 SYMPOSIUM -->
         <section class="rx-section rx-split rx-present">
-            <figure class="rx-figure rx-figure-photo">
-                <img src="ResarchImages/MeNRonnie.jpg?v=2" alt="Presenting the research poster at the Wesleyan Summer Symposium" width="2000" height="1500" loading="lazy" decoding="async">
-            </figure>
+            <div class="rx-stack-wrap">
+            <div class="rx-stack" id="rx-stack" role="group" aria-label="Presentation photos. Click to see the next one.">
+                <button class="rx-card" type="button" aria-label="Next photo"><img src="web/ResarchImages/present-work2.jpg" alt="Me beside my research poster, Pointless: The Curves and the Beads Talk" width="2000" height="1500" loading="lazy" decoding="async"></button>
+                <button class="rx-card" type="button" aria-label="Next photo"><img src="web/ResarchImages/present-work1.jpg" alt="Me beside my research poster at a poster session" width="2000" height="1500" loading="lazy" decoding="async"></button>
+                <button class="rx-card" type="button" aria-label="Next photo"><img src="ResarchImages/MeNRonnie.jpg?v=2" alt="Presenting the research poster at the Wesleyan Summer Symposium" width="2000" height="1500" loading="lazy" decoding="async"></button>
+            </div>
+            <p class="rx-stack-hint" aria-hidden="true">Click the photo to flip through</p>
+            </div>
             <div class="rx-body">
                 <p class="rx-label">05 — Presentations</p>
                 <h2>Sharing the research</h2>
@@ -228,12 +243,18 @@
         ====================================================== -->
         <header class="rx-hero rx-part" id="duke">
             <p class="rx-eyebrow">Part II · Duke University · 2026</p>
-            <h2 class="rx-part-title">Teaching Robots to See and Act</h2>
+            <h2 class="rx-part-title"><span class="rx-line">Teaching Robots</span> <span class="rx-line">to See and Act</span></h2>
             <div class="rx-hero-row">
-                <p class="rx-subtitle">
-                    AI research on vision-language-action (VLA) models: robot policies that look at a scene,
-                    read an instruction and output the arm's next moves.
-                </p>
+                <div class="rx-duke-lead">
+                    <p class="rx-subtitle">
+                        AI research on vision-language-action (VLA) models: robot policies that look at a scene,
+                        read an instruction and output the arm's next moves.
+                    </p>
+                    <figure class="rx-figure rx-gmh">
+                        <img src="web/ResarchImages/gmh15.jpg" alt="The GMH15 dexterous robot hand, front and back" width="1200" height="1200" loading="lazy" decoding="async">
+                        <figcaption>The GMH15 tactile dexterous hand, the target for real-robot deployment.</figcaption>
+                    </figure>
+                </div>
                 <dl class="rx-facts">
                     <div><dt>Lab</dt><dd>Wang Lab, Duke University</dd></div>
                     <div><dt>Group</dt><dd>Autonomous Robotic Manipulation</dd></div>
@@ -264,6 +285,31 @@
                     </ul>
                 </div>
             </div>
+            <div class="rx-rollouts">
+                <div class="rx-roll-grid">
+                    <figure class="rx-roll">
+                        <video src="web/ResarchImages/rollouts/rollout1.mp4" poster="web/ResarchImages/rollouts/rollout1.jpg" preload="none" muted playsinline loop aria-label="Simulated rollout: Pick up the black bowl between the plate and the ramekin and place it on the plate"></video>
+                        <button class="rx-roll-play" type="button" aria-label="Play: Pick up the black bowl between the plate and the ramekin and place it on the plate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+                        <figcaption><b>Task 1 · episode 1</b> “Pick up the black bowl between the plate and the ramekin and place it on the plate.”</figcaption>
+                    </figure>
+                    <figure class="rx-roll">
+                        <video src="web/ResarchImages/rollouts/rollout2.mp4" poster="web/ResarchImages/rollouts/rollout2.jpg" preload="none" muted playsinline loop aria-label="Simulated rollout: Pick up the black bowl between the plate and the ramekin and place it on the plate"></video>
+                        <button class="rx-roll-play" type="button" aria-label="Play: Pick up the black bowl between the plate and the ramekin and place it on the plate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+                        <figcaption><b>Task 1 · episode 2</b> “Pick up the black bowl between the plate and the ramekin and place it on the plate.”</figcaption>
+                    </figure>
+                    <figure class="rx-roll">
+                        <video src="web/ResarchImages/rollouts/rollout3.mp4" poster="web/ResarchImages/rollouts/rollout3.jpg" preload="none" muted playsinline loop aria-label="Simulated rollout: Pick up the black bowl next to the ramekin and place it on the plate"></video>
+                        <button class="rx-roll-play" type="button" aria-label="Play: Pick up the black bowl next to the ramekin and place it on the plate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+                        <figcaption><b>Task 2 · episode 1</b> “Pick up the black bowl next to the ramekin and place it on the plate.”</figcaption>
+                    </figure>
+                    <figure class="rx-roll">
+                        <video src="web/ResarchImages/rollouts/rollout4.mp4" poster="web/ResarchImages/rollouts/rollout4.jpg" preload="none" muted playsinline loop aria-label="Simulated rollout: Pick up the black bowl next to the ramekin and place it on the plate"></video>
+                        <button class="rx-roll-play" type="button" aria-label="Play: Pick up the black bowl next to the ramekin and place it on the plate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+                        <figcaption><b>Task 2 · episode 2</b> “Pick up the black bowl next to the ramekin and place it on the plate.”</figcaption>
+                    </figure>
+                </div>
+                <p class="rx-roll-caption">These are simulations: π0.5 completing LIBERO tasks in MuJoCo, from the evaluation pipeline I built. Click a video to play it.</p>
+            </div>
         </section>
     </main>
 
@@ -284,6 +330,35 @@
   <script src="site-chrome.js?v=6"></script>
   <script src="vendor/opentype-1.3.4.min.js"></script>
   <script src="research-weld.js?v=10"></script>
+
+    <script>
+    (() => {
+      /* Sharing the research: a stack of photo cards; click to send the top one to the back */
+      const stack = document.getElementById('rx-stack');
+      if (stack) {
+        const cards = [...stack.querySelectorAll('.rx-card')];
+        let order = cards.slice();
+        const lay = () => order.forEach((c, i) => { c.style.setProperty('--i', i); c.classList.toggle('is-top', i === 0); c.tabIndex = i === 0 ? 0 : -1; });
+        lay();
+        stack.addEventListener('click', (e) => {
+          const c = e.target.closest('.rx-card');
+          if (!c || c !== order[0]) return;
+          c.classList.add('is-leaving');
+          setTimeout(() => { c.classList.remove('is-leaving'); order.push(order.shift()); lay(); }, 260);
+        });
+      }
+      /* rollout videos: click to play / pause */
+      document.querySelectorAll('.rx-roll').forEach((f) => {
+        const v = f.querySelector('video');
+        const toggle = () => {
+          if (v.paused) { v.play().catch(() => {}); f.classList.add('is-playing'); }
+          else { v.pause(); f.classList.remove('is-playing'); }
+        };
+        f.querySelector('.rx-roll-play').addEventListener('click', toggle);
+        v.addEventListener('click', toggle);
+      });
+    })();
+    </script>
 </body>
 
 </html>
