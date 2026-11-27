@@ -212,7 +212,7 @@ html body .side-nav > .theme-toggle{
   cursor:pointer;
   transition:background .2s ease, transform .3s cubic-bezier(.3,1.4,.5,1);
 }
-html[data-theme="dark"] .theme-toggle{ background:rgba(30,44,67,.12); color:#1E2C43; }
+html[data-theme="dark"] body .side-nav > .theme-toggle{ background:rgba(255,255,255,.55); color:#1E2C43; }
 .theme-toggle svg{ width:20px; height:20px; overflow:visible; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
 .theme-toggle .tt-sun, .theme-toggle .tt-moon{ transform-origin:12px 12px; transition:transform .5s cubic-bezier(.3,1.3,.5,1), opacity .25s ease; }
 .theme-toggle .tt-sun{ opacity:0; transform:rotate(-90deg) scale(.4); }
@@ -220,12 +220,13 @@ html[data-theme="dark"] .theme-toggle .tt-sun{ opacity:1; transform:none; }
 html[data-theme="dark"] .theme-toggle .tt-moon{ opacity:0; transform:rotate(90deg) scale(.4); }
 @media (hover:hover) and (pointer:fine){
   .theme-toggle:hover{ background:rgba(249,252,251,.2); transform:rotate(-12deg); }
-  html[data-theme="dark"] .theme-toggle:hover{ background:rgba(30,44,67,.2); }
+  html[data-theme="dark"] body .side-nav > .theme-toggle:hover{ background:rgba(255,255,255,.75); }
 }
 .theme-toggle:focus-visible{ outline:2px solid var(--chrome-ink); outline-offset:3px; }
 @media (max-width:800px){
   /* in the phone menu it sits beside the logo, always in view */
   html body .side-nav > .theme-toggle{ left:auto; right:22px; top:78px; bottom:auto; width:44px; height:44px; background:rgba(249,252,251,.12); }
+  html[data-theme="dark"] body .side-nav > .theme-toggle{ background:rgba(255,255,255,.55); }
 }
 
 /* =========================================================
