@@ -523,3 +523,44 @@ html body .rx .rx-body-wide p{ max-width:none; }
   .rx-card{ transform:translate(calc(var(--i, 0) * 7px), calc(var(--i, 0) * 7px)) rotate(calc(var(--i, 0) * 1.6deg)); }
   .rx-stack{ margin:6px 18px 24px 0; }
 }
+
+/* ---------- round 2 fixes ---------- */
+/* AMPSim caption spans the image */
+.rx-photos .rx-figure-span figcaption{ max-width:none; }
+/* stack hint sits a little lower */
+.rx-stack-hint{ margin-top:52px !important; }
+.rx-stack{ margin-bottom:0 !important; }
+/* GMH15: wider, shorter box, centred under the description; caption full width */
+.rx-gmh{
+  max-width:none !important;
+  width:100%;
+  margin:0 auto;
+  padding:clamp(12px, 1.6vw, 18px);
+  background:#fff;
+  box-sizing:border-box;
+}
+.rx-gmh img{ aspect-ratio:1200 / 828; object-fit:contain; border-radius:0; background:#fff; }
+.rx-gmh figcaption{ max-width:none; margin-top:10px; text-align:center; color:#4a5468; }
+@media (min-width:901px){ .rx-duke-lead{ padding-right:clamp(0px, 2vw, 24px); } }
+
+/* rollout players: button centred on the video, pause icon while playing */
+.rx-roll-media{ position:relative; }
+.rx-roll-play{ top:50% !important; }
+.rx-roll-play .i-pause{ display:none; margin-left:0; }
+.rx-roll.is-playing .rx-roll-play .i-play{ display:none; }
+.rx-roll.is-playing .rx-roll-play .i-pause{ display:block; }
+.rx-roll.is-playing .rx-roll-play{ opacity:0; }
+@media (hover:hover) and (pointer:fine){
+  .rx-roll.is-playing .rx-roll-media:hover .rx-roll-play{ opacity:.85; }
+}
+.rx-roll.is-playing .rx-roll-play:focus-visible{ opacity:1; }
+/* the closing note: centred, in a peach box */
+.rx-roll-caption{
+  max-width:760px !important;
+  margin:20px auto 0 !important;
+  padding:14px 20px;
+  box-sizing:border-box;
+  background:#F8BCAB;
+  color:#1E2C43 !important;
+  text-align:center;
+}

@@ -276,3 +276,10 @@ html[data-theme="dark"] body .art-fair-label{ color:#F8BCAB !important; }
 html[data-theme="dark"] body .rx-rollouts{ background:#364959 !important; }
 html[data-theme="dark"] body .rx-roll figcaption b{ color:#F8BCAB !important; }
 html[data-theme="dark"] body .rx-stack-hint{ color:#C3CBD3 !important; }
+/* research page, dark mode */
+html[data-theme="dark"] body .rx-roll-caption{ background:#F8BCAB !important; color:#1E2C43 !important; }
+html[data-theme="dark"] body .rx-gmh{ background:#fff !important; }
+html[data-theme="dark"] body .rx-gmh figcaption{ color:#4a5468 !important; }
+html[data-theme="dark"] body .rx-figure-diagram img{ background:#fff; border-color:rgba(243,239,232,.16); }
+html[data-theme="dark"] body .rx-card{ box-shadow:0 1px 2px rgba(0,0,0,.3), 0 18px 36px -18px rgba(0,0,0,.7); }
+html[data-theme="dark"] body .rx-roll figcaption{ color:#C3CBD3 !important; }
