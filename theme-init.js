@@ -1,10 +1,7 @@
 /* Sets the colour theme before the page paints (no flash).
-   Visitor's saved choice wins; otherwise follow the device. */
+   Light by default; a visitor's saved choice from the toggle wins. */
 (function () {
   var t = null;
   try { t = localStorage.getItem('theme'); } catch (e) {}
-  if (t !== 'dark' && t !== 'light') {
-    t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  }
-  document.documentElement.setAttribute('data-theme', t);
+  document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
 })();

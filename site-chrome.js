@@ -348,13 +348,5 @@
       vt.finished.finally(() => { curl.remove(); busy = false; });
     });
 
-    // follow the device setting live, unless the visitor picked one
-    const mq = window.matchMedia('(prefers-color-scheme: dark)');
-    const onChange = (e) => {
-      let saved = null;
-      try { saved = localStorage.getItem('theme'); } catch (err) {}
-      if (!saved) { root.setAttribute('data-theme', e.matches ? 'dark' : 'light'); label(); }
-    };
-    if (mq.addEventListener) mq.addEventListener('change', onChange);
   })();
 })();
