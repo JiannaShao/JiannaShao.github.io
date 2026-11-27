@@ -286,4 +286,75 @@
     // Page height changes as images load — keep progress accurate.
     if ('ResizeObserver' in window) new ResizeObserver(updateSnake).observe(document.body);
   }
+
+  /* ---------------- THEME TOGGLE (bottom of the sidebar) ---------------- */
+  (function () {
+    const nav = document.getElementById('side-nav');
+    if (!nav) return;
+    const root = document.documentElement;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'theme-toggle';
+    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+      '<g class="tt-moon"><path d="M20 14.6A8 8 0 0 1 9.4 4a8 8 0 1 0 10.6 10.6z"/></g>' +
+      '<g class="tt-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g>' +
+      '</svg>';
+    const label = () => {
+      const dark = root.getAttribute('data-theme') === 'dark';
+      btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      btn.setAttribute('aria-pressed', String(dark));
+    };
+    label();
+    nav.appendChild(btn);
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const apply = (t) => {
+      root.setAttribute('data-theme', t);
+      try { localStorage.setItem('theme', t); } catch (e) {}
+      label();
+      window.dispatchEvent(new CustomEvent('site:theme', { detail: t }));
+    };
+    let busy = false;
+    btn.addEventListener('click', () => {
+      if (busy) return;
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      if (!document.startViewTransition) {
+        root.classList.add('theme-fading');
+        apply(next);
+        setTimeout(() => root.classList.remove('theme-fading'), 400);
+        return;
+      }
+      if (reduce.matches) { document.startViewTransition(() => apply(next)); return; }
+      busy = true;
+      const W = innerWidth, H = innerHeight, D = W + H + 80;
+      const curl = document.createElement('div');
+      curl.className = 'tab-curl';
+      curl.innerHTML = '<i></i>';
+      const vt = document.startViewTransition(() => { apply(next); document.body.appendChild(curl); });
+      vt.ready.then(() => {
+        const opts = { duration: 950, easing: 'cubic-bezier(.65,.05,.25,1)', fill: 'both' };
+        // the new theme is a triangle growing out of the bottom-left corner
+        root.animate({ clipPath: [
+          'polygon(0px ' + H + 'px, 0px ' + H + 'px, 0px ' + H + 'px)',
+          'polygon(0px ' + H + 'px, 0px ' + (H - D) + 'px, ' + D + 'px ' + H + 'px)'
+        ] }, Object.assign({ pseudoElement: '::view-transition-new(root)' }, opts));
+        // the curled edge rides along the peel line
+        const k = Math.SQRT1_2;
+        curl.firstChild.animate({ transform: [
+          'rotate(45deg) translateY(0px)',
+          'rotate(45deg) translateY(' + (-D * k) + 'px)'
+        ] }, opts);
+      }).catch(() => {});
+      vt.finished.finally(() => { curl.remove(); busy = false; });
+    });
+
+    // follow the device setting live, unless the visitor picked one
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = (e) => {
+      let saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (err) {}
+      if (!saved) { root.setAttribute('data-theme', e.matches ? 'dark' : 'light'); label(); }
+    };
+    if (mq.addEventListener) mq.addEventListener('change', onChange);
+  })();
 })();

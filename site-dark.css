@@ -1,0 +1,261 @@
+/* =========================================================
+   DARK MODE — html[data-theme="dark"]
+   Navy page, slate containers, peach sidebar and small boxes,
+   cream titles. Light mode is untouched.
+   ========================================================= */
+html[data-theme="dark"]{
+  --t-page:#1E2C43;
+  --t-card:#364959;
+  --t-soft:#3C5062;
+  --t-fill:#2A3B52;
+  --t-ink:#F3EFE8;
+  --t-muted:#C3CBD3;
+  --t-label:#F8BCAB;
+  --t-line-rgb:243,239,232;
+  --t-line:rgba(243,239,232,.16);
+  --chrome-bg:#F8BCAB;
+  --chrome-ink:#1E2C43;
+  --chrome-navy:#F8BCAB;
+  --dm-cream:#F3EFE8;
+  --dm-slate:#364959;
+  --dm-peach:#F8BCAB;
+  --dm-navy:#1E2C43;
+  color-scheme:dark;
+}
+html[data-theme="dark"],
+html[data-theme="dark"] body{ background:#1E2C43 !important; color:#F3EFE8; }
+html[data-theme="dark"] ::selection{ background:#F8BCAB; color:#1E2C43; }
+
+/* ---------- titles and headings: cream everywhere on the page ---------- */
+html[data-theme="dark"] body h1:not(.hero-name),
+html[data-theme="dark"] body h2,
+html[data-theme="dark"] body h3,
+html[data-theme="dark"] body h4,
+html[data-theme="dark"] body .dx .dx-title,
+html[data-theme="dark"] body .rx .rx-title,
+html[data-theme="dark"] body .rx .rx-part-title,
+html[data-theme="dark"] body h1.ap-title,
+html[data-theme="dark"] body .project-hero h1,
+html[data-theme="dark"] body .project-hero h1 .pf-ch,
+html[data-theme="dark"] body .doc-info h3,
+html[data-theme="dark"] body .gx-part-title{ color:#F3EFE8 !important; }
+html[data-theme="dark"] body .project-hero h1.is-flapping .pf-ch::after{ background:#1E2C43; }
+html[data-theme="dark"] body .dx-line, html[data-theme="dark"] body .rx-line, html[data-theme="dark"] body .ap-line,
+html[data-theme="dark"] body .dx-ch, html[data-theme="dark"] body .rx-ch, html[data-theme="dark"] body .ap-ch{ color:inherit; }
+/* small labels / eyebrows: peach */
+html[data-theme="dark"] body .eyebrow,
+html[data-theme="dark"] body .section .eyebrow,
+html[data-theme="dark"] body .small-label,
+html[data-theme="dark"] body .section-number,
+html[data-theme="dark"] body .dx .dx-eyebrow,
+html[data-theme="dark"] body .dx .dx-label,
+html[data-theme="dark"] body .dx .dx-num,
+html[data-theme="dark"] body .dx .dx-step-label,
+html[data-theme="dark"] body .rx .rx-eyebrow,
+html[data-theme="dark"] body .rx .rx-label,
+html[data-theme="dark"] body .doc-kind,
+html[data-theme="dark"] body .work-meta b,
+html[data-theme="dark"] body .work-meta span,
+html[data-theme="dark"] body .project-number,
+html[data-theme="dark"] body .project-type,
+html[data-theme="dark"] body .project-link,
+html[data-theme="dark"] body .date-range,
+html[data-theme="dark"] body .resume-folder-label,
+html[data-theme="dark"] body .contact-links a span{ color:#F8BCAB !important; }
+html[data-theme="dark"] body p,
+html[data-theme="dark"] body figcaption,
+html[data-theme="dark"] body .section-summary,
+html[data-theme="dark"] body .hero-copy,
+html[data-theme="dark"] body .dx-lede,
+html[data-theme="dark"] body .rx-subtitle,
+html[data-theme="dark"] body .header-description{ color:#C3CBD3; }
+html[data-theme="dark"] body .contact-links a b,
+html[data-theme="dark"] body dd{ color:#F3EFE8 !important; }
+html[data-theme="dark"] body dt{ color:#F8BCAB !important; }
+html[data-theme="dark"] body .section-heading,
+html[data-theme="dark"] body .rx-facts, html[data-theme="dark"] body .rx-facts > div,
+html[data-theme="dark"] body .dx-facts, html[data-theme="dark"] body .dx-facts > div{ border-color:rgba(243,239,232,.16) !important; }
+
+/* ---------- containers: slate ---------- */
+html[data-theme="dark"] body .t-panel,
+html[data-theme="dark"] body .work-card,
+html[data-theme="dark"] body #art .art-grid,
+html[data-theme="dark"] body .resume-folders,
+html[data-theme="dark"] body .contact-links,
+html[data-theme="dark"] body .dx-skills,
+html[data-theme="dark"] body .dx-step,
+html[data-theme="dark"] body .gx-carousel,
+html[data-theme="dark"] body .gx-blurb,
+html[data-theme="dark"] body .rx-body-wide,
+html[data-theme="dark"] body .rx-setup,
+html[data-theme="dark"] body .rx-photos,
+html[data-theme="dark"] body .rx-present,
+html[data-theme="dark"] body .rx-outputs,
+html[data-theme="dark"] body main.portfolio,
+html[data-theme="dark"] body .doc-card,
+html[data-theme="dark"] body .project-box,
+html[data-theme="dark"] body .ad-prop,
+html[data-theme="dark"] body .ad-prop-media,
+html[data-theme="dark"] body .ad-stage .ad-props,
+html[data-theme="dark"] body .bird-asset-card,
+html[data-theme="dark"] body .description-box,
+html[data-theme="dark"] body .design-section,
+html[data-theme="dark"] body .design-text-box,
+html[data-theme="dark"] body .dx-case-cover,
+html[data-theme="dark"] body .dx-compare,
+html[data-theme="dark"] body .final-project,
+html[data-theme="dark"] body .findings,
+html[data-theme="dark"] body .mosaic-text-card,
+html[data-theme="dark"] body .presentation,
+html[data-theme="dark"] body .project-details,
+html[data-theme="dark"] body .project-intro,
+html[data-theme="dark"] body .project-three-text-card,
+html[data-theme="dark"] body .reference-card,
+html[data-theme="dark"] body .reference-text-card,
+html[data-theme="dark"] body .sketchy-media-card,
+html[data-theme="dark"] body .sketchy-text-panel,
+html[data-theme="dark"] body .static-asset-card{
+  background:#364959 !important;
+  --t-ink:#F3EFE8; --t-muted:#C3CBD3; --t-label:#F8BCAB; --t-line-rgb:243,239,232;
+  --t-card:#3C5062; --t-soft:#3C5062;
+  color:#F3EFE8;
+}
+/* containers that sit inside a slate container step up a shade */
+html[data-theme="dark"] body .t-panel .project-three-text-card,
+html[data-theme="dark"] body .t-panel .ad-props,
+html[data-theme="dark"] body .t-panel .ad-prop,
+html[data-theme="dark"] body .t-panel .ad-prop-media{ background:#3C5062 !important; }
+
+/* ---------- small feature boxes: peach with navy ---------- */
+html[data-theme="dark"] body .project-facts,
+html[data-theme="dark"] body .project-meta,
+html[data-theme="dark"] body .rx-findings-card,
+html[data-theme="dark"] body .project-jump a,
+html[data-theme="dark"] body .dx-index a,
+html[data-theme="dark"] body .dx .dx-chips li,
+html[data-theme="dark"] body .rx-skills li,
+html[data-theme="dark"] body .sp-takeaway,
+html[data-theme="dark"] body .ss-text{
+  background:#F8BCAB !important;
+  --t-ink:#1E2C43; --t-muted:#3B4A63; --t-label:#9A3E26; --t-line-rgb:30,44,67;
+  color:#1E2C43 !important;
+}
+html[data-theme="dark"] body .project-facts p, html[data-theme="dark"] body .project-meta p,
+html[data-theme="dark"] body .rx-findings-card p, html[data-theme="dark"] body .rx-findings-card h2,
+html[data-theme="dark"] body .sp-takeaway p, html[data-theme="dark"] body .sp-takeaway h3, html[data-theme="dark"] body .sp-takeaway h4,
+html[data-theme="dark"] body .ss-text p, html[data-theme="dark"] body .ss-text h3, html[data-theme="dark"] body .ss-text h4,
+html[data-theme="dark"] body .project-jump a *, html[data-theme="dark"] body .dx-index a *{ color:#1E2C43 !important; }
+html[data-theme="dark"] body .project-facts span, html[data-theme="dark"] body .project-meta span,
+html[data-theme="dark"] body .rx-findings-card .rx-label, html[data-theme="dark"] body .sp-takeaway .small-label,
+html[data-theme="dark"] body .ss-text .small-label, html[data-theme="dark"] body .project-jump .pj-num,
+html[data-theme="dark"] body .dx-index a span{ color:#9A3E26 !important; }
+html[data-theme="dark"] body .project-jump .pj-icon{ background:#1E2C43 !important; color:#F8BCAB !important; }
+html[data-theme="dark"] body .project-jump .pj-icon svg{ stroke:#F8BCAB !important; }
+
+/* ---------- things that keep their own (paper / illustration) colours ---------- */
+html[data-theme="dark"] body .sp-magnet-text{ color:#1E2C43 !important; }
+html[data-theme="dark"] body .sp-magnet-text p:not(.small-label){ color:#3a4150 !important; }
+html[data-theme="dark"] body .sp-magnet-text .small-label{ color:#C4593C !important; }
+html[data-theme="dark"] body .rx-figure img[src$=".svg"],
+html[data-theme="dark"] body .rx-figure img[src*=".svg?"]{ filter:brightness(.93); }
+
+/* ---------- sidebar + scroller: peach ---------- */
+html[data-theme="dark"] body .side-nav{ background:#F8BCAB !important; }
+html[data-theme="dark"] body .side-nav::after{ background:#1E2C43 !important; }
+html[data-theme="dark"] body .side-logo{ fill:#1E2C43 !important; }
+html[data-theme="dark"] body #snake-path{ stroke:#F8BCAB !important; }
+html[data-theme="dark"] body #snake-ghost{ stroke:rgba(248,188,171,.22) !important; }
+html[data-theme="dark"] body #snake-head{ fill:#1E2C43 !important; stroke:#F8BCAB !important; }
+html[data-theme="dark"] body .side-marker{ background:#1E2C43 !important; border-color:#1E2C43 !important; }
+html[data-theme="dark"] body .chrome-menu-btn{ background:#F8BCAB !important; }
+html[data-theme="dark"] body .chrome-menu-btn span{ background:#1E2C43 !important; }
+
+/* ---------- home header ---------- */
+html[data-theme="dark"] body .hero-name .hero-name-jianna{ color:#1E2C43 !important; }
+html[data-theme="dark"] body .hero-name .teal-accent,
+html[data-theme="dark"] body .hero-name .hero-name-shao{ color:#F3EFE8 !important; }
+html[data-theme="dark"] body .hero-postcard-hint{ color:#F3EFE8 !important; }
+
+/* ---------- buttons ---------- */
+html[data-theme="dark"] body .doc-btn-ghost{ border-color:#F3EFE8 !important; color:#F3EFE8 !important; background:transparent !important; }
+@media (hover:hover) and (pointer:fine){
+  html[data-theme="dark"] body .work-card .explore-btn:hover,
+  html[data-theme="dark"] body .contact-action:hover,
+  html[data-theme="dark"] body .resume-peek:hover .resume-peek-cta,
+  html[data-theme="dark"] body .back-to-top:hover,
+  html[data-theme="dark"] body .project-end-links a:hover,
+  html[data-theme="dark"] body .doc-btn:hover{ background:#F3EFE8 !important; border-color:#F3EFE8 !important; color:#1E2C43 !important; }
+  html[data-theme="dark"] body .gx-nav:hover{ background:#F3EFE8 !important; color:#1E2C43 !important; }
+}
+html[data-theme="dark"] body footer{ color:#C3CBD3 !important; border-color:rgba(243,239,232,.12) !important; }
+
+/* ---------- loader ---------- */
+html[data-theme="dark"] .site-loader{ background:#1E2C43 !important; }
+html[data-theme="dark"] .site-loader-logo path{ fill:#F8BCAB !important; stroke:#F8BCAB !important; }
+html[data-theme="dark"] .site-loader-bar{ background:rgba(243,239,232,.14) !important; }
+
+/* =========================================================
+   THEME TOGGLE — bottom of the sidebar
+   ========================================================= */
+html body .side-nav > .theme-toggle{
+  position:absolute !important;
+  z-index:3 !important;
+  left:9px;
+  bottom:22px;
+  z-index:3;
+  width:40px; height:40px;
+  border:0; border-radius:50%;
+  padding:0;
+  display:grid; place-items:center;
+  background:rgba(249,252,251,.1);
+  color:var(--chrome-ink, #F9FCFB);
+  cursor:pointer;
+  transition:background .2s ease, transform .3s cubic-bezier(.3,1.4,.5,1);
+}
+html[data-theme="dark"] .theme-toggle{ background:rgba(30,44,67,.12); color:#1E2C43; }
+.theme-toggle svg{ width:20px; height:20px; overflow:visible; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+.theme-toggle .tt-sun, .theme-toggle .tt-moon{ transform-origin:12px 12px; transition:transform .5s cubic-bezier(.3,1.3,.5,1), opacity .25s ease; }
+.theme-toggle .tt-sun{ opacity:0; transform:rotate(-90deg) scale(.4); }
+html[data-theme="dark"] .theme-toggle .tt-sun{ opacity:1; transform:none; }
+html[data-theme="dark"] .theme-toggle .tt-moon{ opacity:0; transform:rotate(90deg) scale(.4); }
+@media (hover:hover) and (pointer:fine){
+  .theme-toggle:hover{ background:rgba(249,252,251,.2); transform:rotate(-12deg); }
+  html[data-theme="dark"] .theme-toggle:hover{ background:rgba(30,44,67,.2); }
+}
+.theme-toggle:focus-visible{ outline:2px solid var(--chrome-ink); outline-offset:3px; }
+@media (max-width:800px){
+  /* in the phone menu it sits beside the logo, always in view */
+  html body .side-nav > .theme-toggle{ left:auto; right:22px; top:78px; bottom:auto; width:44px; height:44px; background:rgba(249,252,251,.12); }
+}
+
+/* =========================================================
+   PULL-TAB PEEL — the new theme is peeled on from the
+   bottom-left corner (where the toggle sits), with a curled
+   edge; uses View Transitions where available.
+   ========================================================= */
+::view-transition-old(root),
+::view-transition-new(root){ animation:none; mix-blend-mode:normal; }
+::view-transition-new(root){ z-index:2; }
+::view-transition-old(root){ z-index:1; }
+/* the curl: a soft lifted edge riding along the peel line (own transition layer) */
+.tab-curl{ position:fixed; left:0; bottom:0; width:1px; height:1px; z-index:2147483646; pointer-events:none; view-transition-name:tab-curl; }
+.tab-curl i{
+  position:absolute; left:-150vmax; top:-36px; width:300vmax; height:72px;
+  background:linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(255,255,255,.28) 46%, rgba(0,0,0,.28) 54%, rgba(0,0,0,0) 100%);
+  filter:blur(1px);
+}
+::view-transition-group(tab-curl), ::view-transition-old(tab-curl), ::view-transition-new(tab-curl){ animation:none; }
+::view-transition-group(tab-curl){ z-index:3; }
+@media (prefers-reduced-motion: reduce){
+  ::view-transition-new(root){ animation:tab-fade .35s ease both; }
+  ::view-transition-old(root){ animation:none; }
+}
+@keyframes tab-fade{ from{ opacity:0; } to{ opacity:1; } }
+/* fallback when View Transitions are missing: colours ease over */
+html.theme-fading body, html.theme-fading body *{ transition:background-color .35s ease, color .35s ease, border-color .35s ease, fill .35s ease, stroke .35s ease !important; }
+
+/* art grid captions */
+html[data-theme="dark"] body main.portfolio{ --ag-navy:#F3EFE8; --ag-muted:#C3CBD3; --ag-label:#F8BCAB; }
+html[data-theme="dark"] body .header-description + *, html[data-theme="dark"] body .portfolio-header p{ color:#C3CBD3; }
+/* the one-line meta inside home project cards is text, not a box */
+html[data-theme="dark"] body .project-box .project-meta{ background:transparent !important; color:#C3CBD3 !important; padding:0 !important; }
