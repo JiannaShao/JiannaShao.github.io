@@ -566,3 +566,17 @@ html body .side-submenu{ gap: 16px !important; }
   html body .side-nav:hover,
   html body .side-nav.mobile-open:hover{ width:272px !important; }
 }
+
+/* New pull-tab logo: a solid shape (holes show the rail through) */
+html body .side-brand{ display:flex !important; align-items:center; justify-content:center; }
+html body .side-logo{
+  width:auto !important;
+  height:42px !important;
+  fill:var(--chrome-ink) !important;
+  stroke:none !important;
+}
+html body .side-logo path{ stroke:none !important; stroke-dasharray:none !important; animation:none !important; }
+@media (hover:hover) and (pointer:fine){
+  html body .side-brand:hover .side-logo{ transform:rotate(-8deg); }
+  html body .side-logo{ transition:transform .3s cubic-bezier(.3,1.4,.5,1) !important; }
+}
