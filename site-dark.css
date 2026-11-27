@@ -261,6 +261,11 @@ html[data-theme="dark"] body .header-description + *, html[data-theme="dark"] bo
 /* the one-line meta inside home project cards is text, not a box */
 html[data-theme="dark"] body .project-box .project-meta{ background:transparent !important; color:#C3CBD3 !important; padding:0 !important; }
 /* current-roles strip stays peach with navy in dark mode */
-html[data-theme="dark"] body .now-roles li b, html[data-theme="dark"] body .now-roles .now-label{ color:#1E2C43 !important; }
-html[data-theme="dark"] body .now-roles li span{ color:#3B4A63 !important; }
-html[data-theme="dark"] body .now-roles{ background:#FFFFFF !important; }
+
+/* Currently box in dark mode: slate card, peach outline, cream text */
+html[data-theme="dark"] body .now-roles{ background:#364959 !important; border-color:#F8BCAB !important; }
+html[data-theme="dark"] body .now-roles li b{ color:#F3EFE8 !important; }
+html[data-theme="dark"] body .now-roles li span{ color:#C3CBD3 !important; }
+html[data-theme="dark"] body .now-roles .now-label{ color:#F8BCAB !important; }
+html[data-theme="dark"] body .now-dot{ background:#F8BCAB; animation-name:now-pulse-dark; }
+@keyframes now-pulse-dark{ 0%{ box-shadow:0 0 0 0 rgba(248,188,171,.5); } 70%,100%{ box-shadow:0 0 0 9px rgba(248,188,171,0); } }
