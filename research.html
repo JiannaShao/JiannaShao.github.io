@@ -11,12 +11,12 @@
   <link rel="icon" href="favicon.svg?v=6" type="image/svg+xml">
   <link rel="icon" href="favicon-192.png?v=6" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=6">
-  <meta name="description" content="Jianna Shao's research at Wesleyan's Chang-Davidson Lab on how robotic toolpath curvature shapes metal deposition in wire arc additive manufacturing (WAAM).">
+  <meta name="description" content="Jianna Shao's research: robotic metal 3D printing (WAAM) at Wesleyan's Chang-Davidson Lab, and vision-language-action models for robot manipulation at Duke's Wang Lab.">
   <link rel="canonical" href="https://jiannashao.com/research.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Jianna Shao">
   <meta property="og:title" content="Research | Jianna Shao">
-  <meta property="og:description" content="Jianna Shao's research at Wesleyan's Chang-Davidson Lab on how robotic toolpath curvature shapes metal deposition in wire arc additive manufacturing (WAAM).">
+  <meta property="og:description" content="Jianna Shao's research: robotic metal 3D printing (WAAM) at Wesleyan's Chang-Davidson Lab, and vision-language-action models for robot manipulation at Duke's Wang Lab.">
   <meta property="og:url" content="https://jiannashao.com/research.html">
   <meta property="og:image" content="https://jiannashao.com/og/research.jpg">
   <meta property="og:image:width" content="1200">
@@ -29,8 +29,8 @@
   <link rel="stylesheet" href="site-loader.css?v=20">
   <script src="site-loader.js?v=4"></script>
   <link rel="stylesheet" href="site-fonts.css?v=4">
-  <link rel="stylesheet" href="site-theme.css?v=31">
-  <link rel="stylesheet" href="site-dark.css?v=5">
+  <link rel="stylesheet" href="site-theme.css?v=32">
+  <link rel="stylesheet" href="site-dark.css?v=6">
 </head>
 
 
@@ -157,7 +157,8 @@
                             <li>WAAM with Fronius GMAW</li>
                             <li>Data collection (1,000+ bead measurements)</li>
                             <li>MATLAB analysis &amp; normalization</li>
-                            <li>Exponential regression modeling</li>
+                            <li>Non-linear regression modeling</li>
+                            <li>Thermal simulation (Eagar-Tsai)</li>
                             <li>Waterjet cutting</li>
                             <li>Metallographic prep: mount, grind, polish, etch</li>
                             <li>Optical microscopy &amp; porosity analysis</li>
@@ -193,7 +194,7 @@
                     <h2>Curvature matters.</h2>
                 </div>
                 <div class="rx-body">
-                    <p>Toolpath curvature substantially changes deposited bead geometry, especially as the curve gets tight relative to the bead's own width. I developed normalization methods and an exponential model that predicts bead width with about 90% accuracy, and that can be refit for other processes and materials.</p>
+                    <p>Toolpath curvature substantially changes deposited bead geometry, especially as the curve gets tight relative to the bead's own width. I developed normalization methods and a regression model that predicts bead width from the process parameters, and I run thermal simulations of curved toolpaths with the Eagar-Tsai heat source model.</p>
                     <p class="rx-status"><span class="rx-dot" aria-hidden="true"></span>First-author manuscript under advisor review.</p>
                 </div>
             </div>
@@ -227,39 +228,41 @@
         ====================================================== -->
         <header class="rx-hero rx-part" id="duke">
             <p class="rx-eyebrow">Part II · Duke University · 2026</p>
-            <h2 class="rx-part-title">Autonomous Robotic Laboratory</h2>
+            <h2 class="rx-part-title">Teaching Robots to See and Act</h2>
             <div class="rx-hero-row">
                 <p class="rx-subtitle">
-                    Helping build an autonomous materials lab, where AI agents run experiments with an
-                    industrial robot arm and a Hyrel 3D system for chemical vapor deposition (CVD).
+                    AI research on vision-language-action (VLA) models: robot policies that look at a scene,
+                    read an instruction and output the arm's next moves.
                 </p>
                 <dl class="rx-facts">
                     <div><dt>Lab</dt><dd>Wang Lab, Duke University</dd></div>
+                    <div><dt>Group</dt><dd>Autonomous Robotic Manipulation</dd></div>
                     <div><dt>PI</dt><dd>Haozhe (Harry) Wang, Ph.D.</dd></div>
                     <div><dt>Role</dt><dd>Research intern (remote) · Nov 2026–present</dd></div>
-                    <div><dt>Focus</dt><dd>Robot arm + Hyrel 3D system · CVD</dd></div>
                 </dl>
             </div>
         </header>
 
         <section class="rx-section">
             <div class="rx-head rx-head-wide">
-                <p class="rx-label">01 — The system</p>
-                <h2>Lab equipment that runs its own experiments.</h2>
-            </div>
-            <div class="rx-photos rx-duke-figs">
-                <figure class="rx-figure">
-                    <img src="web/ResarchImages/lab-setup.svg?v=3" alt="Illustration: an AI agent directing an industrial robot arm that places a substrate into an open-frame Hyrel 3D system" width="800" height="520" loading="lazy" decoding="async">
-                    <figcaption>The setup in brief: an AI agent plans each run and directs the robot arm and the Hyrel 3D system.</figcaption>
-                </figure>
-                <figure class="rx-figure">
-                    <img src="web/ResarchImages/cvd-process.svg?v=3" alt="Diagram of chemical vapor deposition: gases flow through a heated tube and a thin film grows on a substrate" width="800" height="470" loading="lazy" decoding="async">
-                    <figcaption>Chemical vapor deposition: precursor gases break down in the heat and build a thin film on the substrate.</figcaption>
-                </figure>
+                <p class="rx-label">01 — The work</p>
+                <h2>From a simulated benchmark to a real robot hand.</h2>
             </div>
             <div class="rx-body rx-body-wide rx-duke-body">
-                <p>I help integrate the lab's equipment, an industrial robot arm and a Hyrel 3D system used for chemical vapor deposition, with AI agents so experiments can be planned and carried out without a person at the bench.</p>
-                <p>The work builds directly on the industrial robot programming I do for my WAAM research at Wesleyan.</p>
+                <p>I deployed Physical Intelligence's π0.5 vision-language-action model (through OpenPI) on the LIBERO manipulation benchmark, running policy inference and MuJoCo physics simulation on cloud GPUs.</p>
+                <p>Getting there meant building a working evaluation pipeline: resolving environment, dependency and model-download issues until the model could complete full simulated rollouts, end to end.</p>
+                <p>From that baseline I developed a roadmap for the next steps: fine-tuning the model, then deploying it on a real robot with a tactile dexterous hand.</p>
+                <div class="rx-skills">
+                    <p class="rx-skills-label">Tools and methods</p>
+                    <ul>
+                        <li>Vision-language-action models</li>
+                        <li>π0.5 / OpenPI</li>
+                        <li>LIBERO benchmark</li>
+                        <li>MuJoCo simulation</li>
+                        <li>Python</li>
+                        <li>Cloud GPU workflows (Kaggle, Colab)</li>
+                    </ul>
+                </div>
             </div>
         </section>
     </main>

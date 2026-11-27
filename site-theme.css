@@ -495,3 +495,63 @@ html body .doc-btn-ghost{ background:transparent; border-color:#1E2C43; }
 /* the page preview stays inside its box (it was spilling under the text on phones) */
 html body .doc-sheet{ overflow:hidden; padding:14px 16px 0; box-sizing:border-box; }
 html body .doc-sheet img{ position:relative; inset:auto; display:block; }
+
+/* =========================================================
+   CURRENTLY — a standout strip of current roles above
+   Featured Portfolios
+   ========================================================= */
+html body .now-roles{
+  display:grid;
+  grid-template-columns:auto minmax(0, 1fr);
+  gap:clamp(16px, 3vw, 40px);
+  align-items:center;
+  margin:0 0 clamp(48px, 6vw, 80px);
+  padding:clamp(20px, 2.4vw, 30px) clamp(22px, 3vw, 40px);
+  background:#F8BCAB;
+  color:#1E2C43;
+}
+html body .now-roles .now-label{
+  margin:0;
+  display:flex; align-items:center; gap:10px;
+  font-family:var(--t-cond);
+  font-size:15px; font-weight:500;
+  letter-spacing:.12em; text-transform:uppercase;
+  color:#1E2C43 !important;
+}
+html body .now-dot{
+  width:9px; height:9px; border-radius:50%;
+  background:#1E2C43;
+  box-shadow:0 0 0 0 rgba(30,44,67,.45);
+  animation:now-pulse 2.4s ease-out infinite;
+}
+@keyframes now-pulse{ 0%{ box-shadow:0 0 0 0 rgba(30,44,67,.45); } 70%,100%{ box-shadow:0 0 0 9px rgba(30,44,67,0); } }
+@media (prefers-reduced-motion: reduce){ html body .now-dot{ animation:none; } }
+html body .now-roles ul{
+  list-style:none; margin:0; padding:0;
+  display:grid;
+  grid-template-columns:repeat(4, minmax(0, 1fr));
+  gap:14px 24px;
+}
+html body .now-roles li{
+  display:flex; flex-direction:column; gap:3px;
+  padding-left:14px;
+  border-left:2px solid rgba(30,44,67,.3);
+}
+html body .now-roles li b{
+  font-family:'DM Serif Display', Georgia, serif;
+  font-weight:400;
+  font-size:clamp(16px, 1.35vw, 19px);
+  line-height:1.2;
+  color:#1E2C43;
+}
+html body .now-roles li span{
+  font-size:13px; line-height:1.4;
+  color:#3B4A63;
+}
+@media (max-width:1100px){
+  html body .now-roles{ grid-template-columns:minmax(0, 1fr); }
+  html body .now-roles ul{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width:520px){
+  html body .now-roles ul{ grid-template-columns:minmax(0, 1fr); }
+}

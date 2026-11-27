@@ -260,3 +260,6 @@ html[data-theme="dark"] body main.portfolio{ --ag-navy:#F3EFE8; --ag-muted:#C3CB
 html[data-theme="dark"] body .header-description + *, html[data-theme="dark"] body .portfolio-header p{ color:#C3CBD3; }
 /* the one-line meta inside home project cards is text, not a box */
 html[data-theme="dark"] body .project-box .project-meta{ background:transparent !important; color:#C3CBD3 !important; padding:0 !important; }
+/* current-roles strip stays peach with navy in dark mode */
+html[data-theme="dark"] body .now-roles li b, html[data-theme="dark"] body .now-roles .now-label{ color:#1E2C43 !important; }
+html[data-theme="dark"] body .now-roles li span{ color:#3B4A63 !important; }
