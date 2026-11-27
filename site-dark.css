@@ -271,3 +271,5 @@ html[data-theme="dark"] body .now-dot{ background:#F8BCAB; animation-name:now-pu
 @keyframes now-pulse-dark{ 0%{ box-shadow:0 0 0 0 rgba(248,188,171,.5); } 70%,100%{ box-shadow:0 0 0 9px rgba(248,188,171,0); } }
 html[data-theme="dark"] body .gx-merch{ background:#364959 !important; }
 html[data-theme="dark"] body .gx-merch-label{ color:#F8BCAB !important; }
+html[data-theme="dark"] body .art-fair{ background:#364959 !important; }
+html[data-theme="dark"] body .art-fair-label{ color:#F8BCAB !important; }
