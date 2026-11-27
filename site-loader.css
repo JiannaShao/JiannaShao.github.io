@@ -101,8 +101,8 @@ html.site-loading body{
   stroke-dasharray:1 !important;
   stroke-dashoffset:1;
   animation:
-    site-loader-trace .85s cubic-bezier(.55,.1,.3,1) .05s forwards,
-    site-loader-fill .3s ease .8s forwards !important;
+    site-loader-trace 1.3s cubic-bezier(.55,.1,.3,1) .05s forwards,
+    site-loader-fill .45s ease 1.25s forwards !important;
 }
 @keyframes site-loader-trace{ to{ stroke-dashoffset:0; } }
 @keyframes site-loader-fill{ to{ fill-opacity:1; } }

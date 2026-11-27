@@ -5,7 +5,7 @@
    ========================================================= */
 
 :root{
-  --chrome-rail: 58px;
+  --chrome-rail: 74px;
   --chrome-open: 200px;
   --chrome-bg: #1E2C43;
   --chrome-ink: #F9FCFB;
@@ -579,4 +579,11 @@ html body .side-logo path{ stroke:none !important; stroke-dasharray:none !import
 @media (hover:hover) and (pointer:fine){
   html body .side-brand:hover .side-logo{ transform:rotate(-8deg); }
   html body .side-logo{ transition:transform .3s cubic-bezier(.3,1.4,.5,1) !important; }
+}
+
+/* wider closed rail (icons and logo stay where they were); content clears it */
+@media (min-width:801px){
+  html body,
+  html body.sidebar-open,
+  html body.sidebar-collapsed{ padding-left:var(--chrome-rail) !important; }
 }
