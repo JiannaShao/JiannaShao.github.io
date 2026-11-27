@@ -279,3 +279,4 @@ html body main.portfolio{ padding-bottom:0 !important; }
 }
 /* the watermark is now part of the image files themselves */
 html body .artwork-image::after, html body .ag-stage::after{ content:none !important; display:none !important; }
+html body .art-fair-text{ max-width:none; }
