@@ -277,3 +277,5 @@ html body main.portfolio{ padding-bottom:0 !important; }
   html body .art-fair{ width:calc(100% - 32px); padding:18px 16px; }
   html body .art-fair-row{ grid-template-columns:minmax(0, 1fr); }
 }
+/* the watermark is now part of the image files themselves */
+html body .artwork-image::after, html body .ag-stage::after{ content:none !important; display:none !important; }
