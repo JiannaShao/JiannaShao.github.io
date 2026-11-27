@@ -263,3 +263,4 @@ html[data-theme="dark"] body .project-box .project-meta{ background:transparent 
 /* current-roles strip stays peach with navy in dark mode */
 html[data-theme="dark"] body .now-roles li b, html[data-theme="dark"] body .now-roles .now-label{ color:#1E2C43 !important; }
 html[data-theme="dark"] body .now-roles li span{ color:#3B4A63 !important; }
+html[data-theme="dark"] body .now-roles{ background:#FFFFFF !important; }

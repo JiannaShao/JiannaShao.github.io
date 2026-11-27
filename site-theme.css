@@ -555,3 +555,7 @@ html body .now-roles li span{
 @media (max-width:520px){
   html body .now-roles ul{ grid-template-columns:minmax(0, 1fr); }
 }
+/* Currently: white card with a peach outline; every column centred vertically */
+html body .now-roles{ background:#FFFFFF; border:2px solid #F8BCAB; align-items:center; }
+html body .now-roles ul{ align-items:center; }
+html body .now-roles li{ justify-content:center; align-self:stretch; border-left-color:#F8BCAB; }
