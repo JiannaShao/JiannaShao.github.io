@@ -13,7 +13,7 @@
   var root = document.documentElement;
   root.classList.add('site-loading');
 
-  var MIN_SHOW = 1750;     // ms; avoids a flash when everything is cached
+  var MIN_SHOW = 0;     // no minimum: the loader lifts as soon as the page is ready
   var MAX_WAIT = 15000;    // ms; never trap a visitor behind the loader
   var start = Date.now();
 
@@ -63,7 +63,7 @@
     if (finished) return;
     finished = true;
     paint();
-    var delay = Math.max(250, MIN_SHOW - (Date.now() - start));
+    var delay = 0;
     setTimeout(function () {
       var el = document.getElementById('site-loader');
       if (el) {
