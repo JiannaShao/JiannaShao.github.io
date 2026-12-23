@@ -6,20 +6,23 @@
    whatever shape the window is.
    ========================================================= */
 html body .hero.hb{
-  --mat:#FADCD2; --mat-line:#F09A83; --mat-op:.7; --hb-shade:30,44,67;
+  --mat:#F2FDFF; --mat-line:#F09A83; --mat-op:.7; --hb-shade:30,44,67;
+  --hb-rail:0px;   /* room kept clear on the right for the page scroller */
   --hb-h:max(420px, min(95vh, 62.2vw));
   position:relative; height:var(--hb-h); min-height:0 !important; padding:0 !important;
   overflow:hidden; overflow:clip; isolation:isolate; background:var(--mat);
 }
 html[data-theme="dark"] body .hero.hb{ --mat:#2A3B52; --mat-line:#7FD1A3; --mat-op:.7; --hb-shade:6,11,20; }
-.hb-bg{ position:absolute; inset:0; z-index:0; color:var(--mat-line); pointer-events:none; }
+.hb-bg{ position:absolute; inset:0 var(--hb-rail) 0 0; z-index:0; color:var(--mat-line); pointer-events:none; }
 .hb-print, .hb-cuts{ position:absolute; inset:0; }
+.hb-bg svg{ overflow:visible; }
+@media (min-width:801px){ html body .hero.hb{ --hb-rail:42px; } }
 .hb-print{ opacity:var(--mat-op); }
 .hb-cuts{ opacity:.45; }
 .hb-scene{
-  position:absolute; z-index:1; top:50%; left:50%;
+  position:absolute; z-index:1; top:50%; left:calc((100% - var(--hb-rail)) / 2);
   /* fills the header; only on very wide, short windows does it stop spreading */
-  width:min(100%, calc(var(--hb-h) * 2.2)); height:100%;
+  width:min(100% - var(--hb-rail), calc(var(--hb-h) * 2.2)); height:100%;
   transform:translate(-50%,-50%); container-type:size;
 }
 .hb-stage{ --u:min(100cqw / 1374, 100cqh / 855); --k:1; position:absolute; inset:0; }
@@ -47,7 +50,7 @@ html body .hero.hb .hb-name span + span{ color:#E28068 !important; }
 .hb-phone{ display:none; }
 
 /* stamps */
-.hb-stamp{ --t:calc(14 * var(--k) * var(--u)); position:absolute; z-index:1; width:calc(var(--w) * var(--u)); transform:translate(-50%,-50%) rotate(var(--r)); pointer-events:none; filter:drop-shadow(0 calc(8 * var(--k) * var(--u)) calc(14 * var(--k) * var(--u)) rgba(var(--hb-shade),.4)); }
+.hb-stamp{ --t:calc(14 * var(--k) * var(--u)); position:absolute; z-index:1; width:calc(var(--w) * var(--u)); transform:translate(-50%,-50%) rotate(var(--r)); transition:scale .28s cubic-bezier(.3,1.5,.5,1); filter:drop-shadow(0 calc(8 * var(--k) * var(--u)) calc(14 * var(--k) * var(--u)) rgba(var(--hb-shade),.4)); }
 .hb-stamp i{
   display:block; padding:calc(11 * var(--k) * var(--u)); background:#fff;
   -webkit-mask:linear-gradient(#000 0 0) content-box, radial-gradient(circle calc(var(--t) * .357), transparent 94%, #000) calc(var(--t) * -.5) calc(var(--t) * -.5) / var(--t) var(--t) round;
@@ -76,7 +79,13 @@ html body .hero.hb .hero-postcard-hint:not(#gx){
   left:0 !important; right:0 !important; top:74% !important; bottom:auto !important; transform:none !important;
   color:#1E2C43 !important; background:none; text-align:center; font-size:clamp(9.5px, 2.7cqw, 21px) !important;
 }
-html body .hero.hb .hero-postcard{ cursor:pointer; }
+@media (hover:hover) and (pointer:fine){
+  .hb-stamp:hover{ scale:1.16; z-index:2; }
+}
+/* only the envelope itself is clickable, not the empty room above it (stamps sit there) */
+html body .hero.hb .hero-postcard-wrap, html body .hero.hb .hero-postcard{ pointer-events:none; }
+html body .hero.hb .hero-postcard::after{ content:""; position:absolute; inset:26% 9.8% 14%; cursor:pointer; pointer-events:auto; }
+
 /* ---------- layout: computer ---------- */
 .hb-letter{ left:32.609%; top:40.579%; width:calc(767.3 * var(--u)); height:calc(494.7 * var(--u)); }
 html body .hero.hb h1.hb-name:not(#gx){ left:27.55% !important; top:76.58% !important; font-size:calc(101.2 * var(--u)) !important; }
@@ -85,13 +94,13 @@ html body .hero.hb h1.hb-name:not(#gx){ left:27.55% !important; top:76.58% !impo
 .hb-bow{ left:67.73%; top:36.22%; width:calc(258 * var(--u)); }
 .hb-logo{ left:67.64%; top:35.77%; height:calc(95.5 * var(--u)); }
 html body .hero.hb .hero-postcard-wrap{ --ew:calc(496.9 * var(--u)); --cx:64.996%; --cy:70.889%; --tilt:3.7deg; }
-.hb-path{ --w:226.1; --r:6.2deg; left:87.842%; top:26.721%; }
-.hb-squirrel{ --w:123.6; --r:-5deg; left:67.351%; top:13.532%; }
-.hb-seated{ --w:134.5; --r:-3.4deg; left:90.528%; top:75.183%; }
-.hb-figure{ --w:95.2; --r:5deg; left:26.485%; top:82.544%; }
-.hb-musician{ --w:124; --r:-6deg; left:11.943%; top:85.994%; }
-.hb-vase{ --w:137; --r:3deg; left:36.550%; top:84.453%; }
-.hb-flowers{ --w:136; --r:4deg; left:71.397%; top:35.971%; }
+.hb-path{ --w:237.4; --r:6.2deg; left:87.842%; top:26.721%; }
+.hb-squirrel{ --w:129.8; --r:-5deg; left:67.351%; top:13.532%; }
+.hb-seated{ --w:141.2; --r:-3.4deg; left:90.528%; top:75.183%; }
+.hb-figure{ --w:100.0; --r:5deg; left:26.485%; top:82.544%; }
+.hb-musician{ --w:130.2; --r:-6deg; left:11.943%; top:85.994%; }
+.hb-vase{ --w:143.8; --r:3deg; left:36.550%; top:84.453%; }
+.hb-flowers{ --w:142.8; --r:4deg; left:71.397%; top:35.971%; }
 
 /* small stamp: smaller price, so it clears the figure's head */
 @media (min-width:641px){ .hb-figure{ --k:.62; } }
@@ -110,12 +119,12 @@ html body .hero.hb .hero-postcard-wrap{ --ew:calc(496.9 * var(--u)); --cx:64.996
   .hb-bow{ left:74.00%; top:29.04%; width:calc(138 * var(--u)); }
   .hb-logo{ left:74.00%; top:29.02%; height:calc(60 * var(--u)); }
   html body .hero.hb .hero-postcard-wrap{ --ew:calc(223.4 * var(--u)); --cx:65.846%; --cy:67.295%; --tilt:7.3deg; }
-  .hb-path{ --w:102.8; --r:-10.7deg; left:25.667%; top:71.728%; }
-  .hb-squirrel{ --w:60; --r:-5deg; left:13.872%; top:84.058%; }
-  .hb-seated{ --w:48.7; --r:-3.4deg; left:43.372%; top:14.904%; }
-  .hb-figure{ --w:62; --r:-4deg; left:78.205%; top:86.799%; }
-  .hb-musician{ --w:54; --r:5deg; left:62.949%; top:83.656%; }
-  .hb-vase{ --w:64; --r:4.2deg; left:27.179%; top:13.397%; }
-  .hb-flowers{ --w:90.8; --r:5deg; left:83.026%; top:13.085%; }
+  .hb-path{ --w:107.9; --r:-10.7deg; left:25.667%; top:71.728%; }
+  .hb-squirrel{ --w:63.0; --r:-5deg; left:13.872%; top:84.058%; }
+  .hb-seated{ --w:51.1; --r:-3.4deg; left:43.372%; top:14.904%; }
+  .hb-figure{ --w:65.1; --r:-4deg; left:78.205%; top:86.799%; }
+  .hb-musician{ --w:56.7; --r:5deg; left:62.949%; top:83.656%; }
+  .hb-vase{ --w:67.2; --r:4.2deg; left:27.179%; top:13.397%; }
+  .hb-flowers{ --w:95.3; --r:5deg; left:83.026%; top:13.085%; }
   html body .hero.hb .hero-postcard-hint:not(#gx){ font-size:5.4cqw !important; letter-spacing:.16em; }
 }

@@ -63,7 +63,7 @@ window.matCutsSVG=function(w,h){
   if(!bg||!hero||!scene)return;
   let last='';
   const draw=()=>{
-    const w=hero.clientWidth,h=hero.clientHeight; if(!w||!h)return;
+    const w=bg.clientWidth,h=bg.clientHeight; if(!w||!h)return;
     const phone=window.matchMedia('(max-width: 640px)').matches;
     const z=phone?624/w:1/Math.min(scene.clientWidth/1374,scene.clientHeight/855), key=[w,h,z.toFixed(3)].join();
     if(key===last)return; last=key;
