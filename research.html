@@ -24,7 +24,7 @@
   <meta name="twitter:card" content="summary_large_image">
 
     <link rel="stylesheet" href="research.css?v=12">
-    <link rel="stylesheet" href="research-layout.css?v=23">
+    <link rel="stylesheet" href="research-layout.css?v=24">
   <link rel="stylesheet" href="site-chrome.css?v=22">
   <link rel="stylesheet" href="site-loader.css?v=20">
   <script src="site-loader.js?v=4"></script>
@@ -146,7 +146,8 @@
                         <img src="web/ResarchImages/Setup.jpg?v=2" alt="The robotic welding cell used for the experiments" width="2000" height="1579" loading="lazy" decoding="async">
                     </figure>
                     <figure class="rx-figure rx-figure-diagram">
-                        <img src="web/ResarchImages/grinding-polishing.jpg" alt="Sample preparation steps: grinding papers with water, polishing pads with diamond slurry on a grinder-polisher, then etching the mounted sample" width="1873" height="1500" loading="lazy" decoding="async">
+                        <img src="web/ResarchImages/bead-micrograph.jpg" alt="Micrograph of an etched weld bead cut in cross-section: a rounded cap above the plate, and a wedge of long grains reaching down into it" width="1600" height="1100" loading="lazy" decoding="async">
+                        <figcaption>One of my samples under the microscope: a bead cut in cross-section, polished and etched.</figcaption>
                     </figure>
                 </div>
                 <div class="rx-setup-text">
@@ -274,6 +275,7 @@
                         <li>π0.5 / OpenPI</li>
                         <li>LIBERO benchmark</li>
                         <li>MuJoCo simulation</li>
+                        <li>Genesis simulation</li>
                         <li>Python</li>
                         <li>Cloud GPU workflows (Kaggle, Colab)</li>
                     </ul>
@@ -283,34 +285,20 @@
                 <div class="rx-roll-grid">
                     <figure class="rx-roll">
                         <div class="rx-roll-media">
-                            <video src="web/ResarchImages/rollouts/rollout1.mp4?v=2" poster="web/ResarchImages/rollouts/rollout1.jpg" preload="none" muted playsinline loop aria-label="Simulated rollout: Pick up the black bowl between the plate and the ramekin and place it on the plate"></video>
-                            <button class="rx-roll-play" type="button" aria-label="Play: Pick up the black bowl between the plate and the ramekin and place it on the plate"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+                            <video src="web/ResarchImages/genesis/front.mp4" poster="web/ResarchImages/genesis/front.jpg" width="1280" height="720" preload="none" muted playsinline loop aria-label="Simulated robot arm pouring liquid between a bottle, a beaker and a test tube, front view"></video>
+                            <button class="rx-roll-play" type="button" aria-label="Play: both views, from the front view"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
                         </div>
-                        <figcaption><b>Task 1 · episode 1</b></figcaption>
+                        <figcaption><b>Front view</b></figcaption>
                     </figure>
                     <figure class="rx-roll">
                         <div class="rx-roll-media">
-                            <video src="web/ResarchImages/rollouts/rollout2.mp4?v=2" poster="web/ResarchImages/rollouts/rollout2.jpg" preload="none" muted playsinline loop aria-label="Simulated rollout: Pick up the black bowl between the plate and the ramekin and place it on the plate"></video>
-                            <button class="rx-roll-play" type="button" aria-label="Play: Pick up the black bowl between the plate and the ramekin and place it on the plate"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+                            <video src="web/ResarchImages/genesis/side.mp4" poster="web/ResarchImages/genesis/side.jpg" width="1280" height="720" preload="none" muted playsinline loop aria-label="Simulated robot arm pouring liquid between a bottle, a beaker and a test tube, side view"></video>
+                            <button class="rx-roll-play" type="button" aria-label="Play: both views, from the side view"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
                         </div>
-                        <figcaption><b>Task 1 · episode 2</b></figcaption>
-                    </figure>
-                    <figure class="rx-roll">
-                        <div class="rx-roll-media">
-                            <video src="web/ResarchImages/rollouts/rollout3.mp4?v=2" poster="web/ResarchImages/rollouts/rollout3.jpg" preload="none" muted playsinline loop aria-label="Simulated rollout: Pick up the black bowl next to the ramekin and place it on the plate"></video>
-                            <button class="rx-roll-play" type="button" aria-label="Play: Pick up the black bowl next to the ramekin and place it on the plate"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
-                        </div>
-                        <figcaption><b>Task 2 · episode 1</b></figcaption>
-                    </figure>
-                    <figure class="rx-roll">
-                        <div class="rx-roll-media">
-                            <video src="web/ResarchImages/rollouts/rollout4.mp4?v=2" poster="web/ResarchImages/rollouts/rollout4.jpg" preload="none" muted playsinline loop aria-label="Simulated rollout: Pick up the black bowl next to the ramekin and place it on the plate"></video>
-                            <button class="rx-roll-play" type="button" aria-label="Play: Pick up the black bowl next to the ramekin and place it on the plate"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
-                        </div>
-                        <figcaption><b>Task 2 · episode 2</b></figcaption>
+                        <figcaption><b>Side view</b></figcaption>
                     </figure>
                 </div>
-                <p class="rx-roll-caption">These are simulations: π0.5 completing LIBERO tasks in MuJoCo, from the evaluation pipeline I built. Click a video to play it.</p>
+                <p class="rx-roll-caption">The same simulation from two angles. It runs in Genesis, and this test did not use π0.5. Click either video to play both.</p>
             </div>
         </section>
 
@@ -359,20 +347,35 @@
         });
       }
       /* rollout videos: click to play / pause; state follows the video itself */
-      document.querySelectorAll('.rx-roll').forEach((f) => {
-        const v = f.querySelector('video');
-        const btn = f.querySelector('.rx-roll-play');
+      /* two angles of one simulation: they play, pause and stay in step together */
+      const rolls = [...document.querySelectorAll('.rx-roll')].map((f) => ({
+        f, v: f.querySelector('video'), btn: f.querySelector('.rx-roll-play')
+      }));
+      rolls.forEach(({ f, v, btn }) => {
         const label = btn.getAttribute('aria-label').replace(/^Play: /, '');
         const sync = () => {
           const playing = !v.paused && !v.ended;
           f.classList.toggle('is-playing', playing);
           btn.setAttribute('aria-label', (playing ? 'Pause: ' : 'Play: ') + label);
         };
-        const toggle = () => { if (v.paused || v.ended) v.play().catch(() => {}); else v.pause(); };
+        const toggle = () => {
+          const start = v.paused || v.ended;
+          rolls.forEach((r) => {
+            if (!start) { r.v.pause(); return; }
+            if (r.v !== v && Math.abs(r.v.currentTime - v.currentTime) > 0.1) r.v.currentTime = v.currentTime;
+            r.v.play().catch(() => {});
+          });
+        };
         btn.addEventListener('click', toggle);
         v.addEventListener('click', toggle);
         ['play', 'playing', 'pause', 'ended'].forEach((ev) => v.addEventListener(ev, sync));
       });
+      if (rolls.length > 1) {
+        const [lead, ...rest] = rolls.map((r) => r.v);
+        lead.addEventListener('timeupdate', () => rest.forEach((o) => {
+          if (!lead.paused && o.readyState > 2 && Math.abs(o.currentTime - lead.currentTime) > 0.25) o.currentTime = lead.currentTime;
+        }));
+      }
     })();
     </script>
 </body>

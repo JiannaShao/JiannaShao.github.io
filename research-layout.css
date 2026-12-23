@@ -493,9 +493,9 @@ html body .rx .rx-body-wide p{ max-width:none; }
 
 /* ---------- Part II: 2 x 2 rollout videos ---------- */
 .rx-rollouts{ margin-top:clamp(22px, 3vw, 36px); }
-.rx-roll-grid{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:clamp(12px, 2vw, 22px); max-width:760px; }
+.rx-roll-grid{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:clamp(12px, 2vw, 22px); }
 .rx-roll{ position:relative; margin:0; }
-.rx-roll video{ display:block; width:100%; aspect-ratio:1 / 1; object-fit:cover; background:#1E2C43; cursor:pointer; }
+.rx-roll video{ display:block; width:100%; height:auto; aspect-ratio:16 / 9; object-fit:cover; background:#1E2C43; cursor:pointer; }
 .rx-roll-play{
   position:absolute; left:50%; top:calc(50% - 22px); transform:translate(-50%, -50%);
   width:58px; height:58px; border-radius:50%; border:0; padding:0;
@@ -583,3 +583,6 @@ html body .rx .rx-body-wide p{ max-width:none; }
 .rx-training li{ display:flex; flex-direction:column; gap:2px; }
 .rx-training li b{ font-weight:500; font-size:15px; color:var(--t-ink); }
 .rx-training li span{ font-size:13px; color:var(--t-muted); }
+
+/* two views of one simulation: stacked on phones, where side by side is too small to read */
+@media (max-width:560px){ .rx-roll-grid{ grid-template-columns:minmax(0, 1fr); gap:16px; } }
