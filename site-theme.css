@@ -650,7 +650,7 @@ html body .tagline{
   color:#1E2C43;
 }
 html[data-theme="dark"] body .tagline{ color:#F3EFE8; }
-html body .tagline + .tl{ padding-top:clamp(24px, 2.6vw, 38px); }
+html body .tagline + .tl{ padding-top:clamp(56px, 5.6vw, 84px); }
 
 /* =========================================================
    FEATURED PORTFOLIOS — one wide lead, then a big painting
@@ -711,3 +711,21 @@ html body .project-copy .project-link{ padding-top:14px; font-size:14px; }
   html body #work .work-lead{ grid-template-columns:minmax(0, 1.45fr) minmax(0, 1fr); }
   html body #work .work-copy .explore-btn{ white-space:nowrap; padding-inline:18px !important; }
 }
+
+/* =========================================================
+   HOME — big centred section titles, all one size, sitting
+   close above their cards.
+   ========================================================= */
+.big-head{ container-type:inline-size; }
+html body .big-head h2.big-title:not(#gx){
+  margin:0 0 max(.05em, 6px) !important; padding:0; max-width:none; text-align:center;
+  font-size:11.65cqi !important; line-height:1.02 !important; letter-spacing:0 !important;
+  white-space:nowrap; color:#1E2C43 !important;
+}
+html body #work .big-title.big-title:not(#gx), html body #resume .big-title.big-title:not(#gx){ color:#E28068 !important; }
+html body #art .big-title.big-title:not(#gx){ color:#7CC5A0 !important; }
+html[data-theme="dark"] body .big-head h2.big-title:not(#gx){ color:#F3EFE8 !important; }
+html body #resume .big-head + .resume-heading-row{ margin-top:0 !important; padding-top:0 !important; }
+html body #resume .big-head + .resume-heading-row > .doc-grid{ margin-top:0 !important; }
+html body #timeline + #work#work{ padding-top:clamp(72px, 7.4vw, 108px) !important; }
+@media (max-width:800px){ #contact .big-head{ margin-bottom:14px; } }
