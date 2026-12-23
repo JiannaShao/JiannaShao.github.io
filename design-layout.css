@@ -375,9 +375,9 @@ html body .dx .final-project{ width:100% !important; margin-top:8px; }
   position:relative;
   aspect-ratio:1201 / 762;
   border-radius:14px;
-  background:var(--t-card);
+  background:#fefefe;      /* same white as the model photo, which slides on hover */
   border:1px solid var(--t-line);
-  overflow:visible;
+  overflow:hidden;
 }
 .dx-explode img{
   position:absolute;
@@ -433,8 +433,8 @@ html body .dx .dx-ex-labels li{
   transform:translate(-50%, -50%);
   padding:5px 10px;
   border-radius:6px;
-  background:var(--t-fill);
-  color:#fff;
+  background:#1E2C43 !important;
+  color:#fff !important;
   font-size:12px !important;
   font-weight:600;
   letter-spacing:.06em;

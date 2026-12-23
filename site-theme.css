@@ -498,8 +498,8 @@ html body .doc-sheet img{ position:relative; inset:auto; display:block; }
 
 /* =========================================================
    TIMELINE — a slim calendar ruler across the page. Each entry is
-   a box with its title inside: solid from start to end, and a
-   lighter tint where the title needs more room than the dates.
+   a box from start to end with its title inside; short ones are
+   as wide as their title, with the exact dates on hover.
    --s and --e are months after January 2025. A dated list of the
    same boxes on small screens.
    ========================================================= */
@@ -543,11 +543,10 @@ html body .tl-head h2{ margin:0; font-size:28px; font-weight:400; line-height:1;
   .tl-list li{ --span:calc((var(--e) - var(--s)) / var(--T) * 100cqw - 3px); grid-row:var(--r); grid-column:1; display:block; position:relative; justify-self:start; margin-left:calc(var(--s) / var(--T) * 100cqw); min-width:var(--span); }
   .tl-list b{
     display:block; padding:0 9px; line-height:25px; white-space:nowrap;
-    background:linear-gradient(var(--c), var(--c)) 0 0 / var(--span) 100% no-repeat, color-mix(in srgb, var(--c) 42%, var(--t-page));
   }
   /* still going: anchored to today, with a pointed end */
   .tl-list .is-now{ --span:calc((var(--e) - var(--s)) / var(--T) * 100cqw); justify-self:end; margin-left:0; }
-  .tl-list .is-now b{ padding-right:15px; background-position:100% 0, 0 0; border-radius:3px 0 0 3px; clip-path:polygon(0 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 0 100%); }
+  .tl-list .is-now b{ padding-right:15px; border-radius:3px 0 0 3px; clip-path:polygon(0 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 0 100%); }
   /* dates and place appear when a box is pointed at */
   .tl-list small{ position:absolute; z-index:3; left:0; bottom:calc(100% + 3px); padding:4px 9px; border-radius:3px; background:var(--tl-text); color:var(--t-page); white-space:nowrap; opacity:0; pointer-events:none; transition:opacity .15s ease; }
   .tl-list .is-now small{ left:auto; right:0; }
@@ -559,7 +558,6 @@ html[data-theme="dark"] .tl{ --tl-text:#F3EFE8; --tl-grid:rgba(243,239,232,.13);
 html[data-theme="dark"] .tl-list .tl-edu{ --tl-on:#1E2C43; }
 @media (min-width:1280px){
   html[data-theme="dark"] .tl-list small{ color:#1E2C43; }
-  html[data-theme="dark"] .tl-list b{ background-color:color-mix(in srgb, var(--c) 48%, #F3EFE8); }
 }
 html body .gx-merch{ background:#F9FCFB; padding:clamp(18px, 2.6vw, 32px); }
 @media (max-width:700px){ html body .gx-merch{ padding:18px 16px; } }
