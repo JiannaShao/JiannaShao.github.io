@@ -547,6 +547,8 @@ html body .tl-head h2{ margin:0; font-size:28px; font-weight:400; line-height:1;
   /* still going: anchored to today, with a pointed end */
   .tl-list .is-now{ --span:calc((var(--e) - var(--s)) / var(--T) * 100cqw); justify-self:end; margin-left:0; }
   .tl-list .is-now b{ padding-right:15px; border-radius:3px 0 0 3px; clip-path:polygon(0 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 0 100%); }
+  .tl-list li[style*="--s:12;"] b{ padding:0 4px; text-align:center; }
+  .tl-list li[style*="--s:23;"] b{ padding:0 11px 0 6px; }
   /* dates and place appear when a box is pointed at */
   .tl-list small{ position:absolute; z-index:3; left:0; bottom:calc(100% + 3px); padding:4px 9px; border-radius:3px; background:var(--tl-text); color:var(--t-page); white-space:nowrap; opacity:0; pointer-events:none; transition:opacity .15s ease; }
   .tl-list .is-now small{ left:auto; right:0; }
