@@ -500,8 +500,8 @@ html body .doc-sheet img{ position:relative; inset:auto; display:block; }
    TIMELINE — a slim calendar ruler across the page. Each entry is
    a box from start to end with its title inside; short ones are
    as wide as their title, with the exact dates on hover.
-   --s and --e are months after January 2025. A dated list of the
-   same boxes on small screens.
+   --s and --e are months after January 2025. Smaller screens show
+   the Currently box instead.
    ========================================================= */
 .tl{
   --tl-text:#1E2C43; --tl-grid:rgba(30,44,67,.14); --tl-on:#1E2C43;
@@ -525,8 +525,6 @@ html body .tl-head h2{ margin:0; font-size:28px; font-weight:400; line-height:1;
 .tl-list small span{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
 .tl-list time{ font-family:var(--t-cond); font-weight:500; letter-spacing:.02em; text-transform:uppercase; white-space:nowrap; color:var(--tl-text); }
 .tl-list b{ box-sizing:border-box; padding:5px 10px; border-radius:3px; background:var(--c); color:var(--tl-on); font-size:13px; font-weight:600; line-height:18px; }
-@media (min-width:700px) and (max-width:1279px){ .tl-list{ grid-template-columns:1fr 1fr; } }
-@media (min-width:801px) and (max-width:1279px){ .tl{ padding-right:30px; } }
 
 @media (min-width:1280px){
   .tl{ --T:24.4; }
@@ -561,6 +559,79 @@ html[data-theme="dark"] .tl-list .tl-edu{ --tl-on:#1E2C43; }
 @media (min-width:1280px){
   html[data-theme="dark"] .tl-list small{ color:#1E2C43; }
 }
+/* =========================================================
+   CURRENTLY — current roles, shown instead of the timeline on
+   screens too small for the full calendar
+   ========================================================= */
+html body .now-roles{
+  display:grid;
+  grid-template-columns:auto minmax(0, 1fr);
+  gap:clamp(16px, 3vw, 40px);
+  align-items:center;
+  margin:0 0 clamp(48px, 6vw, 80px);
+  padding:clamp(20px, 2.4vw, 30px) clamp(22px, 3vw, 40px);
+  background:#F8BCAB;
+  color:#1E2C43;
+}
+html body .now-roles .now-label{
+  margin:0;
+  display:flex; align-items:center; gap:10px;
+  font-family:var(--t-cond);
+  font-size:15px; font-weight:500;
+  letter-spacing:.12em; text-transform:uppercase;
+  color:#1E2C43 !important;
+}
+html body .now-dot{
+  width:9px; height:9px; border-radius:50%;
+  background:#1E2C43;
+  box-shadow:0 0 0 0 rgba(30,44,67,.45);
+  animation:now-pulse 2.4s ease-out infinite;
+}
+@keyframes now-pulse{ 0%{ box-shadow:0 0 0 0 rgba(30,44,67,.45); } 70%,100%{ box-shadow:0 0 0 9px rgba(30,44,67,0); } }
+@media (prefers-reduced-motion: reduce){ html body .now-dot{ animation:none; } }
+html body .now-roles ul{
+  list-style:none; margin:0; padding:0;
+  display:grid;
+  grid-template-columns:repeat(4, minmax(0, 1fr));
+  gap:14px 24px;
+}
+html body .now-roles li{
+  display:flex; flex-direction:column; gap:3px;
+  padding-left:14px;
+  border-left:2px solid rgba(30,44,67,.3);
+}
+html body .now-roles li b{
+  font-family:'DM Serif Display', Georgia, serif;
+  font-weight:400;
+  font-size:clamp(16px, 1.35vw, 19px);
+  line-height:1.2;
+  color:#1E2C43;
+}
+html body .now-roles li span{
+  font-size:13px; line-height:1.4;
+  color:#3B4A63;
+}
+html body .now-roles{ grid-template-columns:minmax(0, 1fr); }
+html body .now-roles ul{ grid-template-columns:repeat(5, minmax(0, 1fr)); }
+@media (max-width:999px){
+  html body .now-roles ul{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  html body .now-roles li:first-child{ grid-column:1 / -1; }
+}
+@media (max-width:520px){ html body .now-roles ul{ grid-template-columns:minmax(0, 1fr); } }
+/* one or the other: the timeline where the whole calendar fits, this box everywhere else */
+@media (min-width:1280px){ html body .now-roles{ display:none; } }
+@media (max-width:1279px){ .tl{ display:none; } }
+/* Currently: white card with a peach outline; every column centred vertically */
+html body .now-roles{ background:#FFFFFF; border:2px solid #F8BCAB; align-items:center; }
+html body .now-roles ul{ align-items:center; }
+html body .now-roles li{ justify-content:center; align-self:stretch; border-left-color:#F8BCAB; }
+/* Currently box in dark mode: slate card, peach outline, cream text */
+html[data-theme="dark"] body .now-roles{ background:#364959 !important; border-color:#F8BCAB !important; }
+html[data-theme="dark"] body .now-roles li b{ color:#F3EFE8 !important; }
+html[data-theme="dark"] body .now-roles li span{ color:#C3CBD3 !important; }
+html[data-theme="dark"] body .now-roles .now-label{ color:#F8BCAB !important; }
+html[data-theme="dark"] body .now-dot{ background:#F8BCAB; animation-name:now-pulse-dark; }
+@keyframes now-pulse-dark{ 0%{ box-shadow:0 0 0 0 rgba(248,188,171,.5); } 70%,100%{ box-shadow:0 0 0 9px rgba(248,188,171,0); } }
 html body .gx-merch{ background:#F9FCFB; padding:clamp(18px, 2.6vw, 32px); }
 @media (max-width:700px){ html body .gx-merch{ padding:18px 16px; } }
 html body .rx-rollouts{ background:#F9FCFB; padding:clamp(20px, 2.6vw, 36px); }
