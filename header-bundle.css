@@ -6,7 +6,7 @@
    whatever shape the window is.
    ========================================================= */
 html body .hero.hb{
-  --mat:#F2FDFF; --mat-line:#F09A83; --mat-op:.7; --hb-shade:30,44,67;
+  --mat:#2A3B52; --mat-line:#F09A83; --mat-op:.92; --hb-shade:6,11,20;
   --hb-rail:0px;   /* room kept clear on the right for the page scroller */
   --hb-h:max(420px, min(95vh, 62.2vw));
   position:relative; height:var(--hb-h); min-height:0 !important; padding:0 !important;
@@ -85,6 +85,11 @@ html body .hero.hb .hero-postcard-hint:not(#gx){
 /* only the envelope itself is clickable, not the empty room above it (stamps sit there) */
 html body .hero.hb .hero-postcard-wrap, html body .hero.hb .hero-postcard{ pointer-events:none; }
 html body .hero.hb .hero-postcard::after{ content:""; position:absolute; inset:26% 9.8% 14%; cursor:pointer; pointer-events:auto; }
+
+/* light mode: coral scroller, so it shows over the navy mat and the pale page */
+html:not([data-theme="dark"]) body #snake-path#snake-path{ stroke:#E28068 !important; }
+html:not([data-theme="dark"]) body #snake-ghost#snake-ghost{ stroke:rgba(226,128,104,.38) !important; }
+html:not([data-theme="dark"]) body #snake-head#snake-head{ fill:#fff !important; stroke:#E28068 !important; }
 
 /* ---------- layout: computer ---------- */
 .hb-letter{ left:32.609%; top:40.579%; width:calc(767.3 * var(--u)); height:calc(494.7 * var(--u)); }
