@@ -37,7 +37,7 @@ a{color:inherit;}
 
 h1,h2,h3{
   margin:0;
-  font-family:'DM Serif Display',Georgia,serif;
+  font-family:'Kodchasan', sans-serif;
   font-weight:400;
 }
 h1{font-size:clamp(68px,10vw,136px);line-height:.86;letter-spacing:-.03em;}
@@ -4622,7 +4622,7 @@ html body .garden-subsection .sp-takeaway{ max-width:none; margin:56px 0 0; }
 .ad-prop .small-label{ margin:0 0 6px; }
 .ad-prop h4{
   margin:0 0 10px;
-  font-family:'Gulax', 'DM Serif Display', Georgia, serif;
+  font-family:'Gulax', 'Kodchasan', sans-serif;
   font-weight:400;
   font-size:28px;
   color:var(--t-ink);
@@ -4990,7 +4990,7 @@ html body .ad-stage .ad-props{
   transform:translate(-50%, 8px);
   opacity:0;
   white-space:nowrap;
-  font-family:'Gulax', 'DM Serif Display', Georgia, serif;
+  font-family:'Gulax', 'Kodchasan', sans-serif;
   font-size:22px;
   color:var(--t-ink);
   transition:opacity .3s ease, transform .3s ease;

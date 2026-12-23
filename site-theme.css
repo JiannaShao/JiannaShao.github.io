@@ -601,7 +601,7 @@ html body .now-roles li{
   border-left:2px solid rgba(30,44,67,.3);
 }
 html body .now-roles li b{
-  font-family:'DM Serif Display', Georgia, serif;
+  font-family:'Kodchasan', sans-serif;
   font-weight:400;
   font-size:clamp(16px, 1.35vw, 19px);
   line-height:1.2;
@@ -636,3 +636,78 @@ html body .gx-merch{ background:#F9FCFB; padding:clamp(18px, 2.6vw, 32px); }
 @media (max-width:700px){ html body .gx-merch{ padding:18px 16px; } }
 html body .rx-rollouts{ background:#F9FCFB; padding:clamp(20px, 2.6vw, 36px); }
 @media (max-width:700px){ html body .rx-rollouts{ padding:18px 16px; } }
+
+/* =========================================================
+   HOME — what I do, in one line under the header
+   ========================================================= */
+html body .tagline{
+  box-sizing:border-box; min-height:88px; margin:0;
+  display:flex; align-items:center;
+  padding:16px clamp(24px, 3.4vw, 48px);
+  font-family:'Kodchasan', sans-serif;
+  font-size:clamp(20px, 1.95vw, 28px); line-height:1.25;
+  text-wrap:balance;
+  color:#1E2C43;
+}
+html[data-theme="dark"] body .tagline{ color:#F3EFE8; }
+html body .tagline + .tl{ padding-top:clamp(24px, 2.6vw, 38px); }
+
+/* =========================================================
+   FEATURED PORTFOLIOS — one wide lead, then a big painting
+   beside a narrower research card
+   ========================================================= */
+html body .work-list{ display:grid; grid-template-columns:minmax(0, 7fr) minmax(0, 5fr); gap:clamp(20px, 2.4vw, 34px); }
+html body #work .work-card{ display:flex; flex-direction:column; align-items:stretch; gap:0; padding:0 !important; }
+html body #work .work-image{ display:block; padding:0; border:0; height:auto; aspect-ratio:16 / 10; }
+html body #work .work-image::before{ content:none; }
+html body #work .work-image:hover{ transform:none; }
+html body #work .work-copy{ flex:1; display:flex; flex-direction:column; align-items:flex-start; padding:clamp(20px, 2.4vw, 34px); }
+html body #work .work-copy h3{ margin:0 0 10px; font-size:clamp(27px, 2.5vw, 36px); line-height:1.12; }
+html body #work .work-copy p{ margin:0 0 10px; }
+html body #work .work-copy .work-result{ margin:2px 0 14px; }
+html body #work .work-copy .explore-btn{ margin-top:auto; }
+html body #work .work-lead{ grid-column:1 / -1; }
+html body #work .work-art .work-image, html body #work .work-research .work-image{ aspect-ratio:auto; height:clamp(260px, 29vw, 430px); }
+@media (min-width:801px){
+  html body #work .work-lead{ display:grid; grid-template-columns:minmax(0, 1.9fr) minmax(0, 1fr); }
+  html body #work .work-lead .work-image{ aspect-ratio:auto; min-height:clamp(340px, 37vw, 540px); }
+  html body #work .work-lead .work-copy{ justify-content:flex-end; }
+  html body #work .work-lead .work-copy h3{ font-size:clamp(26px, 2.7vw, 42px); }
+  html body #work .work-lead .explore-btn{ margin-top:14px; }
+}
+@media (max-width:800px){ html body .work-list{ grid-template-columns:minmax(0, 1fr); } }
+
+/* =========================================================
+   PROJECTS — two by two, the wide card swapping sides: games
+   lead the first row, the props the second. Phones get one big
+   card and three small rows.
+   ========================================================= */
+html body .project-grid{ grid-template-columns:minmax(0, 1fr); gap:clamp(14px, 1.7vw, 26px); }
+html body .project-grid .project-box{ min-height:0; padding:0; }
+html body .project-box .project-thumb{ margin:0; border:0; }
+html body .project-copy{ flex:1; display:flex; flex-direction:column; padding:clamp(16px, 2vw, 30px); }
+html body .project-box .project-copy h3{ margin:0 0 6px !important; font-size:clamp(20px, 2vw, 29px); line-height:1.15; }
+html body .project-copy p{ margin:0; line-height:1.55; }
+html body .project-copy .project-link{ padding-top:14px; font-size:14px; }
+@media (min-width:801px){
+  html body .project-grid{ grid-template-columns:repeat(9, minmax(0, 1fr)); }
+  html body .project-box{ grid-column:span 4; }
+  html body .project-box:first-child, html body .project-box:last-child{ grid-column:span 5; }
+  html body .project-box .project-thumb{ flex:none; aspect-ratio:auto; height:clamp(200px, 19vw, 290px); }
+  html body .project-box:first-child h3, html body .project-box:last-child h3{ font-size:clamp(23px, 2.4vw, 35px); }
+}
+@media (max-width:800px){
+  html body .project-lead .project-thumb{ aspect-ratio:16 / 9; }
+  html body .project-lead .project-copy{ padding:20px; }
+  html body .project-lead .project-copy h3{ font-size:27px; }
+  html body .project-box:not(.project-lead){ display:grid; grid-template-columns:36% minmax(0, 1fr); }
+  html body .project-box:not(.project-lead) .project-thumb{ position:relative; aspect-ratio:auto; height:100%; min-height:170px; }
+  html body .project-box:not(.project-lead) .project-thumb img{ position:absolute; inset:0; }
+}
+@media (max-width:520px){
+  html body .project-box:not(.project-lead){ grid-template-columns:32% minmax(0, 1fr); }
+}
+@media (min-width:801px) and (max-width:1100px){
+  html body #work .work-lead{ grid-template-columns:minmax(0, 1.45fr) minmax(0, 1fr); }
+  html body #work .work-copy .explore-btn{ white-space:nowrap; padding-inline:18px !important; }
+}

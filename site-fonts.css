@@ -2,10 +2,10 @@
    SITE FONTS — Gulax (VTF Gulax by Morgan Gilbert, SIL OFL,
    see fonts/Gulax-OFL.txt) for the big headings on every page.
    Loaded last; the :not(#gx) bump outranks the page stylesheets.
-   Characters Gulax lacks (— – · ’) fall back to DM Serif Display.
+   Characters Gulax lacks (— – · ’) fall back to Kodchasan.
    ========================================================= */
 /* Body and serif fonts are hosted here too (no requests to Google):
-   Work Sans and DM Serif Display, SIL OFL (fonts/*-OFL.txt), Latin subset. */
+   Work Sans and Kodchasan, SIL OFL (fonts/*-OFL.txt), Latin subset. */
 @font-face{
   font-family:'Work Sans';
   src:url('fonts/WorkSans-var.woff') format('woff');
@@ -13,19 +13,21 @@
   font-style:normal;
   font-display:swap;
 }
-@font-face{
-  font-family:'DM Serif Display';
-  src:url('fonts/DMSerifDisplay-Regular.woff') format('woff');
-  font-weight:400;
+@font-face{   /* one weight for every title, so nothing gets faked bold; a wide face, so drawn slightly smaller */
+  font-family:'Kodchasan';
+  src:url('fonts/Kodchasan-SemiBold.woff2') format('woff2');
+  font-weight:100 900;
   font-style:normal;
   font-display:swap;
+  size-adjust:93%;
 }
 @font-face{
-  font-family:'DM Serif Display';
-  src:url('fonts/DMSerifDisplay-Italic.woff') format('woff');
-  font-weight:400;
+  font-family:'Kodchasan';
+  src:url('fonts/Kodchasan-SemiBoldItalic.woff2') format('woff2');
+  font-weight:100 900;
   font-style:italic;
   font-display:swap;
+  size-adjust:93%;
 }
 @font-face{
   font-family:'Gulax';
@@ -37,7 +39,7 @@
 
 html body h1:not(#gx),
 html body h2:not(#gx){
-  font-family:'Gulax', 'DM Serif Display', Georgia, serif !important;
+  font-family:'Gulax', 'Kodchasan', sans-serif !important;
   font-weight:400 !important;
   letter-spacing:.01em !important;
 }

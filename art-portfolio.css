@@ -365,7 +365,7 @@ body{
 }
 
 h1,h2,h3{
-    font-family:'DM Serif Display',Georgia,serif !important;
+    font-family:'Kodchasan', sans-serif !important;
     color:var(--t-ink) !important;
     font-weight:400 !important;
 }
