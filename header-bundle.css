@@ -36,7 +36,7 @@ html[data-theme="dark"] body .hero.hb{ --mat:#2A3B52; --mat-line:#7FD1A3; --mat-
 }
 html body .hero.hb h1.hb-name:not(#gx){
   position:absolute !important; right:auto !important; transform:translate(-50%,-50%) !important;
-  display:flex; flex-direction:column; align-items:center;
+  display:flex; flex-direction:column; align-items:flex-start; text-align:left !important;
   width:auto !important; max-width:none !important; margin:0 !important; padding:0 !important;
   font-family:'Gulax','DM Serif Display',Georgia,serif !important;
   line-height:.9 !important; letter-spacing:.02em !important; font-weight:400 !important;
@@ -50,7 +50,7 @@ html body .hero.hb .hb-name span + span{ color:#E28068 !important; }
 .hb-phone{ display:none; }
 
 /* stamps */
-.hb-stamp{ --t:calc(14 * var(--k) * var(--u)); position:absolute; z-index:1; width:calc(var(--w) * var(--u)); transform:translate(-50%,-50%) rotate(var(--r)); transition:scale .28s cubic-bezier(.3,1.5,.5,1); filter:drop-shadow(0 calc(8 * var(--k) * var(--u)) calc(14 * var(--k) * var(--u)) rgba(var(--hb-shade),.4)); }
+.hb-stamp{ --t:calc(14 * var(--k) * var(--u)); position:absolute; z-index:1; width:calc(var(--w) * var(--u)); translate:-50% -50%; rotate:var(--r); transform-origin:50% 50%; transition:scale .28s cubic-bezier(.3,1.5,.5,1); filter:drop-shadow(0 calc(8 * var(--k) * var(--u)) calc(14 * var(--k) * var(--u)) rgba(var(--hb-shade),.4)); }
 .hb-stamp i{
   display:block; padding:calc(11 * var(--k) * var(--u)); background:#fff;
   -webkit-mask:linear-gradient(#000 0 0) content-box, radial-gradient(circle calc(var(--t) * .357), transparent 94%, #000) calc(var(--t) * -.5) calc(var(--t) * -.5) / var(--t) var(--t) round;
@@ -80,7 +80,7 @@ html body .hero.hb .hero-postcard-hint:not(#gx){
   color:#1E2C43 !important; background:none; text-align:center; font-size:clamp(9.5px, 2.7cqw, 21px) !important;
 }
 @media (hover:hover) and (pointer:fine){
-  .hb-stamp:hover{ scale:1.16; z-index:2; }
+  .hb-stamp:hover{ scale:1.12; z-index:2; }
 }
 /* only the envelope itself is clickable, not the empty room above it (stamps sit there) */
 html body .hero.hb .hero-postcard-wrap, html body .hero.hb .hero-postcard{ pointer-events:none; }
