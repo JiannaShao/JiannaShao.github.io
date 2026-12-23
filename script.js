@@ -490,7 +490,8 @@
         const ENV_D = 0.06;
         // Phones have less room above the box (the name sits right on top), so the
         // envelope starts a little smaller and lower there; the card still rises fully out.
-        const PHONE = window.matchMedia('(max-width: 800px)').matches;
+        // (not needed when the envelope sits on the bundle of letters: the card rises over the big one)
+        const PHONE = !postcardHost.closest('.hb') && window.matchMedia('(max-width: 800px)').matches;
         const ENV_SCALE = PHONE ? 0.6 : 0.7;   // envelope + card start smaller...
         const ENV_Y = PHONE ? -0.36 : -0.12;   // ...and low, so the card can rise out in frame
 
@@ -764,8 +765,8 @@
         const MOBILE = window.matchMedia('(max-width: 800px)');
         function resizePostcard() {
           const rect = postcardHost.getBoundingClientRect();
-          const width = Math.max(1, rect.width);
-          const height = Math.max(1, rect.height);
+          const width = Math.max(1, postcardHost.clientWidth || rect.width);    // unrotated size
+          const height = Math.max(1, postcardHost.clientHeight || rect.height);
           const padX = MOBILE.matches ? 0 : Math.round(width * 0.06);  // phones: no sideways overflow
           const padY = Math.round(height * 0.34);
           const cw = width + padX * 2;
@@ -972,7 +973,7 @@
 
         // ---- intro: "Jianna" and "Shao" slide out from behind the envelope ----
         function playNameIntro() {
-          if (!heroName || reduceMotion) { showNamePlain(); shakeT0 = clock.elapsedTime; return; }
+          if (!heroName || reduceMotion || heroName.closest('.hb')) { showNamePlain(); shakeT0 = clock.elapsedTime; return; }
           env.updateMatrixWorld(true);
           const cRect = renderer.domElement.getBoundingClientRect();
           const corners = [[-ENV_W / 2, ENV_H / 2], [ENV_W / 2, ENV_H / 2], [-ENV_W / 2, -ENV_H / 2], [ENV_W / 2, -ENV_H / 2]]

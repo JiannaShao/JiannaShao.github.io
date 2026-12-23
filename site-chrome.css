@@ -379,12 +379,13 @@ html body .side-dropdown-toggle .side-dropdown-arrow{ margin-left: auto; }
 .side-icon{
   flex: 0 0 auto;
   display: inline-flex;
-  width: 20px;
-  height: 20px;
+  margin: -.5px -2.5px;   /* grows from the centre: labels stay put */
+  width: 25px;
+  height: 25px;
 }
 .side-icon svg{
-  width: 20px;
-  height: 20px;
+  width: 25px;
+  height: 25px;
   fill:none;
   stroke:currentColor;
   stroke-width: 1.6;
