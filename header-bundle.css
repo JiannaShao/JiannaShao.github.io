@@ -109,6 +109,8 @@ html body .hero.hb .hero-postcard-wrap{ --ew:calc(496.9 * var(--u)); --cx:64.996
 
 /* small stamp: smaller price, so it clears the figure's head */
 @media (min-width:641px){ .hb-figure{ --k:.62; } }
+/* the plant and the musician trade places here; phones only show the plant */
+@media (min-width:641px){ .hb-flowers{ --art:url(Header/stamp-musician.jpg); } .hb-musician{ --art:url(Header/stamp-flowers.jpg); } }
 
 /* ---------- layout: phone ---------- */
 @media (max-width:640px){
