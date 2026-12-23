@@ -169,11 +169,10 @@
   }
   /* =====================================================
      HERO POSTCARD
-     Starts sealed in an envelope that gives a small shake
-     every few seconds. Click / tap (or Enter) to open: the
-     flap lifts, the card jumps out, the envelope drops away,
-     and the card spins slowly. Drag left/right to turn it;
-     it coasts back into the slow spin after you let go.
+     Starts sealed in an envelope that lies still. Click / tap
+     (or Enter) to open: the flap lifts, the card slides out,
+     the envelope drops away and the card lies in its place,
+     Wesleyan side up. Click, tap or swipe turns it over.
   ===================================================== */
   const postcardHost = document.getElementById('hero-postcard');
 
@@ -658,107 +657,12 @@
         postcardHost.appendChild(renderer.domElement);
         postcardHost.classList.add('is-3d');
 
-        // ---- shake effect: cartoon motion lines + a "!" (2D layer over the canvas) ----
-        const fxLayer = document.createElement('div');
-        fxLayer.className = 'postcard-fx';
-        fxLayer.setAttribute('aria-hidden', 'true');
-        postcardHost.appendChild(fxLayer);
-        const SVG_NS = 'http://www.w3.org/2000/svg';
         let fxW = 1, fxH = 1;
         const tmpV = new THREE.Vector3();
         const toScreen = (x, y) => {
           tmpV.set(x, y, ENV_D / 2).applyMatrix4(env.matrixWorld).project(camera);
           return { x: (tmpV.x + 1) / 2 * fxW, y: (1 - tmpV.y) / 2 * fxH };
         };
-        const svgEl = (tag, attrs) => {
-          const el = document.createElementNS(SVG_NS, tag);
-          Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
-          return el;
-        };
-
-        // Spots around the top of the envelope (local x, y) with the direction the
-        // lines flick (screen degrees; negative = up). Each shake uses the next pair.
-        const FX_SPOTS = {
-          tl:   { x: -ENV_W / 2,    y: ENV_H / 2,        dir: -135 },
-          tr:   { x:  ENV_W / 2,    y: ENV_H / 2,        dir: -45 },
-          topL: { x: -ENV_W * 0.28, y: ENV_H / 2,        dir: -100 },
-          topR: { x:  ENV_W * 0.02, y: ENV_H / 2,        dir: -80 },
-          sideL:{ x: -ENV_W / 2,    y: ENV_H * 0.22,     dir: -165 },
-          sideR:{ x:  ENV_W / 2,    y: ENV_H * 0.22,     dir: -15 }
-        };
-        const FX_PAIRS = [['tl', 'tr'], ['topL', 'sideR'], ['sideL', 'tr'], ['tl', 'topR'], ['topL', 'sideR'], ['sideL', 'topR']];
-        // "!" spot and tilt for each pair above, chosen to stay clear of its lines
-        // (x is a fraction of the envelope width from centre; tilt in degrees, + = right)
-        const BANG_SPOTS = [
-          { x: 0.08, tilt: 10 },
-          { x: 0.22, tilt: 18 },
-          { x: -0.06, tilt: 6 },
-          { x: 0.28, tilt: 14 },
-          { x: 0.12, tilt: 20 },
-          { x: -0.18, tilt: 8 }
-        ];
-        let fxTurn = 0;
-
-        function spawnShakeFx() {
-          env.updateMatrixWorld(true);
-          const tl = toScreen(-ENV_W / 2, ENV_H / 2);
-          const tr = toScreen(ENV_W / 2, ENV_H / 2);
-          const unit = Math.hypot(tr.x - tl.x, tr.y - tl.y) / 18;   // scales with envelope size
-          const svg = svgEl('svg', { width: fxW, height: fxH, viewBox: `0 0 ${fxW} ${fxH}` });
-          fxLayer.appendChild(svg);
-          const anims = [];
-
-          // short strokes fanning out from this shake's two spots
-          const turn = fxTurn++ % FX_PAIRS.length;
-          const pair = FX_PAIRS[turn];
-          const bangSpot = BANG_SPOTS[turn];
-          pair.forEach((key) => {
-            const spot = FX_SPOTS[key];
-            const c = toScreen(spot.x, spot.y);
-            [-26, 0, 26].forEach((spread, i) => {
-              const a = (spot.dir + spread) * Math.PI / 180;
-              const dx = Math.cos(a);
-              const dy = Math.sin(a);
-              const start = unit * 0.7;
-              const len = unit * (i === 1 ? 1.05 : 0.8);      // middle stroke a touch longer
-              const line = svgEl('line', {
-                x1: c.x + dx * start, y1: c.y + dy * start,
-                x2: c.x + dx * (start + len), y2: c.y + dy * (start + len),
-                stroke: NAVY, 'stroke-width': Math.max(2, unit * 0.3), 'stroke-linecap': 'round'
-              });
-              svg.appendChild(line);
-              anims.push(line.animate([
-                { opacity: 0, transform: 'translate(0px, 0px)' },
-                { opacity: 1, offset: 0.2 },
-                { opacity: 0, offset: 0.75 },
-                { opacity: 0, transform: `translate(${dx * unit * 1.1}px, ${dy * unit * 1.1 - unit * 0.5}px)` }
-              ], { duration: 520, delay: i * 40, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'both' }));
-            });
-          });
-
-          // a "!" a little right of centre, tilted to the right
-          const top = toScreen(ENV_W * bangSpot.x, ENV_H / 2);
-          const tilt = bangSpot.tilt;
-          const u = unit;
-          const bang = svgEl('g', {});
-          bang.appendChild(svgEl('path', {
-            d: `M ${-0.34 * u} ${-3.1 * u} L ${0.34 * u} ${-3.1 * u} L ${0.2 * u} ${-1.15 * u} L ${-0.2 * u} ${-1.15 * u} Z`,
-            fill: NAVY, stroke: NAVY, 'stroke-width': Math.max(1.5, u * 0.18), 'stroke-linejoin': 'round'
-          }));
-          bang.appendChild(svgEl('circle', { cx: 0, cy: -0.45 * u, r: 0.32 * u, fill: NAVY }));
-          svg.appendChild(bang);
-          const bx = top.x;
-          const by = top.y - u * 0.6;
-          anims.push(bang.animate([
-            { opacity: 0, transform: `translate(${bx}px, ${by + u}px) rotate(${tilt - 10}deg) scale(.5)` },
-            { opacity: 1, transform: `translate(${bx}px, ${by - u * 0.5}px) rotate(${tilt + 2}deg) scale(1.12)`, offset: 0.3 },
-            { opacity: 1, transform: `translate(${bx}px, ${by - u * 1.0}px) rotate(${tilt}deg) scale(1.05)`, offset: 0.5 },
-            { opacity: 0, transform: `translate(${bx}px, ${by - u * 2.0}px) rotate(${tilt}deg) scale(1)` }
-          ], { duration: 640, easing: 'ease-out', fill: 'both' }));
-
-          Promise.all(anims.map((an) => an.finished)).then(() => svg.remove(), () => svg.remove());
-        }
-
         // ---- fit to the header box (full-size card with breathing room) ----
         // The canvas extends past the header box on every side (more above and
         // below) so the card and envelope are never cut off mid-animation.
@@ -778,7 +682,6 @@
           renderer.domElement.style.left = `${-padX}px`;
           renderer.domElement.style.top = `${-padY}px`;
           fxW = cw; fxH = ch;
-          Object.assign(fxLayer.style, { left: `${-padX}px`, top: `${-padY}px`, width: `${cw}px`, height: `${ch}px` });
 
           const margin = 1.19;   // smaller margin = bigger postcard
           const tanBase = Math.tan(THREE.MathUtils.degToRad(BASE_FOV / 2));
@@ -812,6 +715,7 @@
         const envTop = ENV_Y + (ENV_H / 2) * ENV_SCALE;
         const peakY = envTop + (CARD_H / 2) * ENV_SCALE + 0.04;   // fully clear of the opening
         card.position.set(0, ENV_Y, 0);
+        card.rotation.y = Math.PI;
         card.scale.setScalar(ENV_SCALE);
         env.position.set(0, ENV_Y, 0);
         env.scale.setScalar(ENV_SCALE);
@@ -831,12 +735,11 @@
           state = 'opening';
           openStart = performance.now();
           wrap.classList.remove('is-sealed');
-          fxLayer.classList.add('is-done');
           describeCard();
         }
 
         // ---- turning the card over, like picking it up off a table ----
-        let showingBack = false;
+        let showingBack = true;                // it comes out with the Wesleyan side up
         let turn = null;                       // { start, from, dir } while it is in the air
         let restTilt = 0;                      // it never lands perfectly square
         let peekAt = 0;                        // one small lift after opening, to show it can turn
@@ -855,7 +758,7 @@
           showingBack = !showingBack;
           describeCard();
           turn = { start: reduceMotion ? -Infinity : performance.now(), from: card.rotation.y, dir,
-                   tiltFrom: restTilt, tiltTo: showingBack ? dir * 0.035 : 0 };
+                   tiltFrom: restTilt, tiltTo: showingBack ? 0 : dir * 0.035 };
           stillDrawn = false;
         }
 
@@ -884,45 +787,14 @@
         new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; })
           .observe(postcardHost);
 
-        const clock = new THREE.Clock();
-        const SHAKE_EVERY = 2.0;   // seconds between shakes
-        const SHAKE_LEN = 0.7;     // seconds of shaking
-        let lastFxCycle = -1;
-        let shakeT0 = Infinity;   // set when the page is revealed
 
         function animatePostcard() {
           requestAnimationFrame(animatePostcard);
-          const dt = Math.min(clock.getDelta(), 0.05);
           if (!visible) return;
-          const time = clock.elapsedTime;
-
           if (state === 'sealed') {
-            // a little shake, then rest, repeated
-            let rz = 0, by = 0;
-            if (!reduceMotion) {
-              const st = time - shakeT0;         // shakes start once the page is revealed
-              const p = st < 0 ? -1 : (st % SHAKE_EVERY) - (SHAKE_EVERY - SHAKE_LEN);
-              if (p > 0) {
-                const amp = Math.sin(Math.PI * (p / SHAKE_LEN));   // swell in and out
-                rz = 0.07 * amp * Math.sin(p * 34);
-                by = 0.03 * amp * Math.abs(Math.sin(p * 17));
-              }
-            }
-            if (!reduceMotion) {
-              const st = time - shakeT0;
-              const cycle = Math.floor(st / SHAKE_EVERY);
-              if (st >= 0 && (st % SHAKE_EVERY) > SHAKE_EVERY - SHAKE_LEN && cycle !== lastFxCycle) {
-                lastFxCycle = cycle;
-                spawnShakeFx();
-              }
-            }
-            const still = rz === 0 && by === 0;
-            if (still && stillDrawn) return;      // nothing moved: don't redraw
-            stillDrawn = still;
-            env.rotation.z = rz;
-            env.position.y = ENV_Y + by;
-            card.rotation.z = rz;
-            card.position.y = ENV_Y + by;
+            // lies still until it is opened
+            if (stillDrawn) return;
+            stillDrawn = true;
           } else if (state === 'opening') {
             const t = (performance.now() - openStart) / 1000;
             env.rotation.z = lerp(env.rotation.z, 0, 0.25);
@@ -950,7 +822,7 @@
               scene.remove(env);
               card.position.set(0, REST_Y, 0);
               card.scale.setScalar(REST_SCALE);
-              card.rotation.set(0, 0, 0);
+              card.rotation.set(0, Math.PI, 0);
               layShadow(0, 1, 1);
               state = 'resting';
               stillDrawn = false;
@@ -979,10 +851,10 @@
             } else if (peekAt && now >= peekAt) {
               const k = Math.min(1, (now - peekAt) / PEEK_MS);
               const a = 0.3 * Math.sin(Math.PI * k);           // right edge lifts, then drops back
-              card.rotation.y = -a;
+              card.rotation.y = Math.PI - a;
               card.position.z = Math.sin(a) * halfW;
               layShadow(a * 0.7, Math.cos(a), 1);
-              if (k >= 1) { peekAt = 0; card.rotation.y = 0; card.position.z = 0; layShadow(0, 1, 1); }
+              if (k >= 1) { peekAt = 0; card.rotation.y = Math.PI; card.position.z = 0; layShadow(0, 1, 1); }
               stillDrawn = false;
             } else {
               if (stillDrawn) return;                          // lying still: don't redraw
@@ -998,7 +870,7 @@
 
         // ---- intro: "Jianna" and "Shao" slide out from behind the envelope ----
         function playNameIntro() {
-          if (!heroName || reduceMotion || heroName.closest('.hb')) { showNamePlain(); shakeT0 = clock.elapsedTime; return; }
+          if (!heroName || reduceMotion || heroName.closest('.hb')) { showNamePlain(); return; }
           env.updateMatrixWorld(true);
           const cRect = renderer.domElement.getBoundingClientRect();
           const corners = [[-ENV_W / 2, ENV_H / 2], [ENV_W / 2, ENV_H / 2], [-ENV_W / 2, -ENV_H / 2], [ENV_W / 2, -ENV_H / 2]]
@@ -1031,7 +903,6 @@
           Promise.all(anims.map((a) => a.finished)).then(() => {
             heroName.style.clipPath = '';
           }, () => { heroName.style.clipPath = ''; });
-          shakeT0 = clock.elapsedTime + 1.4;        // first shake once the name has landed
         }
         whenRevealed(() => requestAnimationFrame(playNameIntro));
 

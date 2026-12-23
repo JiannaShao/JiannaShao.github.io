@@ -1,8 +1,9 @@
 /* =========================================================
    HOME HEADER — letters and stamps on a cutting mat. The mat
    is drawn by header-mat.js. Everything on the stage is sized
-   from the stage width: --u is one unit of the 1374 x 855
-   layout (390 x 560 on phones), so the picture scales as one.
+   in --u, one unit of the 1374 x 855 layout (390 x 560 on
+   phones), and placed by percentage, so the arrangement holds
+   whatever shape the window is.
    ========================================================= */
 html body .hero.hb{
   --mat:#FADCD2; --mat-line:#F09A83; --mat-op:.7; --hb-shade:30,44,67;
@@ -17,14 +18,16 @@ html[data-theme="dark"] body .hero.hb{ --mat:#2A3B52; --mat-line:#7FD1A3; --mat-
 .hb-cuts{ opacity:.45; }
 .hb-scene{
   position:absolute; z-index:1; top:50%; left:50%;
-  width:min(100%, calc(var(--hb-h) * 1374 / 855)); aspect-ratio:1374 / 855;
-  transform:translate(-50%,-50%); container-type:inline-size;
+  /* fills the header; only on very wide, short windows does it stop spreading */
+  width:min(100%, calc(var(--hb-h) * 2.2)); height:100%;
+  transform:translate(-50%,-50%); container-type:size;
 }
-.hb-stage{ --u:calc(100cqw / 1374); --k:1; position:absolute; inset:0; }
+.hb-stage{ --u:min(100cqw / 1374, 100cqh / 855); --k:1; position:absolute; inset:0; }
+.hb-stage, .hb-bg{ -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
 
 /* big letter: name, string and logo turn with it */
 .hb-letter{
-  position:absolute; z-index:3; transform:rotate(-3deg);
+  position:absolute; z-index:3; transform:translate(-50%,-50%) rotate(-3deg);
   background:#F8F6F2 url(Header/letter.jpg) center/100% 100% no-repeat;
   box-shadow:0 calc(26 * var(--u)) calc(40 * var(--u)) calc(-18 * var(--u)) rgba(var(--hb-shade),.55), 0 2px 6px rgba(var(--hb-shade),.2);
 }
@@ -44,17 +47,26 @@ html body .hero.hb .hb-name span + span{ color:#E28068 !important; }
 .hb-phone{ display:none; }
 
 /* stamps */
-.hb-stamp{ --t:calc(14 * var(--k) * var(--u)); position:absolute; z-index:1; width:calc(var(--w) * var(--u)); transform:rotate(var(--r)); filter:drop-shadow(0 calc(8 * var(--k) * var(--u)) calc(14 * var(--k) * var(--u)) rgba(var(--hb-shade),.4)); }
+.hb-stamp{ --t:calc(14 * var(--k) * var(--u)); position:absolute; z-index:1; width:calc(var(--w) * var(--u)); transform:translate(-50%,-50%) rotate(var(--r)); pointer-events:none; filter:drop-shadow(0 calc(8 * var(--k) * var(--u)) calc(14 * var(--k) * var(--u)) rgba(var(--hb-shade),.4)); }
 .hb-stamp i{
   display:block; padding:calc(11 * var(--k) * var(--u)); background:#fff;
   -webkit-mask:linear-gradient(#000 0 0) content-box, radial-gradient(circle calc(var(--t) * .357), transparent 94%, #000) calc(var(--t) * -.5) calc(var(--t) * -.5) / var(--t) var(--t) round;
   mask:linear-gradient(#000 0 0) content-box, radial-gradient(circle calc(var(--t) * .357), transparent 94%, #000) calc(var(--t) * -.5) calc(var(--t) * -.5) / var(--t) var(--t) round;
 }
-.hb-stamp img{ display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; outline:max(1px, calc(1.5 * var(--k) * var(--u))) solid #1E2C43; outline-offset:-1px; }
+.hb-stamp s{ display:block; width:100%; aspect-ratio:4/5; background:var(--art) center/cover no-repeat; outline:max(1px, calc(1.5 * var(--k) * var(--u))) solid #1E2C43; outline-offset:-1px; }
 .hb-stamp b{ position:absolute; right:calc(20 * var(--k) * var(--u)); top:calc(18 * var(--k) * var(--u)); padding:calc(2 * var(--k) * var(--u)) calc(5 * var(--k) * var(--u)); background:#fff; color:#1E2C43; font:600 calc(13 * var(--k) * var(--u))/1 Oswald,sans-serif; letter-spacing:.04em; }
+
+.hb-path{ --art:url(Header/stamp-path.jpg); }
+.hb-squirrel{ --art:url(Header/stamp-squirrel.jpg); }
+.hb-seated{ --art:url(Header/stamp-seated.jpg); }
+.hb-figure{ --art:url(Header/stamp-figure.jpg); }
+.hb-musician{ --art:url(Header/stamp-musician.jpg); }
+.hb-vase{ --art:url(Header/stamp-vase.jpg); }
+.hb-flowers{ --art:url(Header/stamp-flowers.jpg); }
 
 /* the 3D envelope: --ew is the width it is drawn at */
 html body .hero.hb .hero-postcard-wrap{
+  container-type:inline-size;
   position:absolute; z-index:4; flex:none; margin:0; max-height:none;
   width:calc(var(--ew) / .803); height:auto; aspect-ratio:608 / 630;
   left:var(--cx); top:calc(var(--cy) - var(--ew) * .0763);
@@ -62,28 +74,24 @@ html body .hero.hb .hero-postcard-wrap{
 }
 html body .hero.hb .hero-postcard-hint:not(#gx){
   left:0 !important; right:0 !important; top:74% !important; bottom:auto !important; transform:none !important;
-  color:#1E2C43 !important; background:none; text-align:center; font-size:clamp(9px, 2.7cqw, 21px) !important;
+  color:#1E2C43 !important; background:none; text-align:center; font-size:clamp(9.5px, 2.7cqw, 21px) !important;
 }
 html body .hero.hb .hero-postcard{ cursor:pointer; }
-/* shake marks around the envelope, light enough for the navy mat */
-html[data-theme="dark"] body .hb .postcard-fx line{ stroke:#F8BCAB; }
-html[data-theme="dark"] body .hb .postcard-fx path, html[data-theme="dark"] body .hb .postcard-fx circle{ fill:#F8BCAB; stroke:#F8BCAB; }
-
 /* ---------- layout: computer ---------- */
-.hb-letter{ left:calc(64.4 * var(--u)); top:calc(99.6 * var(--u)); width:calc(767.3 * var(--u)); height:calc(494.7 * var(--u)); }
+.hb-letter{ left:32.609%; top:40.579%; width:calc(767.3 * var(--u)); height:calc(494.7 * var(--u)); }
 html body .hero.hb h1.hb-name:not(#gx){ left:27.55% !important; top:76.58% !important; font-size:calc(101.2 * var(--u)) !important; }
 .hb-across{ left:49.77%; top:36.21%; width:calc(768.2 * var(--u)); --turn:0deg; }
 .hb-down{ left:67.70%; top:49.06%; width:calc(494.4 * var(--u)); --turn:90deg; }
 .hb-bow{ left:67.73%; top:36.22%; width:calc(258 * var(--u)); }
 .hb-logo{ left:67.64%; top:35.77%; height:calc(95.5 * var(--u)); }
-html body .hero.hb .hero-postcard-wrap{ --ew:calc(496.9 * var(--u)); --cx:calc(893 * var(--u)); --cy:calc(606.1 * var(--u)); --tilt:3.7deg; }
-.hb-path{ --w:226.1; --r:6.2deg; left:calc(1093.9 * var(--u)); top:calc(89.9 * var(--u)); }
-.hb-squirrel{ --w:123.6; --r:-5deg; left:calc(863.6 * var(--u)); top:calc(41.2 * var(--u)); }
-.hb-seated{ --w:134.5; --r:-3.4deg; left:calc(1176.6 * var(--u)); top:calc(561.5 * var(--u)); }
-.hb-figure{ --w:95.2; --r:5deg; left:calc(316.3 * var(--u)); top:calc(649 * var(--u)); }
-.hb-musician{ --w:124; --r:-6deg; left:calc(102.1 * var(--u)); top:calc(660.5 * var(--u)); }
-.hb-vase{ --w:137; --r:3deg; left:calc(433.7 * var(--u)); top:calc(639.2 * var(--u)); }
-.hb-flowers{ --w:136; --r:4deg; left:calc(913 * var(--u)); top:calc(225.3 * var(--u)); }
+html body .hero.hb .hero-postcard-wrap{ --ew:calc(496.9 * var(--u)); --cx:64.996%; --cy:70.889%; --tilt:3.7deg; }
+.hb-path{ --w:226.1; --r:6.2deg; left:87.842%; top:26.721%; }
+.hb-squirrel{ --w:123.6; --r:-5deg; left:67.351%; top:13.532%; }
+.hb-seated{ --w:134.5; --r:-3.4deg; left:90.528%; top:75.183%; }
+.hb-figure{ --w:95.2; --r:5deg; left:26.485%; top:82.544%; }
+.hb-musician{ --w:124; --r:-6deg; left:11.943%; top:85.994%; }
+.hb-vase{ --w:137; --r:3deg; left:36.550%; top:84.453%; }
+.hb-flowers{ --w:136; --r:4deg; left:71.397%; top:35.971%; }
 
 /* small stamp: smaller price, so it clears the figure's head */
 @media (min-width:641px){ .hb-figure{ --k:.62; } }
@@ -91,23 +99,23 @@ html body .hero.hb .hero-postcard-wrap{ --ew:calc(496.9 * var(--u)); --cx:calc(8
 /* ---------- layout: phone ---------- */
 @media (max-width:640px){
   html body .hero.hb{ --hb-h:143.6vw; }
-  .hb-scene{ width:100%; aspect-ratio:390 / 560; }
+  .hb-scene{ width:100%; }
   .hb-stage{ --u:calc(100cqw / 390); --k:.5; }
   .hb-twine.hb-wide{ display:none; }
   .hb-twine.hb-phone{ display:block; }
-  .hb-letter{ left:calc(16 * var(--u)); top:calc(84 * var(--u)); width:calc(330 * var(--u)); height:calc(226 * var(--u)); }
+  .hb-letter{ left:46.410%; top:35.179%; width:calc(330 * var(--u)); height:calc(226 * var(--u)); }
   html body .hero.hb h1.hb-name:not(#gx){ left:31.17% !important; top:63.85% !important; font-size:calc(51 * var(--u)) !important; }
   .hb-across{ left:50.12%; top:25.42%; width:calc(330 * var(--u)); --turn:0deg; }
   .hb-down{ left:74.00%; top:50.02%; width:calc(226 * var(--u)); --turn:90deg; }
   .hb-bow{ left:74.00%; top:29.04%; width:calc(138 * var(--u)); }
   .hb-logo{ left:74.00%; top:29.02%; height:calc(60 * var(--u)); }
-  html body .hero.hb .hero-postcard-wrap{ --ew:calc(223.4 * var(--u)); --cx:calc(256.8 * var(--u)); --cy:calc(376.9 * var(--u)); --tilt:7.3deg; }
-  .hb-path{ --w:102.8; --r:-10.7deg; left:calc(48.7 * var(--u)); top:calc(338.8 * var(--u)); }
-  .hb-squirrel{ --w:60; --r:-5deg; left:calc(24.1 * var(--u)); top:calc(434.6 * var(--u)); }
-  .hb-seated{ --w:48.7; --r:-3.4deg; left:calc(144.8 * var(--u)); top:calc(54.4 * var(--u)); }
-  .hb-figure{ --w:62; --r:-4deg; left:calc(274 * var(--u)); top:calc(448.7 * var(--u)); }
-  .hb-musician{ --w:54; --r:5deg; left:calc(218.5 * var(--u)); top:calc(436.1 * var(--u)); }
-  .hb-vase{ --w:64; --r:4.2deg; left:calc(74 * var(--u)); top:calc(36.4 * var(--u)); }
-  .hb-flowers{ --w:90.8; --r:5deg; left:calc(278.4 * var(--u)); top:calc(17.9 * var(--u)); }
-  html body .hero.hb .hero-postcard-hint:not(#gx){ font-size:4.2cqw !important; letter-spacing:.16em; }
+  html body .hero.hb .hero-postcard-wrap{ --ew:calc(223.4 * var(--u)); --cx:65.846%; --cy:67.295%; --tilt:7.3deg; }
+  .hb-path{ --w:102.8; --r:-10.7deg; left:25.667%; top:71.728%; }
+  .hb-squirrel{ --w:60; --r:-5deg; left:13.872%; top:84.058%; }
+  .hb-seated{ --w:48.7; --r:-3.4deg; left:43.372%; top:14.904%; }
+  .hb-figure{ --w:62; --r:-4deg; left:78.205%; top:86.799%; }
+  .hb-musician{ --w:54; --r:5deg; left:62.949%; top:83.656%; }
+  .hb-vase{ --w:64; --r:4.2deg; left:27.179%; top:13.397%; }
+  .hb-flowers{ --w:90.8; --r:5deg; left:83.026%; top:13.085%; }
+  html body .hero.hb .hero-postcard-hint:not(#gx){ font-size:5.4cqw !important; letter-spacing:.16em; }
 }

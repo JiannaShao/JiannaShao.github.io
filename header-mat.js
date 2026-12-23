@@ -65,10 +65,12 @@ window.matCutsSVG=function(w,h){
   const draw=()=>{
     const w=hero.clientWidth,h=hero.clientHeight; if(!w||!h)return;
     const phone=window.matchMedia('(max-width: 640px)').matches;
-    const z=phone?624/w:1374/scene.clientWidth, key=[w,h,z.toFixed(3)].join();
+    const z=phone?624/w:1/Math.min(scene.clientWidth/1374,scene.clientHeight/855), key=[w,h,z.toFixed(3)].join();
     if(key===last)return; last=key;
     bg.innerHTML='<div class="hb-print">'+matSVG(w*z,h*z)+'</div><div class="hb-cuts">'+matCutsSVG(w*z,h*z)+'</div>';
   };
   draw();
+  // the drawings can't be dragged out or saved from a right-click / long-press
+  ['contextmenu','dragstart','selectstart'].forEach(t=>hero.addEventListener(t,e=>e.preventDefault()));
   if('ResizeObserver' in window)new ResizeObserver(draw).observe(hero); else addEventListener('resize',draw);
 })();
