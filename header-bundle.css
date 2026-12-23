@@ -6,7 +6,7 @@
    whatever shape the window is.
    ========================================================= */
 html body .hero.hb{
-  --mat:#2A3B52; --mat-line:#F09A83; --mat-op:.92; --hb-shade:6,11,20;
+  --mat:#2E4A70; --mat-line:#F09A83; --mat-op:.92; --hb-shade:6,11,20;
   --hb-rail:0px;   /* room kept clear on the right for the page scroller */
   --hb-h:max(420px, min(95vh, 62.2vw));
   position:relative; height:var(--hb-h); min-height:0 !important; padding:0 !important;
@@ -45,7 +45,7 @@ html body .hero.hb h1.hb-name:not(#gx){
 html body .hero.hb .hb-name span{ color:#1E2C43 !important; }
 html body .hero.hb .hb-name span + span{ color:#E28068 !important; }
 .hb-twine{ position:absolute; height:auto; transform:translate(-50%,-50%) rotate(var(--turn)); overflow:visible; pointer-events:none; }
-.hb-bow{ position:absolute; height:auto; transform:translate(-50%,-50%); overflow:visible; pointer-events:none; filter:drop-shadow(0 3px 3px rgba(30,44,67,.25)); }
+.hb-knot{ position:absolute; height:auto; aspect-ratio:200 / 330; transform:translate(-50%,-30.3%); overflow:visible; pointer-events:none; filter:drop-shadow(0 3px 3px rgba(30,44,67,.25)); }
 .hb-logo{ position:absolute; width:auto; aspect-ratio:44.13 / 64; transform:translate(-50%,-50%); overflow:visible; pointer-events:none; filter:drop-shadow(0 3px 3px rgba(30,44,67,.25)); }
 .hb-phone{ display:none; }
 
@@ -92,20 +92,20 @@ html:not([data-theme="dark"]) body #snake-ghost#snake-ghost{ stroke:rgba(226,128
 html:not([data-theme="dark"]) body #snake-head#snake-head{ fill:#fff !important; stroke:#E28068 !important; }
 
 /* ---------- layout: computer ---------- */
-.hb-letter{ left:32.609%; top:40.579%; width:calc(767.3 * var(--u)); height:calc(494.7 * var(--u)); }
-html body .hero.hb h1.hb-name:not(#gx){ left:27.55% !important; top:76.58% !important; font-size:calc(101.2 * var(--u)) !important; }
-.hb-across{ left:49.77%; top:36.21%; width:calc(768.2 * var(--u)); --turn:0deg; }
-.hb-down{ left:67.70%; top:49.06%; width:calc(494.4 * var(--u)); --turn:90deg; }
-.hb-bow{ left:67.73%; top:36.22%; width:calc(258 * var(--u)); }
-.hb-logo{ left:67.64%; top:35.77%; height:calc(95.5 * var(--u)); }
+.hb-letter{ left:32.282%; top:40.035%; width:calc(775.9 * var(--u)); height:calc(504.4 * var(--u)); }
+html body .hero.hb h1.hb-name:not(#gx){ left:27.65% !important; top:76.95% !important; font-size:calc(101.2 * var(--u)) !important; }
+.hb-across{ left:49.66%; top:37.39%; width:calc(768.2 * var(--u)); --turn:0deg; }
+.hb-down{ left:68.05%; top:50.05%; width:calc(494.4 * var(--u)); --turn:90deg; }
+.hb-knot{ left:68.08%; top:37.45%; width:calc(190 * var(--u)); }
+.hb-logo{ left:68.08%; top:58.36%; height:calc(61.9 * var(--u)); }
 html body .hero.hb .hero-postcard-wrap{ --ew:calc(496.9 * var(--u)); --cx:64.996%; --cy:70.889%; --tilt:3.7deg; }
-.hb-path{ --w:237.4; --r:6.2deg; left:87.842%; top:26.721%; }
-.hb-squirrel{ --w:129.8; --r:-5deg; left:67.351%; top:13.532%; }
-.hb-seated{ --w:141.2; --r:-3.4deg; left:90.528%; top:75.183%; }
-.hb-figure{ --w:100.0; --r:5deg; left:26.485%; top:82.544%; }
-.hb-musician{ --w:130.2; --r:-6deg; left:11.943%; top:85.994%; }
-.hb-vase{ --w:143.8; --r:3deg; left:36.550%; top:84.453%; }
-.hb-flowers{ --w:142.8; --r:4deg; left:71.397%; top:35.971%; }
+.hb-path{ --w:239.1; --r:6.2deg; left:87.536%; top:25.823%; }
+.hb-squirrel{ --w:138.8; --r:-5deg; left:67.183%; top:13.871%; }
+.hb-seated{ --w:143.2; --r:-3.4deg; left:90.102%; top:75.807%; }
+.hb-figure{ --w:101.6; --r:5deg; left:26.223%; top:82.743%; }
+.hb-musician{ --w:156.8; --r:-6deg; left:7.074%; top:72.275%; }
+.hb-vase{ --w:154.4; --r:3deg; left:37.846%; top:84.380%; }
+.hb-flowers{ --w:143.2; --r:4deg; left:71.303%; top:36.029%; }
 
 /* small stamp: smaller price, so it clears the figure's head */
 @media (min-width:641px){ .hb-figure{ --k:.62; } }
@@ -121,8 +121,8 @@ html body .hero.hb .hero-postcard-wrap{ --ew:calc(496.9 * var(--u)); --cx:64.996
   html body .hero.hb h1.hb-name:not(#gx){ left:31.17% !important; top:63.85% !important; font-size:calc(51 * var(--u)) !important; }
   .hb-across{ left:50.12%; top:25.42%; width:calc(330 * var(--u)); --turn:0deg; }
   .hb-down{ left:74.00%; top:50.02%; width:calc(226 * var(--u)); --turn:90deg; }
-  .hb-bow{ left:74.00%; top:29.04%; width:calc(138 * var(--u)); }
-  .hb-logo{ left:74.00%; top:29.02%; height:calc(60 * var(--u)); }
+  .hb-knot{ left:74.00%; top:29.04%; width:calc(100 * var(--u)); }
+  .hb-logo{ left:74.00%; top:53.60%; height:calc(32.6 * var(--u)); }
   html body .hero.hb .hero-postcard-wrap{ --ew:calc(223.4 * var(--u)); --cx:65.846%; --cy:67.295%; --tilt:7.3deg; }
   .hb-path{ --w:107.9; --r:-10.7deg; left:25.667%; top:71.728%; }
   .hb-squirrel{ --w:63.0; --r:-5deg; left:13.872%; top:84.058%; }
