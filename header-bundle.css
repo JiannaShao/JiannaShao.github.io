@@ -62,8 +62,9 @@ html body .hero.hb .hero-postcard-wrap{
 }
 html body .hero.hb .hero-postcard-hint:not(#gx){
   left:0 !important; right:0 !important; top:74% !important; bottom:auto !important; transform:none !important;
-  color:#1E2C43 !important; background:none; text-align:center; font-size:clamp(8px, calc(12 * var(--u)), 15px);
+  color:#1E2C43 !important; background:none; text-align:center; font-size:clamp(9px, 2.7cqw, 21px) !important;
 }
+html body .hero.hb .hero-postcard{ cursor:pointer; }
 /* shake marks around the envelope, light enough for the navy mat */
 html[data-theme="dark"] body .hb .postcard-fx line{ stroke:#F8BCAB; }
 html[data-theme="dark"] body .hb .postcard-fx path, html[data-theme="dark"] body .hb .postcard-fx circle{ fill:#F8BCAB; stroke:#F8BCAB; }
@@ -108,5 +109,5 @@ html body .hero.hb .hero-postcard-wrap{ --ew:calc(496.9 * var(--u)); --cx:calc(8
   .hb-musician{ --w:54; --r:5deg; left:calc(218.5 * var(--u)); top:calc(436.1 * var(--u)); }
   .hb-vase{ --w:64; --r:4.2deg; left:calc(74 * var(--u)); top:calc(36.4 * var(--u)); }
   .hb-flowers{ --w:90.8; --r:5deg; left:calc(278.4 * var(--u)); top:calc(17.9 * var(--u)); }
-  html body .hero.hb .hero-postcard-hint:not(#gx){ font-size:calc(9.5 * var(--u)); }
+  html body .hero.hb .hero-postcard-hint:not(#gx){ font-size:4.2cqw !important; letter-spacing:.16em; }
 }

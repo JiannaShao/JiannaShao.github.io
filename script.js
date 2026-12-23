@@ -495,8 +495,6 @@
         const ENV_SCALE = PHONE ? 0.6 : 0.7;   // envelope + card start smaller...
         const ENV_Y = PHONE ? -0.36 : -0.12;   // ...and low, so the card can rise out in frame
 
-        const AUTO_SPEED = 0.35;              // radians per second
-        const DRAG_SENS = 0.0105;
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
         // ---- scene ----
@@ -652,6 +650,11 @@
 
         scene.add(env);
 
+        // The card's own shadow, for when it is lying on the mat
+        const cardShadowMat = new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, opacity: 0 });
+        const cardShadow = new THREE.Mesh(new THREE.PlaneGeometry(CARD_W * 1.4, CARD_H * 1.45), cardShadowMat);
+        scene.add(cardShadow);
+
         postcardHost.appendChild(renderer.domElement);
         postcardHost.classList.add('is-3d');
 
@@ -792,7 +795,7 @@
         new ResizeObserver(resizePostcard).observe(postcardHost);
         resizePostcard();
 
-        // ---- states: sealed -> opening -> spinning ----
+        // ---- states: sealed -> opening -> resting (then a click turns the card over) ----
         let state = 'sealed';
         let openStart = 0;
         wrap.classList.add('is-sealed');
@@ -802,7 +805,6 @@
 
         const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
         const easeOut = (t) => 1 - Math.pow(1 - t, 3);
-        const easeBack = (t) => { const c = 1.6; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
         const seg = (t, a, b) => THREE.MathUtils.clamp((t - a) / (b - a), 0, 1);
         const lerp = THREE.MathUtils.lerp;
 
@@ -814,54 +816,68 @@
         env.position.set(0, ENV_Y, 0);
         env.scale.setScalar(ENV_SCALE);
 
+        // Where the card lies once it is out: exactly where the envelope was, same size
+        const REST_Y = ENV_Y;
+        const REST_SCALE = ENV_W * ENV_SCALE / CARD_W;
+        card.rotation.order = 'ZYX';           // tilt on the table stays separate from the turn
+        function layShadow(lift, squash, strength) {
+          cardShadow.position.set(0.03 + lift * 0.16, REST_Y - 0.05 - lift * 0.2, -0.03);
+          cardShadow.scale.set(REST_SCALE * (0.25 + 0.75 * squash) * (1 + lift * 0.15), REST_SCALE * (1 + lift * 0.15), 1);
+          cardShadowMat.opacity = strength * (1 - lift * 0.45);
+        }
+
         function openEnvelope() {
           if (state !== 'sealed') return;
           state = 'opening';
           openStart = performance.now();
           wrap.classList.remove('is-sealed');
           fxLayer.classList.add('is-done');
-          postcardHost.removeAttribute('role');
-          postcardHost.removeAttribute('tabindex');
-          postcardHost.setAttribute('aria-label',
-            'Postcard: Family Dinner painting by Jianna Shao on the front, Wesleyan University details on the back. Drag to turn it over.');
+          describeCard();
         }
-        postcardHost.addEventListener('click', openEnvelope);
+
+        // ---- turning the card over, like picking it up off a table ----
+        let showingBack = false;
+        let turn = null;                       // { start, from, dir } while it is in the air
+        let restTilt = 0;                      // it never lands perfectly square
+        let peekAt = 0;                        // one small lift after opening, to show it can turn
+        const TURN_MS = 820;
+        const PEEK_MS = 700;
+
+        function describeCard() {
+          postcardHost.setAttribute('aria-label', showingBack
+            ? 'Postcard, back: Wesleyan University, computer science, art studio and integrative design. Press to turn it over.'
+            : 'Postcard, front: Family Dinner, a painting by Jianna Shao. Press to turn it over.');
+        }
+        // dir 1: the left edge comes up and over to the right; -1: the right edge goes over to the left
+        function turnCard(dir) {
+          if (state !== 'resting' || turn) return;
+          peekAt = 0;
+          showingBack = !showingBack;
+          describeCard();
+          turn = { start: reduceMotion ? -Infinity : performance.now(), from: card.rotation.y, dir,
+                   tiltFrom: restTilt, tiltTo: showingBack ? dir * 0.035 : 0 };
+          stillDrawn = false;
+        }
+
+        let downX = null, swiped = false;
+        postcardHost.addEventListener('pointerdown', (e) => { downX = e.clientX; swiped = false; });
+        postcardHost.addEventListener('pointerup', (e) => {
+          if (downX === null || state !== 'resting') return;
+          const dx = e.clientX - downX;
+          downX = null;
+          if (Math.abs(dx) > 30) { swiped = true; turnCard(dx > 0 ? 1 : -1); }
+        });
+        postcardHost.addEventListener('click', (e) => {
+          if (swiped) { swiped = false; return; }        // the swipe already turned it
+          if (state === 'sealed') { openEnvelope(); return; }
+          const r = postcardHost.getBoundingClientRect();
+          turnCard(e.clientX > r.left + r.width / 2 ? -1 : 1);   // the side you press is the side that lifts
+        });
         postcardHost.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openEnvelope(); }
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          e.preventDefault();
+          if (state === 'sealed') openEnvelope(); else turnCard(-1);
         });
-
-        // ---- drag to turn (only once it's out) ----
-        let angle = 0;
-        let velocity = reduceMotion ? 0 : AUTO_SPEED;
-        let dragging = false, lastX = 0, lastT = 0, dragVel = 0;
-
-        postcardHost.addEventListener('pointerdown', (e) => {
-          if (state !== 'spinning') return;
-          introStart = 0;
-          dragging = true;
-          lastX = e.clientX; lastT = performance.now(); dragVel = 0;
-          postcardHost.classList.add('is-dragging');
-          postcardHost.setPointerCapture(e.pointerId);
-        });
-        postcardHost.addEventListener('pointermove', (e) => {
-          if (!dragging) return;
-          const now = performance.now();
-          const dx = e.clientX - lastX;
-          const dt = Math.max(1, now - lastT) / 1000;
-          angle += dx * DRAG_SENS;
-          dragVel = dragVel * 0.6 + (dx * DRAG_SENS / dt) * 0.4;
-          lastX = e.clientX; lastT = now;
-        });
-        const endDrag = () => {
-          if (!dragging) return;
-          dragging = false;
-          postcardHost.classList.remove('is-dragging');
-          const idle = (performance.now() - lastT) / 1000;
-          velocity = idle > 0.12 ? 0 : THREE.MathUtils.clamp(dragVel, -9, 9);
-        };
-        postcardHost.addEventListener('pointerup', endDrag);
-        postcardHost.addEventListener('pointercancel', endDrag);
-        postcardHost.addEventListener('lostpointercapture', endDrag);
 
         // ---- animate ----
         let visible = true;
@@ -869,15 +885,10 @@
           .observe(postcardHost);
 
         const clock = new THREE.Clock();
-        const target = reduceMotion ? 0 : AUTO_SPEED;
         const SHAKE_EVERY = 2.0;   // seconds between shakes
         const SHAKE_LEN = 0.7;     // seconds of shaking
         let lastFxCycle = -1;
         let shakeT0 = Infinity;   // set when the page is revealed
-        const INTRO_TURN = Math.PI;       // a quick half-turn to show the back
-        const INTRO_MS = 700;
-        let introStart = 0;
-        let introFrom = 0;
 
         function animatePostcard() {
           requestAnimationFrame(animatePostcard);
@@ -922,14 +933,12 @@
 
             // 2) card slides straight up and fully out of the opening
             const rise = ease(seg(t, 0.32, 1.0));
-            // 3) once clear, it comes forward to the centre at full size
+            // 3) once clear, it comes down to lie where the envelope was
             const pop = seg(t, 1.0, 1.65);
-            card.position.y = lerp(lerp(ENV_Y, peakY, rise), 0, ease(pop));
-            card.scale.setScalar(lerp(ENV_SCALE, 1, easeBack(pop)));
-            // while it grows, keep its top edge from rising above where it peaked
-            const maxTop = Math.max(peakY + (CARD_H / 2) * ENV_SCALE, CARD_H / 2);
-            card.position.y = Math.min(card.position.y, maxTop - (CARD_H / 2) * card.scale.y);
+            card.position.y = lerp(lerp(ENV_Y, peakY, rise), REST_Y, ease(pop));
+            card.scale.setScalar(lerp(ENV_SCALE, REST_SCALE, ease(pop)));
             card.position.z = Math.sin(Math.PI * pop) * 0.4;
+            layShadow(1 - ease(pop), 1, ease(seg(t, 1.2, 1.65)));
 
             // 4) envelope drops away and fades
             const drop = seg(t, 1.0, 1.7);
@@ -939,30 +948,46 @@
 
             if (t >= 1.75) {
               scene.remove(env);
-              card.position.set(0, 0, 0);
-              card.scale.setScalar(1);
-              card.rotation.z = 0;
-              state = 'spinning';
-              // whip round fast to show the back, then ease into the slow spin
-              if (!reduceMotion) {
-                introStart = performance.now();
-                introFrom = angle;
-                velocity = 0;
-              } else {
-                velocity = target;
-              }
+              card.position.set(0, REST_Y, 0);
+              card.scale.setScalar(REST_SCALE);
+              card.rotation.set(0, 0, 0);
+              layShadow(0, 1, 1);
+              state = 'resting';
+              stillDrawn = false;
+              if (!reduceMotion) peekAt = performance.now() + 900;
             }
           } else {
-            if (introStart && !dragging) {
-              const k = Math.min(1, (performance.now() - introStart) / INTRO_MS);
-              angle = introFrom + INTRO_TURN * (1 - Math.pow(1 - k, 3));   // fast, then slows
-              if (k >= 1) introStart = 0;          // hand over to the normal spin below
-            } else if (!dragging) {
-              const dir = Math.sign(velocity) || 1;
-              velocity += (target * dir - velocity) * (1 - Math.exp(-dt * 1.6));
-              angle += velocity * dt;
+            const now = performance.now();
+            const halfW = CARD_W * REST_SCALE / 2;
+            if (turn) {
+              const k = Math.min(1, (now - turn.start) / TURN_MS);
+              const a = Math.PI * ease(k);                     // 0 .. half a turn
+              const up = Math.sin(a);                          // how far the edges are off the table
+              card.rotation.y = turn.from + turn.dir * a;
+              card.rotation.z = lerp(turn.tiltFrom, turn.tiltTo, ease(k));
+              card.position.set(turn.dir * up * 0.1, REST_Y + up * 0.05, up * halfW);   // high enough for the low edge to clear
+              layShadow(up, Math.abs(Math.cos(a)), 1);
+              if (k >= 1) {
+                restTilt = turn.tiltTo;
+                card.rotation.y = showingBack ? Math.PI : 0;
+                card.rotation.z = restTilt;
+                card.position.set(0, REST_Y, 0);
+                layShadow(0, 1, 1);
+                turn = null;
+                stillDrawn = false;
+              }
+            } else if (peekAt && now >= peekAt) {
+              const k = Math.min(1, (now - peekAt) / PEEK_MS);
+              const a = 0.3 * Math.sin(Math.PI * k);           // right edge lifts, then drops back
+              card.rotation.y = -a;
+              card.position.z = Math.sin(a) * halfW;
+              layShadow(a * 0.7, Math.cos(a), 1);
+              if (k >= 1) { peekAt = 0; card.rotation.y = 0; card.position.z = 0; layShadow(0, 1, 1); }
+              stillDrawn = false;
+            } else {
+              if (stillDrawn) return;                          // lying still: don't redraw
+              stillDrawn = true;
             }
-            card.rotation.y = angle;
           }
 
           renderer.render(scene, camera);
