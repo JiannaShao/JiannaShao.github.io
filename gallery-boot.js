@@ -6,5 +6,5 @@ const canDraw = (() => {
     catch (e) { return false; }
 })();
 if (loader) loader.wait("gallery");
-if (canDraw) import("./art.js?v=18");
+if (canDraw) import("./art.js?v=19");
 else location.replace("art-portfolio.html");

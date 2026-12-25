@@ -9,18 +9,16 @@ html, html body{ background:var(--g-page); }
 
 html body .home-button{
   top:24px; left:24px; min-height:46px; box-sizing:border-box; padding:10px 20px 10px 16px;
-  border:0; border-radius:0; background:var(--g-ink); color:#fff; box-shadow:none;
+  border:0; border-radius:0; background:#fff; color:#1E2C43; box-shadow:none;
   -webkit-backdrop-filter:none; backdrop-filter:none; font:500 16px/1 'Work Sans', sans-serif; letter-spacing:0;
 }
-html[data-theme="dark"] body .home-button{ background:#F8BCAB; color:#1E2C43; }
-html body .home-button:hover{ background:var(--g-coral); color:#1E2C43; transform:none; }
+html body .home-button:hover{ background:#F8BCAB; color:#1E2C43; transform:none; }
 html body .home-button:focus-visible{ outline:3px solid var(--g-coral); outline-offset:3px; }
 
+/* the page's heading, kept for screen readers only */
 html body h1.gallery-title{
-  top:18px; margin:0; font:400 44px/1.1 'Gulax', 'Kodchasan', sans-serif; letter-spacing:0;
-  color:var(--g-ink);
+  position:absolute !important; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap;
 }
-html[data-theme="dark"] body h1.gallery-title{ color:#F3EFE8 !important; }
 
 /* what a painting is about: a paper card with a coral edge, like the wall labels */
 html body .artwork-info{
@@ -42,7 +40,7 @@ html body .instructions{
 }
 html body .instructions kbd, html body .bench-hint kbd{ min-width:26px; height:26px; border-radius:3px; font-size:13px; font-weight:600; }
 html body .bench-hint{ bottom:92px; border-radius:0; font-size:16px; }
-@media (max-width:1180px){ html body .instructions{ left:24px; transform:none; flex-wrap:wrap; max-width:calc(100vw - 320px); } }
+@media (max-width:1360px){ html body .instructions{ left:24px; transform:none; flex-wrap:wrap; max-width:calc(100vw - 320px); } }
 
 /* music player: same shape, drawn in the site's colours */
 html body .music-player{ right:24px; bottom:24px; }
@@ -53,18 +51,15 @@ html body .mp-title{ font-size:23px; }
 html body .mp-artist{ font-size:13px; color:#D5DDE6; }
 html body .mp-time{ font-size:12px; color:#D5DDE6; }
 html body .mp button:not(.mp-play){ filter:brightness(0) saturate(100%) invert(14%) sepia(22%) saturate(1500%) hue-rotate(181deg); }
-html body .mp-play{ background-color:var(--g-coral) !important; background-image:none !important; filter:none; left:39.6%; width:20.8%; height:auto; aspect-ratio:1; }
+html body .mp-play{ background-color:#F8BCAB !important; background-image:none !important; filter:none; left:39.6%; width:20.8%; height:auto; aspect-ratio:1; }
 html body .mp-play::before{ content:""; position:absolute; inset:0; margin:auto; width:34%; height:40%; left:7%; background:var(--g-ink); clip-path:polygon(0 0, 100% 50%, 0 100%); }
 html body .mp-play.is-playing::before{ left:0; clip-path:polygon(0 0, 34% 0, 34% 100%, 0 100%, 0 0, 66% 0, 100% 0, 100% 100%, 66% 100%, 66% 0); }
 html body .mp button:focus-visible, html body .mp-range:focus-visible{ outline:3px solid var(--g-coral); outline-offset:3px; }
 html body .mp-vol-icon{ filter:brightness(0) saturate(100%) invert(14%) sepia(22%) saturate(1500%) hue-rotate(181deg); }
-html body .mp-range{ height:2.2%; border-radius:99px; background:linear-gradient(90deg, var(--g-coral) 0 var(--fill, 0%), #C9CFD6 var(--fill, 0%) 100%); }
+html body .mp-range{ height:2.2%; border-radius:99px; background:linear-gradient(90deg, #F8BCAB 0 var(--fill, 0%), #C9CFD6 var(--fill, 0%) 100%); }
 html body .mp-volume::-webkit-slider-thumb{ background:var(--g-ink); box-shadow:none; }
 html body .mp-volume::-moz-range-thumb{ background:var(--g-ink); box-shadow:none; }
 /* only one album, so no album menu */
 html body .mp-menu, html body .album-menu{ display:none; }
 html body .mp-progress{ left:6%; width:88%; }
 
-/* the walls are navy, so the button is light coral and the title sits on paper */
-html body .home-button{ background:#F8BCAB; color:#1E2C43; }
-html:not([data-theme="dark"]) body h1.gallery-title{ padding:4px 22px 6px; background:var(--g-paper); }

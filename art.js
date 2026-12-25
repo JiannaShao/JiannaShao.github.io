@@ -29,8 +29,8 @@ const scene =
 // dim, so the walls are mixed lighter here to land on the site's navy, #1E2C43.
 const NIGHT = document.documentElement.dataset.theme === "dark";
 const PAL = NIGHT
-    ? { wall: "#2C4163", accent: "#2C4163", ceiling: "#2A3B52", column: "#4A6076", mat: "#2A3B52", line: "#7FD1A3", frame: "#0F1826", mount: "#F3EFE8", trim: "#F8BCAB", bench: "#8E98A3" }
-    : { wall: "#2C4163", accent: "#2C4163", ceiling: "#F9FCFB", column: "#FFFFFF", mat: "#FFFFFF", line: "#F09A83", frame: "#1E2C43", mount: "#FFFFFF", trim: "#E28068", bench: "#A3ABB4" };
+    ? { wall: "#2C4163", accent: "#2C4163", ceiling: "#2A3B52", column: "#4A6076", mat: "#2A3B52", line: "#7FD1A3", frame: "#0F1826", mount: "#F3EFE8", trim: "#F8BCAB", bench: "#B0B8C1" }
+    : { wall: "#2C4163", accent: "#2C4163", ceiling: "#F9FCFB", column: "#FFFFFF", mat: "#FFFFFF", line: "#F09A83", frame: "#1E2C43", mount: "#FFFFFF", trim: "#E28068", bench: "#C6CCD3" };
 
 scene.background =
     new THREE.Color(PAL.ceiling);
@@ -357,6 +357,47 @@ const furnitureColliders = [];
 
 
 /*
+    The outline of an object seen from above, as a grid of filled cells, for
+    things too curved for a box. Call it while the object is still unturned.
+*/
+function makeFootprint(object, box) {
+    const cell = 0.08;
+    const nx = Math.ceil((box.max.x - box.min.x) / cell), nz = Math.ceil((box.max.z - box.min.z) / cell);
+    const grid = new Uint8Array(nx * nz);
+    const p = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
+    object.traverse((o) => {
+        if (!o.isMesh || o.userData.ball) return;
+        const pos = o.geometry.attributes.position, idx = o.geometry.index;
+        const n = idx ? idx.count : pos.count;
+        for (let i = 0; i < n; i += 3) {
+            for (let k = 0; k < 3; k++) p[k].fromBufferAttribute(pos, idx ? idx.getX(i + k) : i + k).applyMatrix4(o.matrixWorld);
+            const [a, b, c] = p;
+            const area = (b.x - a.x) * (c.z - a.z) - (c.x - a.x) * (b.z - a.z);
+            if (Math.abs(area) < 1e-7) continue;      // seen edge-on from above
+            const cells = (v, lo) => Math.floor((v - lo) / cell);
+            const x0 = Math.max(0, cells(Math.min(a.x, b.x, c.x), box.min.x)), x1 = Math.min(nx - 1, cells(Math.max(a.x, b.x, c.x), box.min.x));
+            const z0 = Math.max(0, cells(Math.min(a.z, b.z, c.z), box.min.z)), z1 = Math.min(nz - 1, cells(Math.max(a.z, b.z, c.z), box.min.z));
+            for (let z = z0; z <= z1; z++) for (let x = x0; x <= x1; x++) {
+                const px = box.min.x + (x + 0.5) * cell, pz = box.min.z + (z + 0.5) * cell;
+                const u = ((b.x - px) * (c.z - pz) - (c.x - px) * (b.z - pz)) / area;
+                const v = ((c.x - px) * (a.z - pz) - (a.x - px) * (c.z - pz)) / area;
+                if (u >= 0 && v >= 0 && u + v <= 1) grid[z * nx + x] = 1;
+            }
+        }
+    });
+    return {
+        touches(x, z, radius) {
+            const gx = (x - box.min.x) / cell, gz = (z - box.min.z) / cell, r = radius / cell;
+            for (let j = Math.max(0, Math.floor(gz - r)); j <= Math.min(nz - 1, Math.ceil(gz + r)); j++)
+                for (let i = Math.max(0, Math.floor(gx - r)); i <= Math.min(nx - 1, Math.ceil(gx + r)); i++)
+                    if (grid[j * nx + i] && Math.hypot(i + 0.5 - gx, j + 0.5 - gz) < r) return true;
+            return false;
+        }
+    };
+}
+
+
+/*
     Returns true if the camera/player would intersect
     a piece of furniture at the proposed position.
 */
@@ -387,6 +428,10 @@ function furnitureCollision(newPosition) {
         if (collider.obb) {
             // angled collider: test the player's circle in the object's own frame
             const local = newPosition.clone().applyMatrix4(collider.obb);
+            if (collider.outline) {
+                if (collider.outline.touches(local.x, local.z, playerRadius)) return true;
+                continue;
+            }
             const cx = Math.max(box.min.x, Math.min(local.x, box.max.x));
             const cz = Math.max(box.min.z, Math.min(local.z, box.max.z));
             if (Math.hypot(local.x - cx, local.z - cz) < playerRadius) return true;
@@ -585,6 +630,8 @@ const BENCH_FACE_YAW = Math.PI / 2 + BENCH_TURN;
 const BENCH_SEAT_SHIFT = 0.6;     // 0 = middle of the ledge, 1 = near its left end
 const BENCH_LENGTH = 7.6;         // along the wall (uniform scale: the ledge lands at seat height)
 
+const BENCH_TALLER = 1.18;        // height only; the balls are kept round
+
 const SEATED_EYE = 1.05;
 
 const bench = {
@@ -627,11 +674,32 @@ furnitureLoader.load(
     BENCH_PATH,
     (gltf) => {
         const model = gltf.scene;
+        const benchGrey = new THREE.MeshStandardMaterial({ color: PAL.bench, roughness: 0.8 });
+        const ballWhite = new THREE.MeshStandardMaterial({ color: "#FFFFFF", roughness: 0.55, emissive: "#FFFFFF", emissiveIntensity: 0.14 });
         model.traverse((o) => {
             if (o.isMesh) {
                 o.castShadow = true; o.receiveShadow = true;
-                o.material = new THREE.MeshStandardMaterial({ color: PAL.bench, roughness: 0.8 });
+                o.material = benchGrey;
             }
+        });
+
+        // the loose balls are separate parts (the bench itself is "Part 1"):
+        // white, and squashed back so the extra height leaves them round, with
+        // their tops still showing over the rim
+        const balls = [];
+        model.traverse((o) => { if (/^Part_?\s?[234]/.test(o.name)) balls.push(o); });
+        balls.forEach((ball) => {
+            let high = -Infinity;
+            ball.traverse((o) => {
+                if (!o.isMesh) return;
+                o.material = ballWhite;
+                o.userData.ball = true;
+                o.geometry.computeBoundingBox();
+                high = Math.max(high, o.geometry.boundingBox.max.z);
+            });
+            const flat = 1 / BENCH_TALLER;
+            ball.scale.z = flat;
+            ball.position.z = high * (1 - flat);
         });
 
         // lay the slab flat (file Z becomes up), seat ledge toward -x
@@ -644,7 +712,7 @@ furnitureLoader.load(
         let box = new THREE.Box3().setFromObject(holder);
         const size = box.getSize(new THREE.Vector3());
         const k = BENCH_LENGTH / Math.max(size.x, size.z);
-        holder.scale.setScalar(k);   // uniform: no stretching
+        holder.scale.set(k, k * BENCH_TALLER, k);
         holder.updateMatrixWorld(true);
 
         box = new THREE.Box3().setFromObject(holder);
@@ -691,8 +759,14 @@ furnitureLoader.load(
                 seatX = near.reduce((a, t) => a + t[0], 0) / near.length;
             }
         }
+        // the real height of the ledge, measured just in front of the sitter
+        const down = new THREE.Raycaster(new THREE.Vector3(seatX - 0.7, 6, seatZ), new THREE.Vector3(0, -1, 0));
+        const onLedge = down.intersectObject(holder, true)[0];
+        if (onLedge) ledgeTop = onLedge.point.y;
         bench.seat.set(seatX, ledgeTop + SEATED_EYE, seatZ);
         bench.prompt.position.set(bench.seat.x - 0.15, ledgeTop + 1.35, bench.seat.z);
+
+        const outline = makeFootprint(holder, box);
 
         // place and turn it, then carry the seat and prompt along
         pivot.position.copy(BENCH_CENTER);
@@ -702,10 +776,8 @@ furnitureLoader.load(
         bench.seat.applyMatrix4(pivot.matrixWorld);
         bench.prompt.position.applyMatrix4(pivot.matrixWorld);
 
-        // solid: an angled box the player walks around, not through
-        const pad = 0.1;
-        box.min.x -= pad; box.max.x += pad; box.min.z -= pad; box.max.z += pad;
-        furnitureColliders.push({ object: pivot, box, obb: new THREE.Matrix4().copy(pivot.matrixWorld).invert() });
+        // solid: its real outline, so you can walk right up to the curves
+        furnitureColliders.push({ object: pivot, box, outline, obb: new THREE.Matrix4().copy(pivot.matrixWorld).invert() });
 
         bench.ready = true;
     },
