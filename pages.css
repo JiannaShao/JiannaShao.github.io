@@ -1,0 +1,125 @@
+/* =========================================================
+   SHARED PIECES — loaded last on every page:
+   skip link, page endings, the projects index, project page
+   headers, the Research jump links, and the 404 page.
+   ========================================================= */
+:root{ --pg-ink:#1E2C43; --pg-mut:#4A5468; --pg-card:#F9FCFB; --pg-label:#A8432A; --pg-line:rgba(30,44,67,.2); }
+html[data-theme="dark"]{ --pg-ink:#F3EFE8; --pg-mut:#C3CBD3; --pg-card:#364959; --pg-label:#F8BCAB; --pg-line:rgba(243,239,232,.25); }
+
+.skip-link{
+  position:fixed; left:12px; top:-80px; z-index:20000; padding:12px 20px;
+  background:#1E2C43; color:#fff; font:500 16px/1 'Work Sans', sans-serif; text-decoration:none;
+}
+.skip-link:focus{ top:12px; outline:3px solid #F09A83; outline-offset:2px; }
+
+/* ---------- end of a page: where to go next ---------- */
+.page-end{
+  box-sizing:border-box; width:min(1152px, calc(100% - 48px));
+  margin:clamp(56px, 7vw, 100px) auto clamp(48px, 6vw, 84px); padding:0;
+  display:grid; grid-template-columns:minmax(0, 1.5fr) minmax(0, 1fr); gap:clamp(18px, 2.4vw, 34px); align-items:stretch;
+  font-family:'Work Sans', sans-serif;
+}
+.rx .page-end, .dx .page-end{ width:100%; }
+.page-end .pe-next{
+  display:grid; grid-template-columns:38% minmax(0, 1fr); align-items:stretch; min-height:170px;
+  background:#1E2C43; color:#F3EFE8; text-decoration:none;
+}
+html[data-theme="dark"] .page-end .pe-next{ background:#364959; }
+.page-end .pe-next img{ display:block; width:100%; height:0; min-height:100%; object-fit:cover; border-radius:0; margin:0; }
+.page-end .pe-next > span{ display:flex; flex-direction:column; justify-content:center; gap:8px; padding:20px clamp(18px, 2.6vw, 38px); }
+.page-end .pe-next small{ font-size:15px; line-height:1.3; color:#F8BCAB; }
+.page-end .pe-next b{ font:400 clamp(24px, 2.7vw, 38px)/1.12 'Gulax', 'Kodchasan', sans-serif; color:#F3EFE8; }
+.page-end .pe-next:hover b, .page-end .pe-next:focus-visible b{ text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:6px; }
+.page-end .pe-next:focus-visible{ outline:3px solid #C4593C; outline-offset:4px; }
+.page-end .pe-contact{ display:flex; flex-direction:column; justify-content:center; gap:16px; padding:22px 0 22px clamp(0px, 1vw, 12px); }
+.page-end .pe-contact p{ margin:0; font-size:18px; line-height:1.4; color:var(--pg-ink); }
+.page-end .pe-links{ display:flex; flex-wrap:wrap; gap:12px; }
+.page-end .pe-links a{
+  display:inline-flex; align-items:center; min-height:46px; box-sizing:border-box; padding:10px 20px;
+  background:#F8BCAB; color:#1E2C43; font-size:16px; font-weight:500; text-decoration:none;
+}
+.page-end .pe-links a:hover{ background:#1E2C43; color:#fff; }
+html[data-theme="dark"] .page-end .pe-links a:hover{ background:#F3EFE8; color:#1E2C43; }
+.page-end .pe-links a:focus-visible{ outline:3px solid #C4593C; outline-offset:3px; }
+@media (max-width:800px){
+  .page-end{ grid-template-columns:minmax(0, 1fr); }
+  .page-end .pe-contact{ padding:6px 0 0; }
+}
+
+/* ---------- projects index: colour posters, wide and narrow swapping sides ---------- */
+html body .project-hero:not(.project-hero-one){ padding-bottom:clamp(28px, 3.6vw, 52px); }
+html body .project-index.project-section{ padding-top:0; padding-bottom:0; border:0; }
+.pi-grid{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); gap:clamp(16px, 1.9vw, 28px); }
+.pi-grid li{ --c:#F8BCAB; --i:#1E2C43; grid-column:span 5; }
+.pi-grid li:nth-child(1){ --c:#E28068; grid-column:1 / -1; }
+.pi-grid li:nth-child(2){ --c:#1E2C43; --i:#F8F6F2; grid-column:span 7; }
+.pi-grid li:nth-child(3){ --c:#4F6A90; --i:#FFFFFF; }
+.pi-grid li:nth-child(5){ --c:#7CC5A0; grid-column:span 7; }
+/* at night the navy one lifts off the navy page */
+html[data-theme="dark"] .pi-grid li:nth-child(2){ --c:#364959; }
+.pi-grid a{ display:flex; flex-direction:column; height:100%; background:var(--c); color:var(--i); text-decoration:none; }
+.pi-img{ display:block; overflow:hidden; height:clamp(240px, 25vw, 390px); }
+.pi-img img{ display:block; width:100%; height:100%; object-fit:cover; border-radius:0; }
+.pi-copy{ flex:1; display:flex; flex-direction:column; padding:clamp(20px, 2.3vw, 34px); }
+.pi-copy b{ order:-1; margin:0 0 14px; font:400 clamp(30px, 3.5vw, 52px)/1.03 'Gulax', 'Kodchasan', sans-serif; text-wrap:balance; }
+html body .pi-copy small{ order:1; margin-top:auto; padding-top:18px; font-size:15px; font-weight:500; line-height:1.3; color:inherit; }
+.pi-copy > span{ max-width:46ch; font-size:17px; font-weight:400; line-height:1.5; color:inherit; }
+.pi-grid a:hover b, .pi-grid a:focus-visible b{ text-decoration:underline; text-decoration-thickness:3px; text-underline-offset:7px; }
+.pi-grid a:focus-visible{ outline:3px solid #A8432A; outline-offset:4px; }
+@media (min-width:801px){
+  .pi-grid li:nth-child(1) a{ display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.5fr); }
+  .pi-grid li:nth-child(1) .pi-img{ order:2; height:clamp(340px, 34vw, 500px); }
+  .pi-grid li:nth-child(1) .pi-copy{ padding:clamp(28px, 3.6vw, 54px); }
+  .pi-grid li:nth-child(1) .pi-copy b{ margin-bottom:22px; font-size:clamp(34px, 4.1vw, 62px); }
+  .pi-grid li:nth-child(1) .pi-copy > span{ font-size:19px; }
+}
+@media (max-width:800px){
+  .pi-grid li:nth-child(n){ grid-column:1 / -1; }
+  .pi-img{ height:auto; aspect-ratio:16 / 10; }
+}
+
+/* ---------- a single project's page ---------- */
+html body .project-hero.project-hero-one{ padding-bottom:clamp(28px, 4vw, 52px); }
+html body .project-hero-one h1{ max-width:none; font-size:clamp(38px, 6vw, 84px) !important; line-height:1.02; letter-spacing:0; text-wrap:balance; }
+html body .project-hero-one .hero-copy{ max-width:64ch; }
+.all-projects{ display:inline-flex; align-items:center; gap:8px; min-height:44px; margin-bottom:16px; color:var(--pg-label); font-size:16px; font-weight:500; text-decoration:none; }
+.all-projects:hover{ text-decoration:underline; text-underline-offset:4px; }
+@media (max-width:800px){ .all-projects{ margin-left:58px; margin-top:-34px; } }
+html body .project-page .project-section{ padding-top:0 !important; padding-bottom:0 !important; border:0 !important; min-height:0; }
+
+/* ---------- Research: jump links ---------- */
+.rx-jump{ display:flex; flex-wrap:wrap; gap:12px; margin:clamp(24px, 3vw, 40px) 0 0; }
+.rx-jump a{
+  display:inline-flex; align-items:center; min-height:46px; box-sizing:border-box; padding:10px 20px;
+  background:var(--pg-card); color:var(--pg-ink); font:500 16px/1.25 'Work Sans', sans-serif; text-decoration:none;
+}
+.rx-jump a:hover{ background:#1E2C43; color:#fff; }
+html[data-theme="dark"] .rx-jump a:hover{ background:#F3EFE8; color:#1E2C43; }
+.rx-jump a:focus-visible{ outline:3px solid #C4593C; outline-offset:3px; }
+#wesleyan, #sharing, #duke{ scroll-margin-top:32px; }
+@media (max-width:800px){ #wesleyan, #sharing, #duke{ scroll-margin-top:72px; } }
+
+/* ---------- Fine Art: a word on what clicking does ---------- */
+.ag-note{ margin:6px 0 0; font-size:16px; color:var(--pg-mut); }
+
+/* ---------- small labels dark enough to read on grey ---------- */
+html:not([data-theme="dark"]){ --t-label:#A8432A; }
+html body .project-link, html body .contact-links a > span{ color:var(--pg-label) !important; }
+html[data-theme="dark"] body .project-box .project-link{ color:#F8BCAB !important; }
+html:not([data-theme="dark"]) body #art .big-title.big-title.big-title:not(#gx){ color:#3E8A66 !important; }
+@media (max-width:800px){ .page > .page-end{ width:calc(100% - 72px); } }
+
+/* the 3D gallery is for computers, so phones and tablets aren't offered it */
+@media (max-width:800px), (hover:none) and (pointer:coarse){
+  html body .side-nav-item:has(> a[href$="/art.html"]), html body .side-nav-item:has(> a[href="art.html"]), html body main > section#art{ display:none !important; }
+}
+/* the props photo is shown whole, on its own background colour */
+.pi-grid li:nth-child(1) .pi-img{ background:#E9EBEA; }
+.pi-grid li:nth-child(1) .pi-img img{ object-fit:contain; }
+@media (max-width:800px){ html body .project-hero:not(.project-hero-one){ padding-top:84px; } }
+
+/* Sunpuddle: its logo sits over the painted field at 95% of the picture's width */
+.pi-img:has(.on-top), .page-end .pe-pic{ position:relative; }
+.page-end .pe-next > .pe-pic{ display:block; padding:0; overflow:hidden; }
+.page-end .pe-pic img:first-child{ position:absolute; inset:0; height:100%; }
+html body :is(.pi-img, .pe-pic) img.on-top{ position:absolute; left:2.5%; top:0; bottom:0; width:95%; height:auto; min-height:0; margin:auto 0; object-fit:contain; }

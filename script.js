@@ -164,8 +164,10 @@
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeResume();
     });
-    // warm the library once the page has settled so the first open is quick
-    window.addEventListener('load', () => setTimeout(() => { loadPage('Resume.pdf').catch(() => {}); }, 1500), { once: true });
+    // fetch the viewer only when someone reaches for a document, so the
+    // home page does not download it for everyone
+    docButtons.forEach((b) => ['pointerenter', 'focus', 'touchstart'].forEach((ev) =>
+      b.addEventListener(ev, () => { loadPage(b.dataset.pdf).catch(() => {}); }, { once: true, passive: true })));
   }
   /* =====================================================
      HERO POSTCARD
@@ -473,7 +475,7 @@
         );
 
         const wrap = postcardHost.closest('.hero-postcard-wrap') || postcardHost;
-        const FRONT_SRC = 'Postcard/postcard-front.jpg';
+        const FRONT_SRC = 'Postcard/front.jpg';
         const BACK_SRC = 'Postcard/2.png';
         const CREAM = 0xf8f7f5;               // envelope paper
         const CARD_EDGE = 0xeae8e2;           // postcard stock, sampled from the new card images
@@ -529,7 +531,7 @@
           return t;
         };
         const [frontTex, backTex, stampTex] = await Promise.all([
-          loadTex(FRONT_SRC), loadTex(BACK_SRC), loadTex('Postcard/EnvelopeStamp.png')
+          loadTex(FRONT_SRC), loadTex(BACK_SRC), loadTex('Postcard/envelope-stamp.webp')
         ]);
 
         // ---- postcard ----

@@ -4,6 +4,10 @@
 <head>
 
     <meta charset="UTF-8">
+  <script>
+    /* the 3D room is for computers; phones and tablets go to the same works on Fine Art */
+    if (matchMedia('(max-width: 800px), (hover: none) and (pointer: coarse)').matches) location.replace('art-portfolio.html');
+  </script>
   <script src="theme-init.js?v=2"></script>
 
     <meta
@@ -24,20 +28,21 @@
   <meta property="og:title" content="3D Gallery | Jianna Shao">
   <meta property="og:description" content="Walk through Jianna Shao's artwork in an interactive 3D gallery room.">
   <meta property="og:url" content="https://jiannashao.com/art.html">
-  <meta property="og:image" content="https://jiannashao.com/og/gallery.jpg">
+  <meta property="og:image" content="https://jiannashao.com/og/gallery-2.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
 
     <link
         rel="stylesheet"
-        href="art.css?v=12"
+        href="art.css?v=13"
     >
 
   <link rel="stylesheet" href="site-loader.css?v=20">
   <script src="site-loader.js?v=4"></script>
   <link rel="stylesheet" href="site-fonts.css?v=5">
-  <link rel="stylesheet" href="site-dark.css?v=16">
+  <link rel="stylesheet" href="site-dark.css?v=17">
+  <link rel="stylesheet" href="gallery.css?v=1">
 </head>
 
 
@@ -47,31 +52,6 @@
   <div class="site-loader-bar"><span></span></div>
 </div>
 
-
-
-    <!-- =====================================================
-         PHONE NOTICE — the 3D gallery needs a computer
-    ====================================================== -->
-    <div id="mobile-notice" class="mobile-notice" role="dialog" aria-modal="true" aria-labelledby="mobile-notice-title">
-        <div class="mobile-notice-card">
-            <p class="mobile-notice-eyebrow">3D GALLERY</p>
-            <h2 id="mobile-notice-title">Best viewed on a computer</h2>
-            <p class="mobile-notice-text">
-                This gallery is a walk-through 3D room that uses a keyboard and mouse to move around.
-                It isn't built for phones yet, so please visit on a laptop or desktop for the full experience.
-            </p>
-            <div class="mobile-notice-actions">
-                <a class="mobile-notice-primary" href="art-portfolio.html">See my art portfolio</a>
-                <a class="mobile-notice-secondary" href="/">Back to home</a>
-            </div>
-            <button id="mobile-notice-dismiss" class="mobile-notice-link" type="button">Try it anyway</button>
-        </div>
-    </div>
-    <script>
-        document.getElementById('mobile-notice-dismiss').addEventListener('click', function () {
-            document.getElementById('mobile-notice').classList.add('dismissed');
-        });
-    </script>
 
 
     <!-- =====================================================
@@ -86,20 +66,11 @@
          NAVIGATION
     ====================================================== -->
 
-    <a href="/" class="home-button"><span class="home-arrow" aria-hidden="true">←</span>Back to Home</a>
+    <a href="/" class="home-button"><span class="home-arrow" aria-hidden="true">←</span>Home</a>
 
 
 
-    <!-- =====================================================
-         GALLERY TITLE
-    ====================================================== -->
-
-    <div class="gallery-title">
-
-        <p>3D Gallery <span aria-hidden="true">·</span> Artwork &amp; Music</p>
-
-    </div>
-
+    <h1 class="gallery-title">Gallery</h1>
 
 
     <!-- =====================================================
@@ -120,11 +91,10 @@
         </button>
 
 
-        <p id="artwork-year"></p>
-
         <h2 id="artwork-title"></h2>
 
         <p id="artwork-medium"></p>
+        <p id="artwork-year" hidden></p>
 
         <p id="artwork-description"></p>
 
@@ -146,8 +116,7 @@
         <div class="mp" role="region" aria-label="Music player">
 
             <div class="mp-screen" aria-live="polite">
-                <p class="mp-label">NOW PLAYING</p>
-                <div id="album-name" class="mp-album">Select an album</div>
+                                <div id="album-name" class="mp-album">Select an album</div>
                 <div id="song-title" class="mp-title">—</div>
                 <div id="artist-name" class="mp-artist">—</div>
                 <div class="mp-time"><span id="mp-current">0:00</span><span id="mp-duration">0:00</span></div>
@@ -207,7 +176,7 @@
 
     <script
         type="module"
-        src="art.js?v=17"
+        src="gallery-boot.js?v=1"
     ></script>
 
 

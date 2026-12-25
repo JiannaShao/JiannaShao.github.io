@@ -155,7 +155,7 @@ html[data-theme="dark"] body .project-jump .pj-icon svg{ stroke:#F8BCAB !importa
 /* ---------- things that keep their own (paper / illustration) colours ---------- */
 html[data-theme="dark"] body .sp-magnet-text{ color:#1E2C43 !important; }
 html[data-theme="dark"] body .sp-magnet-text p:not(.small-label){ color:#3a4150 !important; }
-html[data-theme="dark"] body .sp-magnet-text .small-label{ color:#C4593C !important; }
+html[data-theme="dark"] body .sp-magnet-text .small-label{ color:#A8432A !important; }
 html[data-theme="dark"] body .rx-figure img[src$=".svg"],
 html[data-theme="dark"] body .rx-figure img[src*=".svg?"]{ filter:brightness(.93); }
 

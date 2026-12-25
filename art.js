@@ -2,10 +2,11 @@ import * as THREE from "three";
 
 import { GLTFLoader } from "./vendor/three/examples/jsm/loaders/GLTFLoader.js";
 
+import { artworks } from "./gallery-art.js?v=1";
+
 // Keep the site loading screen up until the gallery's models and artwork have loaded.
-// Phones get a "best on a computer" notice instead, so they don't wait for the 3D.
-if (window.siteLoader && !window.matchMedia("(max-width: 800px), (hover: none) and (pointer: coarse)").matches) {
-    window.siteLoader.wait("gallery");
+// (gallery-boot.js registers "gallery" with the loader.)
+if (window.siteLoader) {
     THREE.DefaultLoadingManager.onProgress = (url, loaded, total) => {
         window.siteLoader.progress("gallery", total ? loaded / total : 0);
     };
@@ -24,8 +25,15 @@ const gallery =
 const scene =
     new THREE.Scene();
 
+// the site's palette; the room follows the light / dark setting. The room is
+// dim, so the walls are mixed lighter here to land on the site's navy, #1E2C43.
+const NIGHT = document.documentElement.dataset.theme === "dark";
+const PAL = NIGHT
+    ? { wall: "#2C4163", accent: "#2C4163", ceiling: "#2A3B52", column: "#4A6076", mat: "#2A3B52", line: "#7FD1A3", frame: "#0F1826", mount: "#F3EFE8", trim: "#F8BCAB", bench: "#8E98A3" }
+    : { wall: "#2C4163", accent: "#2C4163", ceiling: "#F9FCFB", column: "#FFFFFF", mat: "#FFFFFF", line: "#F09A83", frame: "#1E2C43", mount: "#FFFFFF", trim: "#E28068", bench: "#A3ABB4" };
+
 scene.background =
-    new THREE.Color("#f3f1e8");
+    new THREE.Color(PAL.ceiling);
 
 
 const camera =
@@ -95,8 +103,8 @@ gallery.appendChild(
 
 const ambientLight =
     new THREE.AmbientLight(
-        0xffffff,
-        1.5
+        0xfffaf5,
+        (NIGHT ? 1.3 : 1.55)
     );
 
 scene.add(
@@ -107,7 +115,7 @@ scene.add(
 const mainLight =
     new THREE.DirectionalLight(
         0xffffff,
-        1.4
+        (NIGHT ? 0.35 : 0.5)
     );
 
 mainLight.position.set(
@@ -116,7 +124,12 @@ mainLight.position.set(
     2
 );
 
+mainLight.position.set(2.5, 9, 3);
 mainLight.castShadow = true;
+mainLight.shadow.mapSize.set(2048, 2048);
+Object.assign(mainLight.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 0.5, far: 60 });
+mainLight.shadow.bias = -0.0008;
+mainLight.shadow.normalBias = 0.05;
 
 scene.add(
     mainLight
@@ -129,7 +142,7 @@ scene.add(
 
 const wallMaterial =
     new THREE.MeshStandardMaterial({
-        color: "#f3f1e8",
+        color: PAL.wall,
         roughness: 0.9,
         metalness: 0,
         transparent: false,
@@ -140,25 +153,54 @@ const wallMaterial =
     });
 
 
+const accentMaterial = wallMaterial.clone();
+accentMaterial.color.set(PAL.accent);
+
+// FLOOR: the cutting mat from the home page. One drawn tile covers 2 x 2
+// units: bold lines at the edges, light ones between.
+function makeMatTexture() {
+    const S = 1024, c = document.createElement("canvas");
+    c.width = c.height = S;
+    const g = c.getContext("2d");
+    g.fillStyle = PAL.mat;
+    g.fillRect(0, 0, S, S);
+    g.strokeStyle = PAL.line;
+    const line = (p, w, o) => {
+        g.globalAlpha = o; g.lineWidth = w;
+        g.beginPath(); g.moveTo(p, 0); g.lineTo(p, S); g.moveTo(0, p); g.lineTo(S, p); g.stroke();
+    };
+    for (let i = 1; i < 8; i++) line(i * S / 8, i === 4 ? 6 : 3, i === 4 ? 0.7 : 0.34);
+    line(0, 18, 0.95); line(S, 18, 0.95);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.repeat.set(7, 18);          // room is 14 x 36
+    t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    return t;
+}
+
 const floorMaterial =
     new THREE.MeshStandardMaterial({
-        color: "#f3f1e8",
-        roughness: 0.9
+        map: makeMatTexture(),
+        roughness: 0.95
     });
 
 
 const ceilingMaterial =
     new THREE.MeshStandardMaterial({
-        color: "#f3f1e8",
-        roughness: 0.9
+        color: PAL.ceiling,
+        roughness: 0.95
     });
 
 
 const frameMaterial =
     new THREE.MeshStandardMaterial({
-        color: "#111111",
-        roughness: 0.55
+        color: PAL.frame,
+        roughness: 0.6
     });
+
+const mountMaterial = new THREE.MeshBasicMaterial({ color: PAL.mount });
+const trimMaterial = new THREE.MeshStandardMaterial({ color: PAL.trim, roughness: 0.8 });
 
 
 // =====================================================
@@ -490,6 +532,9 @@ furnitureLoader.load(
         const column =
             gltf.scene;
 
+        const columnMaterial = new THREE.MeshStandardMaterial({ color: PAL.column, roughness: 0.85 });
+        column.traverse((o) => { if (o.isMesh) o.material = columnMaterial; });
+
         columnPositions.forEach(
             (position) => {
 
@@ -518,36 +563,7 @@ furnitureLoader.load(
 );
 
 
-furnitureLoader.load(
-    COLUMN_PATH,
 
-    (gltf) => {
-
-        const column = gltf.scene;
-
-        columnPositions.forEach((position) => {
-
-            addFurnitureClone(
-                column,
-                position,
-                COLUMN_HEIGHT
-            );
-
-        });
-
-    },
-
-    undefined,
-
-    (error) => {
-
-        console.error(
-            "Could not load Column (1).glb:",
-            error
-        );
-
-    }
-);
 
 
 /* =====================================================
@@ -612,7 +628,10 @@ furnitureLoader.load(
     (gltf) => {
         const model = gltf.scene;
         model.traverse((o) => {
-            if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; }
+            if (o.isMesh) {
+                o.castShadow = true; o.receiveShadow = true;
+                o.material = new THREE.MeshStandardMaterial({ color: PAL.bench, roughness: 0.8 });
+            }
         });
 
         // lay the slab flat (file Z becomes up), seat ledge toward -x
@@ -828,7 +847,8 @@ function createWall(
     width,
     depth,
     x,
-    z
+    z,
+    material = wallMaterial
 ) {
 
     const wall =
@@ -840,7 +860,7 @@ function createWall(
                 depth
             ),
 
-            wallMaterial
+            material
         );
 
     wall.position.set(
@@ -922,14 +942,16 @@ createWall(
     ROOM_WIDTH / 2 - 2,
     0.3,
     -4.5,
-    -2
+    -2,
+    accentMaterial
 );
 
 createWall(
     ROOM_WIDTH / 2 - 2,
     0.3,
     4.5,
-    -2
+    -2,
+    accentMaterial
 );
 
 
@@ -952,443 +974,32 @@ createWall(
     ROOM_WIDTH / 2 - 2,
     0.3,
     -4.5,
-    -14
+    -14,
+    accentMaterial
 );
 
 createWall(
     ROOM_WIDTH / 2 - 2,
     0.3,
     4.5,
-    -14
+    -14,
+    accentMaterial
 );
 
 
+// skirting: a thin coral line where the outer walls meet the mat
+[[0.06, 36, -6.82, -8], [0.06, 36, 6.82, -8], [14, 0.06, 0, 9.82], [14, 0.06, 0, -25.82]].forEach(([w, d, x, z]) => {
+    const strip = new THREE.Mesh(new THREE.BoxGeometry(w, 0.16, d), trimMaterial);
+    strip.position.set(x, 0.08, z);
+    scene.add(strip);
+});
+
+
 // =====================================================
-// ARTWORK DATA
+// ARTWORK DATA lives in gallery-art.js
 // =====================================================
 
-const artworks = [
 
-    // =================================================
-    // ROOM 1 LEFT WALL
-    // =================================================
-    // OPPOSITE STILL LIFE IN BLUE
-    //
-    // Three pieces are distributed horizontally along
-    // the left wall.
-    // =================================================
-
-    {
-        title: "Dad's Tan Hua Flower",
-        year: "2025",
-        medium: "Acrylic painting on canvas",
-        description:
-            "My father is a proud plant dad. The Tan Hua flower, famously known as the Queen of the Night, is a cactus bloom that opens only for a single evening a year starting at sunset and wilting by sunrise. Having never before seen him so excited about a plant, I painted it for him to preserve that moment forever.",
-        image: "web/ArtFiles/img1.jpg?v=2",
-
-        position: [
-            -6.84,
-            3.1,
-            5.8
-        ],
-
-        rotation: [
-            0,
-            Math.PI / 2,
-            0
-        ]
-    },
-
-
-    // =================================================
-    // ROOM 1 LEFT DIVIDER WALL
-    // =================================================
-
-    {
-        title: "Heaven is Quiet",
-        year: "2026",
-        medium: "Acrylic painting on canvas",
-        description:
-            "Sweet eternal silence.",
-        image: "web/ArtFiles/img3.jpg?v=2",
-
-        position: [
-            -3.9,
-            3.1,
-            -1.84
-        ],
-
-        rotation: [
-            0,
-            0,
-            0
-        ]
-    },
-
-
-    // =================================================
-    // ROOM 1 RIGHT DIVIDER WALL
-    // =================================================
-
-    {
-        title: "Lone Star",
-        year: "2025",
-        medium: "Acrylic painting on canvas",
-        description:
-            "I was lucky enough to visit the original statue this painting is depicting which is The Little Mermaid, located in Copenhagen, Denmark. Unfortunately, my brother managed to slip on a rock and fall into the ocean right next to the statue in front of all the tourists.",
-        image: "web/ArtFiles/img2.jpg?v=2",
-
-        position: [
-            3.9,
-            3.1,
-            -1.84
-        ],
-
-        rotation: [
-            0,
-            0,
-            0
-        ]
-    },
-
-
-    // =================================================
-    // ROOM 1 RIGHT WALL
-    // =================================================
-    // CENTERED ON THE WALL
-    // =================================================
-
-    {
-        title: "Still Life in Blue",
-        year: "2024",
-        medium: "Pastel and acrylic paint on paper",
-        description:
-            "I like the texture and colors I used here.",
-        image: "web/ArtFiles/img7.jpg?v=2",
-
-        position: [
-            -6.84,
-            3.1,
-            1.5
-        ],
-
-        rotation: [
-            0,
-            Math.PI / 2,
-            0
-        ]
-    },
-
-
-    // =================================================
-    // ROOM 2 / ROOM 3 PARTITION
-    // LEFT SIDE
-    // =================================================
-    // THE MINE IN MY MIND
-    //
-    // Placed slightly into Room 2's side of the
-    // partition and slightly forward from the wall
-    // to prevent z-fighting.
-    // =================================================
-
-    {
-        title: "The Mine in my Mind",
-        year: "2024",
-        medium: "Acrylic marker and paint on canvas",
-        description:
-            "I created this piece as an exploration of my mental health, as I was in a creative slump at the time.",
-        image: "web/ArtFiles/img4.jpg?v=2",
-
-        position: [
-            -3.9,
-            3.1,
-            -13.80
-        ],
-
-        rotation: [
-            0,
-            0,
-            0
-        ]
-    },
-
-
-    // =================================================
-    // ROOM 2 LEFT WALL
-    // =================================================
-
-    {
-        title: "Mitosis",
-        year: "2024",
-        medium: "Acrylic paint on canvas",
-        description:
-            "I created this piece to explore the textures and ideas of separating an individual from a part of themselves. In this case, it was the beauty standard that I had familiarized myself with online. Luscious, curly hair, a small nose, big lips and big eyes were all traits I found myself lacking and frustrated that I couldn't change. This piece demonstrates the acknowledgment that I don't have to fit into that beauty standard and separating myself from it, while still recognizing the grasp it has on me and my life.",
-        image: "web/ArtFiles/img10.jpg?v=2",
-
-        position: [
-            -6.84,
-            3.1,
-            -10.0
-        ],
-
-        rotation: [
-            0,
-            Math.PI / 2,
-            0
-        ]
-    },
-
-
-    // =================================================
-    // ROOM 2 / ROOM 3 PARTITION
-    // RIGHT SIDE
-    // =================================================
-    // PALIMPSEST
-    //
-    // This is the RIGHT partition section.
-    // =================================================
-
-    {
-        title: "Palimpsest",
-        year: "2024",
-        medium: "Charcoal on paper",
-        description:
-            "A palimpsest is defined by the Oxford Language Library as 'a manuscript or piece of writing material on which the original writing has been effaced to make room for later writing but of which traces remain'. This piece to me is both literally and metaphorically a palimpsest since the paper used in its creation was originally blueprints for a house, before then becoming a protective layer for a table from paint and markers until it finally reached my easel. Although much of the color is covered in the more busy patches of the piece, there are still traces of its original writing in the corners and empty parts. Metaphorically, big industrial infrastructure and factories are the later writings that have been written over the effaced, original writing, the nature and land that had existed there before it.",
-        image: "web/ArtFiles/img9.jpg?v=2",
-
-        position: [
-            3.9,
-            3.1,
-            -13.80
-        ],
-
-        rotation: [
-            0,
-            0,
-            0
-        ]
-    },
-
-
-    // =================================================
-    // ROOM 2 LEFT WALL
-    // =================================================
-
-    {
-        title: "Salty Soup",
-        year: "2026",
-        medium: "Ink and paper on canvas",
-        description:
-            "A meal flavored by my own tears.",
-        image: "web/ArtFiles/img12.jpg?v=2",
-
-        position: [
-            -6.84,
-            3.1,
-            -5.5
-        ],
-
-        rotation: [
-            0,
-            Math.PI / 2,
-            0
-        ]
-    },
-
-
-    // =================================================
-    // ROOM 2 RIGHT WALL
-    // =================================================
-
-    {
-        title: "The Disparity of Abandonment",
-        year: "2024",
-        medium: "Ink, alcohol marker and gel pen on paper",
-        description:
-            "I created this piece to explore the difference in mood created by different line weights, as well as to create an environment through art that conveyed abandonment. Although I initially had not planned on drawing a dog into the scene or the ray of light that it steps into, I like that it is not the first subject you notice with the building and the clutter of broken objects overwhelmingly standing out. But once you look closer, the lone dog seems like the main character of the entire piece; it is the only thing with a semblance of movement or being alive.",
-        image: "web/ArtFiles/img11.jpg?v=2",
-
-        position: [
-            6.84,
-            3.1,
-            -9.5
-        ],
-
-        rotation: [
-            0,
-            -Math.PI / 2,
-            0
-        ]
-    },
-
-
-    // =================================================
-    // ROOM 3 RIGHT WALL
-    // Quick Breakfast and Lunch are centered together
-    // on the former book-display wall.
-    // =================================================
-
-    {
-        title: "Quick Breakfast",
-        year: "2024",
-        medium: "Multi-media on paper",
-        description:
-            "As an individual has become increasingly more dependent on caffeine to make it through the day, I felt inspired to create a piece based on it. To me, this piece exemplifies what you're putting into your body every time you drink tea, coffee, or energy drinks, which ultimately can hurt you when overconsumed. When it came to the caffeine molecules at the front, I had to do some research to recall my chemistry understanding of the structure so that I could gather the materials necessary for the project.",
-        image: "web/ArtFiles/img5.jpg?v=2",
-
-        position: [
-            6.84,
-            3.1,
-            -21.85
-        ],
-
-        rotation: [
-            0,
-            -Math.PI / 2,
-            0
-        ],
-
-        maxWidth: 5.22,
-        maxHeight: 5.58
-    },
-
-    {
-        title: "Lunch",
-        year: "2024",
-        medium: "Multimedia",
-        description:
-            "Probably my favorite piece I've created so far. Pretty self-explanatory. The chicken nuggets are from Chick-Fil-A.",
-        image: "web/ArtFiles/img8.jpg?v=2",
-
-        position: [
-            6.84,
-            3.1,
-            -16.7
-        ],
-
-        rotation: [
-            0,
-            -Math.PI / 2,
-            0
-        ],
-
-        maxWidth: 2.61,
-        maxHeight: 3.78
-    },
-
-
-    {
-        title: "Untitled",
-        year: "",
-        medium: "",
-        description: "",
-        image: "web/ArtFiles/img15.jpg?v=2",
-
-        position: [
-            0,
-            3.5,
-            9.84
-        ],
-
-        rotation: [
-            0,
-            Math.PI,
-            0
-        ],
-
-        maxWidth: 10.8,
-        maxHeight: 5.58
-    },
-
-
-    // =================================================
-    // ROOM 3 RIGHT WALL
-    // =================================================
-    // NEXT TO DISPARITY OF ABANDONMENT
-    // =================================================
-
-    {
-        title: "Row Row Row Your Boat",
-        year: "2026",
-        medium: "Acrylic paint on canvas",
-        description:
-            "At the time of painting this artwork I was 19 years old. 20 wasn't too far off; I was getting older than I thought. A distant dream was the ignorant joy of my youth or something like that.",
-        image: "web/ArtFiles/img13.jpg?v=2",
-
-        position: [
-            6.84,
-            3.1,
-            4.0
-        ],
-
-        rotation: [
-            0,
-            -Math.PI / 2,
-            0
-        ],
-
-        maxWidth: 7.2,
-        maxHeight: 5.67
-    },
-
-
-    // =================================================
-    // ROOM 3 BACK WALL
-    // =================================================
-
-    {
-        title: "Touch Grass",
-        year: "2025",
-        medium: "Acrylic painting on canvas",
-        description:
-            "Just a little reminder to go outside. I often passed this tree stump on my way to my high school tutoring job and I was almost fascinated by the life within and around it.",
-        image: "web/ArtFiles/img14.jpg?v=2",
-
-        position: [
-            0,
-            3.5,
-            -25.84
-        ],
-
-        rotation: [
-            0,
-            0,
-            0
-        ],
-
-        largeArtwork: true
-    },
-
-
-    // =================================================
-    // ROOM 3 LEFT WALL
-    // =================================================
-
-    {
-        title: "Even Fish can Drown",
-        year: "2024",
-        medium: "Ink, alcohol marker and gel pen on paper",
-        description:
-            "Even though fish are born in, raised in, and spend their whole life swimming and living in the water, they can 'drown' as well when not enough air gets through their gills. Although we're the creators, the consumers, and the discarders of trash, that does not mean it will not somehow bite us back. Ending up in landfills, the ocean, and in our air and food is effectively our form of 'drowning', as something we are so familiar with can be dangerous to us.",
-        image: "web/ArtFiles/img6.jpg?v=2",
-
-        position: [
-            -6.84,
-            3.1,
-            -20
-        ],
-
-        rotation: [
-            0,
-            Math.PI / 2,
-            0
-        ],
-
-        largeArtwork: true,
-        sizeScale: 0.8
-    }
-
-];
 
 
 // =====================================================
@@ -1441,166 +1052,151 @@ function getArtworkWall(art) {
 
 
 // =====================================================
-// GALLERY LIGHT
+// WALL SHADOW + LABEL
+// A soft shadow behind each frame, and a paper card beside it with the
+// title and medium. (These replaced one shadow-casting spotlight per work:
+// lighter to draw, and some computers cannot run that many at once.)
 // =====================================================
 
-function createGalleryLightForArtwork(
-    art,
-    artworkWidth,
-    artworkHeight
-) {
+const softShadow = (() => {
+    const c = document.createElement("canvas");
+    c.width = c.height = 128;
+    const g = c.getContext("2d");
+    g.filter = "blur(9px)";
+    g.fillStyle = "#000";
+    g.fillRect(22, 22, 84, 84);
+    return new THREE.CanvasTexture(c);
+})();
 
-    const wall =
-        getArtworkWall(art);
-
-    const lightHeight =
-        art.position[1] +
-        artworkHeight / 2 +
-        0.5;
-
-    let lightX =
-        art.position[0];
-
-    let lightY =
-        lightHeight;
-
-    let lightZ =
-        art.position[2];
-
-
-    // Move the light off the wall, into the room (same as left/right below)
-    if (
-        wall === "front"
-    ) {
-
-        lightZ =
-            art.position[2] -
-            0.25;
-
+// The light from a picture lamp, painted rather than calculated: a warm wash
+// that starts at the lamp and widens down the wall, and a soft pool on the floor.
+function paintGlow(size, fn) {
+    const c = document.createElement("canvas");
+    c.width = c.height = size;
+    const g = c.getContext("2d"), d = g.createImageData(size, size);
+    for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+        const k = Math.max(0, Math.min(1, fn((x + 0.5) / size * 2 - 1, (y + 0.5) / size)));
+        const i = (y * size + x) * 4;
+        d.data[i] = 255 * k; d.data[i + 1] = 222 * k; d.data[i + 2] = 178 * k; d.data[i + 3] = 255;
     }
+    g.putImageData(d, 0, 0);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+}
+const glowMaterial = (map, opacity) => new THREE.MeshBasicMaterial({
+    map, opacity, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
+});
+const wallGlow = glowMaterial(paintGlow(256, (u, v) => {
+    const w = 0.5 + 0.55 * v;
+    return Math.exp(-Math.pow(u / w, 2) * 1.5) * Math.pow(1 - u * u, 0.8) * Math.pow(1 - v, 0.75) * Math.min(1, v * 9);
+}), NIGHT ? 0.62 : 0.8);
+const floorGlow = glowMaterial(paintGlow(128, (u, v) => {
+    const q = u * u + Math.pow(v * 2 - 1, 2);
+    return q > 1 ? 0 : Math.pow(1 - q, 1.6);
+}), NIGHT ? 0.3 : 0.42);
 
-    else if (
-        wall === "back"
-    ) {
+const lampMetal = new THREE.MeshStandardMaterial({ color: "#C9CED4", roughness: 0.45 });
+const lampBulb = new THREE.MeshBasicMaterial({ color: "#FFF0D2" });
 
-        lightZ =
-            art.position[2] +
-            0.25;
+function addLamp(group, art, width, height) {
+    const top = height / 2 + 0.2, len = Math.max(0.7, Math.min(2.6, width * 0.42));
+    const arm = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, 0.4), lampMetal);
+    arm.position.set(0, top + 0.2, 0.2);
+    const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, len, 20), lampMetal);
+    shade.rotation.z = Math.PI / 2;
+    shade.position.set(0, top + 0.2, 0.42);
+    const bulb = new THREE.Mesh(new THREE.BoxGeometry(len * 0.92, 0.03, 0.07), lampBulb);
+    bulb.position.set(0, top + 0.13, 0.4);
 
+    const drop = height + 1.7;
+    // the divider walls end 2 units from the middle of the room, so trim the
+    // wash there or it would hang in the doorway
+    const half = (width + 3.6) / 2;
+    let x0 = -half, x1 = half;
+    if (Math.abs(Math.sin(art.rotation[1])) < 0.1 && Math.abs(art.position[0]) > 1) {
+        const edge = Math.abs(art.position[0]) - 2;
+        if (-Math.sign(art.position[0]) * Math.cos(art.rotation[1]) > 0) x1 = Math.min(x1, edge);
+        else x0 = Math.max(x0, -edge);
     }
-
-    else if (
-        wall === "left"
-    ) {
-
-        lightX =
-            art.position[0] +
-            0.25;
-
+    const washShape = new THREE.PlaneGeometry(x1 - x0, drop);
+    for (let i = 0; i < washShape.attributes.uv.count; i++) {
+        const x = washShape.attributes.position.getX(i) + (x0 + x1) / 2;
+        washShape.attributes.uv.setX(i, (x + half) / (half * 2));
     }
+    const wash = new THREE.Mesh(washShape, wallGlow);
+    wash.position.set((x0 + x1) / 2, top + 0.35 - drop / 2, 0.012);
+    const pool = new THREE.Mesh(new THREE.PlaneGeometry(width + 1.8, 2.8), floorGlow);
+    pool.rotation.x = -Math.PI / 2;
+    pool.position.set(0, 0.015 - art.position[1], 1.35);
+    group.add(arm, shade, bulb, wash, pool);
+}
 
-    else if (
-        wall === "right"
-    ) {
+function wrapText(g, text, width) {
+    const lines = [];
+    let line = "";
+    text.split(" ").forEach((w) => {
+        const t = line ? line + " " + w : w;
+        if (line && g.measureText(t).width > width) { lines.push(line); line = w; }
+        else line = t;
+    });
+    lines.push(line);
+    return lines;
+}
 
-        lightX =
-            art.position[0] -
-            0.25;
+function makeLabel(art) {
+    const W = 720, pad = 48, c = document.createElement("canvas");
+    let g = c.getContext("2d");
+    const titleFont = "600 58px Kodchasan, sans-serif", smallFont = "400 34px 'Work Sans', sans-serif";
+    g.font = titleFont;
+    const title = wrapText(g, art.title, W - pad * 2);
+    g.font = smallFont;
+    const small = wrapText(g, [art.year, art.medium].filter(Boolean).join(" · "), W - pad * 2);
+    const H = pad * 2 + title.length * 66 + 16 + small.length * 44;
+    c.width = W; c.height = H;
+    g = c.getContext("2d");
+    g.fillStyle = "#F8F6F2"; g.fillRect(0, 0, W, H);
+    g.fillStyle = "#E28068"; g.fillRect(0, 0, 14, H);
+    g.textBaseline = "top";
+    g.fillStyle = "#1E2C43"; g.font = titleFont;
+    title.forEach((l, k) => g.fillText(l, pad, pad + k * 66));
+    g.fillStyle = "#4A5468"; g.font = smallFont;
+    small.forEach((l, k) => g.fillText(l, pad, pad + title.length * 66 + 16 + k * 44));
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    const w = 0.92;
+    return { mesh: new THREE.Mesh(new THREE.PlaneGeometry(w, w * H / W), new THREE.MeshBasicMaterial({ map: t })), w, h: w * H / W };
+}
 
-    }
+const fontsReady = document.fonts
+    ? Promise.all([document.fonts.load("600 58px Kodchasan"), document.fonts.load("400 34px 'Work Sans'")]).catch(() => {})
+    : Promise.resolve();
 
-
-    const fixtureMaterial =
-        new THREE.MeshStandardMaterial({
-            color: "#222222",
-            roughness: 0.7
-        });
-
-
-    const fixture =
-        new THREE.Mesh(
-
-            new THREE.BoxGeometry(
-                0.55,
-                0.08,
-                0.14
-            ),
-
-            fixtureMaterial
-        );
-
-
-    fixture.position.set(
-        lightX,
-        lightY,
-        lightZ
+function dressWall(art, width, height) {
+    const group = new THREE.Group();
+    group.position.set(...art.position);
+    group.rotation.set(...art.rotation);
+    const shadow = new THREE.Mesh(
+        new THREE.PlaneGeometry((width + 0.5) * 1.5, (height + 0.5) * 1.5),
+        new THREE.MeshBasicMaterial({ map: softShadow, transparent: true, opacity: NIGHT ? 0.55 : 0.34, depthWrite: false })
     );
-
-
-    if (
-        wall === "left"
-    ) {
-
-        fixture.rotation.y =
-            Math.PI / 2;
-
-    }
-
-    else if (
-        wall === "right"
-    ) {
-
-        fixture.rotation.y =
-            -Math.PI / 2;
-
-    }
-
-
-    scene.add(
-        fixture
-    );
-
-
-    const light =
-        new THREE.SpotLight(
-            0xfff4dc,
-            7,
-            9,
-            Math.PI / 5,
-            0.5,
-            1
-        );
-
-
-    light.position.set(
-        lightX,
-        lightY - 0.05,
-        lightZ
-    );
-
-
-    light.target.position.set(
-        art.position[0],
-        art.position[1],
-        art.position[2]
-    );
-
-
-    light.castShadow = true;
-
-    light.shadow.mapSize.width =
-        1024;
-
-    light.shadow.mapSize.height =
-        1024;
-
-    scene.add(
-        light
-    );
-
-    scene.add(
-        light.target
-    );
+    shadow.position.set(0.05, -0.12, 0.014);
+    group.add(shadow);
+    addLamp(group, art, width, height);
+    scene.add(group);
+    if (!art.title || art.title === "Untitled") return;
+    fontsReady.then(() => {
+        const l = makeLabel(art);
+        // under the frame's left corner when there is wall below it, otherwise
+        // beside the frame
+        const floorGap = art.position[1] - height / 2 - 0.32 - l.h;
+        if (art.label !== "left" && floorGap > 0.22) l.mesh.position.set(-width / 2 - 0.2 + l.w / 2, -height / 2 - 0.32 - l.h / 2, 0.03);
+        else l.mesh.position.set((art.label === "left" ? -1 : 1) * (width / 2 + 0.36 + l.w / 2), -height / 2 + l.h / 2 + 0.15, 0.03);
+        l.mesh.userData = art;
+        group.add(l.mesh);
+        clickableArt.push(l.mesh);
+    });
 }
 
 
@@ -1755,9 +1351,9 @@ function createArtwork(art) {
 
                     new THREE.BoxGeometry(
 
-                        artworkWidth + 0.22,
+                        artworkWidth + 0.4,
 
-                        artworkHeight + 0.22,
+                        artworkHeight + 0.4,
 
                         0.12
 
@@ -1766,8 +1362,6 @@ function createArtwork(art) {
                     frameMaterial
                 );
 
-
-            frame.castShadow = true;
 
             frame.receiveShadow = true;
 
@@ -1886,11 +1480,13 @@ function createArtwork(art) {
             );
 
 
-            createGalleryLightForArtwork(
-                art,
-                artworkWidth,
-                artworkHeight
-            );
+            // white mount between the painting and its navy frame
+            const mount = new THREE.Mesh(new THREE.PlaneGeometry(artworkWidth + 0.24, artworkHeight + 0.24), mountMaterial);
+            mount.position.copy(frame.position).lerp(artwork.position, 0.86);
+            mount.rotation.copy(frame.rotation);
+            scene.add(mount);
+
+            dressWall(art, artworkWidth, artworkHeight);
 
         },
 
@@ -1929,6 +1525,8 @@ let yaw = 0;
 let pitch = 0;
 
 let mouseDown = false;
+
+let dragged = 0;      // how far the pointer moved while held down
 
 let lastMouseX = 0;
 
@@ -2000,6 +1598,7 @@ renderer.domElement.addEventListener(
     (event) => {
 
         mouseDown = true;
+        dragged = 0;
 
         lastMouseX =
             event.clientX;
@@ -2043,6 +1642,8 @@ window.addEventListener(
             event.clientY -
             lastMouseY;
 
+
+        dragged += Math.abs(movementX) + Math.abs(movementY);
 
         yaw -=
             movementX *
@@ -2263,6 +1864,8 @@ renderer.domElement.addEventListener(
     "click",
     (event) => {
 
+        if (dragged > 6) return;
+
         mouse.x =
             (
                 event.clientX /
@@ -2321,6 +1924,8 @@ const infoPanel =
 
 function showArtworkInfo(data) {
 
+    if (!data.title || data.title === "Untitled") return;
+
     const year =
         document.getElementById(
             "artwork-year"
@@ -2364,7 +1969,7 @@ function showArtworkInfo(data) {
     if (medium) {
 
         medium.textContent =
-            data.medium || "";
+            [data.year, data.medium].filter(Boolean).join(" · ");
 
     }
 
@@ -2447,24 +2052,7 @@ const albums = {
         {
             title: "Insult Battle (SS)",
             artist: "Jianna Shao",
-            file: "ArtFiles/InsultBattleSS.wav"
-        }
-
-    ],
-
-
-    "Album Two": [
-
-        {
-            title: "Song Four",
-            artist: "Your Name",
-            file: "Music/song4.mp3"
-        },
-
-        {
-            title: "Song Five",
-            artist: "Your Name",
-            file: "Music/song5.mp3"
+            file: "web/audio/InsultBattleSS.m4a"
         }
 
     ]
@@ -2483,6 +2071,8 @@ let currentSong = 0;
 
 const audio =
     new Audio();
+
+audio.preload = "metadata";
 
 
 let isPlaying = false;

@@ -10,7 +10,7 @@
   --t-fill:#d9dbde;
   --t-ink:#1E2C43;
   --t-muted:#4a5468;
-  --t-label:#C4593C;
+  --t-label:#A8432A;
   --t-line:rgba(30,44,67,.16);
   --t-stone:#F8BCAB;
   --t-red:#D96A4C;
@@ -29,7 +29,7 @@ html body .ad-s-side{ background:repeating-linear-gradient(#f4f3ee 0 2px, #cfcec
 /* fridge note cards keep dark ink on cream paper */
 html body .sp-magnet-text{ color:#1E2C43 !important; }
 html body .sp-magnet-text p:not(.small-label){ color:#3a4150 !important; }
-html body .sp-magnet-text .small-label{ color:#C4593C !important; }
+html body .sp-magnet-text .small-label{ color:#A8432A !important; }
 
 /* =========================================================
    SLEEK — bold condensed caps, square outlined scarlet
@@ -189,7 +189,7 @@ html body .static-asset-card,
 html body .sp-takeaway{
   --t-ink:#1E2C43;
   --t-muted:#4a5468;
-  --t-label:#C4593C;
+  --t-label:#A8432A;
   --t-line-rgb:30,44,67;
   color:var(--t-ink);
 }
@@ -210,7 +210,7 @@ html body .work-meta b{ color:#D96A4C !important; }
 html body .gx-dot.is-on, html body .gx-dot.is-on:hover{ background:#F8BCAB; }
 html body .ad-thumb.is-on{ outline-color:#F8BCAB; }
 html body .contact-links a span{ color:#D96A4C !important; }
-html body .project-number{ color:#C4593C !important; }
+html body .project-number{ color:#A8432A !important; }
 html body footer{ background:transparent !important; color:var(--t-muted) !important; }
 
 /* =========================================================
@@ -251,7 +251,7 @@ html body main.portfolio{
   background:#F9FCFB !important;
   --t-ink:#1E2C43;
   --t-muted:#4a5468;
-  --t-label:#C4593C;
+  --t-label:#A8432A;
   --t-line-rgb:30,44,67;
   --t-card:#F2F3F4;
   --t-soft:#F7F8F9;
@@ -285,13 +285,13 @@ html body .project-end-links a{
   html body .back-to-top:hover,
   html body .project-end-links a:hover{
     background:#C4593C !important;
-    border-color:#C4593C !important;
+    border-color:#A8432A !important;
     color:#fff !important;
   }
 }
-html body .contact-links a span{ color:#C4593C !important; }
+html body .contact-links a span{ color:#A8432A !important; }
 html body .contact-links a b{ color:#1E2C43 !important; }
-html body .resume-folder-label{ color:#C4593C !important; }
+html body .resume-folder-label{ color:#A8432A !important; }
 html body .resume-section .resume-folders{ padding:28px 24px !important; gap:28px 40px; flex-shrink:1; }
 
 /* Lily palette touch-ups */
@@ -455,7 +455,7 @@ html body .doc-info .doc-kind{
   font-size:13px;
   letter-spacing:.1em;
   text-transform:uppercase;
-  color:#C4593C;
+  color:#A8432A;
 }
 html body .doc-info h3{
   margin:0 0 10px;

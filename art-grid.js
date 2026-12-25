@@ -24,7 +24,7 @@
   var data = works.map(function (w) {
     var img = w.querySelector('img');
     var t = function (sel) { var el = w.querySelector(sel); return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; };
-    return { src: img.getAttribute('src'), alt: img.getAttribute('alt') || '', title: t('h2'), sub: t('.artwork-subtitle'), desc: t('.artwork-description') };
+    return { src: img.dataset.full || img.getAttribute('src'), alt: img.getAttribute('alt') || '', title: t('h2'), sub: t('.artwork-subtitle'), desc: t('.artwork-description') };
   });
 
   // ---- build the viewer once ----

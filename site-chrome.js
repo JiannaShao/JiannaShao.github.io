@@ -123,7 +123,9 @@
     const page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
     const PAGE_SECTION = {
       'design.html': 'portfolios', 'art-portfolio.html': 'portfolios', 'research.html': 'portfolios',
-      'project.html': 'projects', 'art.html': 'gallery'
+      'project.html': 'projects', 'art.html': 'gallery',
+      'anarchist-props.html': 'projects', 'withdrawn-pandemonium.html': 'projects', 'sketchy-secret.html': 'projects',
+      'sunpuddle.html': 'projects', 'vector-ventures.html': 'projects'
     };
     if (PAGE_SECTION[page]) {
       setCurrent(PAGE_SECTION[page]);
