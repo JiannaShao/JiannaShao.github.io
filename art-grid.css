@@ -21,7 +21,7 @@ html body .portfolio-header{
 html body .portfolio-header .ag-count{
   margin:14px 0 0;
   font-family:var(--ag-sans);
-  font-size:13px;
+  font-size:14px;
   font-weight:600;
   letter-spacing:.18em;
   text-transform:uppercase;
@@ -90,7 +90,7 @@ html body main.portfolio .artwork-info h2{
 html body main.portfolio .artwork-subtitle{
   margin:0 !important;
   font-family:var(--ag-sans);
-  font-size:13px !important;
+  font-size:14px !important;
   letter-spacing:.02em !important;
   font-weight:400 !important;
   color:var(--ag-muted) !important;
@@ -174,7 +174,7 @@ body.ag-locked{ overflow:hidden !important; }
 .ag-info .ag-index{
   margin:0 0 18px;
   font-family:var(--ag-sans);
-  font-size:12px;
+  font-size:14px;
   font-weight:600;
   letter-spacing:.2em;
   text-transform:uppercase;
@@ -205,7 +205,7 @@ body.ag-locked{ overflow:hidden !important; }
 .ag-info .ag-hint{
   margin:26px 0 0;
   font-family:var(--ag-sans);
-  font-size:12px;
+  font-size:14px;
   color:#8396a0;
 }
 
@@ -264,7 +264,7 @@ html body .art-fair{
 html body .art-fair-label{
   margin:0 0 8px;
   font-family:var(--t-cond, 'Oswald', sans-serif);
-  font-size:13px; font-weight:500; letter-spacing:.1em; text-transform:uppercase;
+  font-size:14px; font-weight:500; letter-spacing:.1em; text-transform:uppercase;
   color:var(--ag-label);
 }
 html body .art-fair h2{ margin:0 0 10px; color:var(--ag-navy) !important; }

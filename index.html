@@ -22,15 +22,16 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Jianna Shao", "url": "https://jiannashao.com/", "alumniOf": {"@type": "CollegeOrUniversity", "name": "Wesleyan University"}, "knowsAbout": ["Fine art", "Product design", "Graphic design", "Computer science", "Engineering research"], "sameAs": ["https://www.linkedin.com/in/jianna-shao-7a7360349/", "https://www.instagram.com/whenbluejayscry"]}</script>
-  <link rel="stylesheet" href="style.css?v=146">
+  <link rel="stylesheet" href="style.css?v=147">
   <link rel="stylesheet" href="site-chrome.css?v=22">
   <link rel="stylesheet" href="site-loader.css?v=20">
   <script src="site-loader.js?v=4"></script>
   <link rel="stylesheet" href="site-fonts.css?v=5">
   <link rel="stylesheet" href="site-theme.css?v=44">
   <link rel="stylesheet" href="site-dark.css?v=17">
-  <link rel="stylesheet" href="pages.css?v=1">
+  <link rel="stylesheet" href="pages.css?v=2">
   <link rel="stylesheet" href="header-bundle.css?v=14">
+  <link rel="stylesheet" href="home.css?v=1">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to the main content</a>
@@ -123,7 +124,10 @@
   </div></div>
     </section>
 
-<p class="tagline">I study computer science, art and design at Wesleyan, and make things with all three.</p>
+<div class="tagline-row">
+      <p class="tagline">I study computer science, art and design at Wesleyan. I paint, design products, 3D&nbsp;print steel with robots, and test AI that controls robot arms.</p>
+      <a class="home-btn" href="#researching"><span>See my work</span><span aria-hidden="true">&gt;</span></a>
+    </div>
 
     <section id="timeline" class="tl" aria-labelledby="tl-title">
       <div class="tl-head"><h2 id="tl-title">Timeline</h2><p class="tl-key"><span class="tl-edu">Education</span><span class="tl-work">Work</span><span class="tl-res">Research</span><span class="tl-art">Art &amp; Design</span></p></div>
@@ -144,7 +148,7 @@
       </ol>
     </section>
 
-<section id="work" class="section content">
+    <div class="content now-wrap">
       <aside class="now-roles" aria-label="Current roles">
         <p class="now-label"><span class="now-dot" aria-hidden="true"></span>Currently</p>
         <ul>
@@ -155,20 +159,59 @@
           <li><b>Undergraduate Researcher</b><span>Wesleyan University</span></li>
         </ul>
       </aside>
+    </div>
+
+    <section class="content hw-wrap" aria-labelledby="hw-title">
+      <div class="hw-card">
+        <div><p class="hw-label">HopeWell Inc. · Dec 2026 – present</p><h2 id="hw-title">AI Workflow Winter Intern</h2></div>
+        <div class="hw-text">
+          <p>I build AI skills for Microsoft Copilot that analyze operational data and check billing records, and I test the answers against known results.</p>
+          <p>From lab experiments to AI test runs, I’ve learned to design a workflow from start to finish, and I have the attention to detail to catch what doesn’t add up.</p>
+        </div>
+        <p class="hw-about"><b>What HopeWell does</b> HopeWell is a Massachusetts nonprofit, founded in 1964, that provides foster care, support for families, and services for adults with intellectual and developmental disabilities.</p>
+      </div>
+    </section>
+
+    <!-- RESEARCH — both labs in plain language -->
+    <section id="researching" class="section content rn" aria-labelledby="rn-title">
+      <div class="big-head"><h2 class="big-title" id="rn-title">Research</h2></div>
+      <div class="rn-grid">
+        <article class="rn-card">
+          <div class="rn-media"><img src="Thumbs/research-weld.jpg" alt="The welding robot laying a steel bead, with sparks flying off a bright blue arc" width="1440" height="1100" loading="lazy" decoding="async"></div>
+          <div class="rn-copy">
+            <p class="rn-label">Wesleyan University · 3D printing steel</p>
+            <h3>Predicting steel dimensions for 3D printing</h3>
+            <ul class="rn-points"><li>I research how tight curves change the width of the steel lines, called beads, that a welding robot lays down when it 3D prints.</li><li>I’ve built a model that predicts how wide the bead will be at these turns, and I’m preparing a manuscript for publication.</li></ul>
+            <a class="home-btn" href="research.html#wesleyan"><span>See the steel study</span><span aria-hidden="true">&gt;</span></a>
+          </div>
+        </article>
+        <article class="rn-card">
+          <ol class="rn-media rn-steps" aria-label="How a vision-language-action model works">
+            <li><span class="rn-pic rn-see"><img src="Thumbs/small/robot-see.jpg" alt="Camera view of a bottle, a beaker and a rack of test tubes on a table" width="480" height="480" loading="lazy" decoding="async"></span><div><b>See</b><span>A camera shows the robot the scene</span></div></li>
+            <li><span class="rn-pic rn-read"><q>Pour the beaker into a test tube</q></span><div><b>Read</b><span>A person types the goal</span></div></li>
+            <li><span class="rn-pic"><img src="Thumbs/small/robot-move.jpg" alt="The robot arm tipping the beaker over a test tube" width="480" height="480" loading="lazy" decoding="async"></span><div><b>Move</b><span>The AI moves the arm to reach it</span></div></li>
+          </ol>
+          <div class="rn-copy">
+            <p class="rn-label">Duke University · Robot AI</p>
+            <h3>Robots that reach a goal</h3>
+            <ul class="rn-points"><li>I research vision-language-action (VLA) models, the AI that lets a robot work out how to reach a goal, like picking something up and moving it or shaking a beaker.</li><li>I’ve set up a VLA model called π0.5 and gotten it running full tasks in simulation.</li></ul>
+            <a class="home-btn" href="research.html#duke"><span>See the robot AI work</span><span aria-hidden="true">&gt;</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="work" class="section content">
 
       <div class="big-head"><h2 class="big-title">Portfolios</h2></div>
       <div class="work-list">
-        <article class="work-card work-lead">
-          <a class="work-image image-design" href="design.html" data-previews="Thumbs/design-2.jpg Thumbs/design-3.jpg" tabindex="-1" aria-hidden="true"></a>
-          <div class="work-copy"><h3>Product &amp; Graphic Design</h3><p>Products, posters and merch, from paper models to a 3D-printed sound vessel.</p><a class="under-link explore-btn" href="design.html"><span>See the design work</span><span class="explore-arrow" aria-hidden="true">→</span></a></div>
+        <article class="work-card work-design">
+          <div class="work-pics"><a class="work-image image-design" href="design.html" data-previews="Thumbs/design-2.jpg Thumbs/design-3.jpg" tabindex="-1" aria-hidden="true"></a><span class="work-strip" aria-hidden="true"><img src="Thumbs/small/design-2.jpg" alt="" width="480" height="360" loading="lazy" decoding="async"><img src="Thumbs/small/design-3.jpg" alt="" width="480" height="360" loading="lazy" decoding="async"></span></div>
+          <div class="work-copy"><h3>Product &amp; Graphic Design</h3><p>Products, posters and merch, from paper models to a 3D-printed sound vessel.</p><a class="under-link explore-btn" href="design.html"><span>See the design work</span><span class="explore-arrow" aria-hidden="true">&gt;</span></a></div>
         </article>
         <article class="work-card work-art">
-          <a class="work-image image-art" href="art-portfolio.html" data-previews="Thumbs/art-nervous.jpg Thumbs/art-2.jpg?v=3" tabindex="-1" aria-hidden="true"></a>
-          <div class="work-copy"><h3>Fine Art</h3><p>Drawings, paintings and mixed media about loneliness, abandonment, beauty standards and pollution.</p><p class="work-result"><span>Solo show at Olin Library, prints sold at art fairs, published in <i>The Lavender</i></span></p><a class="under-link explore-btn" href="art-portfolio.html"><span>See the artwork</span><span class="explore-arrow" aria-hidden="true">→</span></a></div>
-        </article>
-        <article class="work-card work-research">
-          <a class="work-image image-research" href="research.html" data-previews="Thumbs/research-2.jpg Thumbs/research-genesis.jpg" tabindex="-1" aria-hidden="true"></a>
-          <div class="work-copy"><h3>Robotics Research</h3><p>I 3D print steel with a welding robot at Wesleyan and test AI models that control robot arms at Duke.</p><p class="work-result"><span>$5,000 fellowship and third place for the Spark Prize</span></p><a class="under-link explore-btn" href="research.html"><span>See the research</span><span class="explore-arrow" aria-hidden="true">→</span></a></div>
+          <div class="work-pics"><a class="work-image image-art" href="art-portfolio.html" data-previews="Thumbs/art-nervous.jpg Thumbs/art-2.jpg?v=3" tabindex="-1" aria-hidden="true"></a><span class="work-strip" aria-hidden="true"><img src="Thumbs/small/art-nervous.jpg" alt="" width="480" height="360" loading="lazy" decoding="async"><img src="Thumbs/small/art-2.jpg" alt="" width="480" height="360" loading="lazy" decoding="async"></span></div>
+          <div class="work-copy"><h3>Fine Art</h3><p>Drawings, paintings and mixed media about loneliness, abandonment, beauty standards and pollution.</p><p class="work-result"><span>Solo show at Olin Library, prints sold at art fairs, published in <i>The Lavender</i></span></p><a class="under-link explore-btn" href="art-portfolio.html"><span>See the artwork</span><span class="explore-arrow" aria-hidden="true">&gt;</span></a></div>
         </article>
       </div>
     </section>
@@ -176,17 +219,17 @@
     <section id="projects" class="section content">
       <div class="big-head"><h2 class="big-title">Projects</h2></div>
       <div class="project-grid">
-        <a class="project-box project-lead" href="sketchy-secret.html"><span class="project-thumb"><img src="Thumbs/project-game.jpg" alt="" width="1000" height="560" loading="lazy" decoding="async"></span><div class="project-copy"><h3>Game Design Projects</h3><span class="project-meta">Construct3, Godot, Clip Studio Paint</span><p>Two illustrated games: Sunpuddle, made solo, and Sketchy Secret, made with Nadine McMahon (USC).</p><span class="project-link">See the games →</span></div></a>
-        <a class="project-box" href="withdrawn-pandemonium.html"><span class="project-thumb"><img src="Thumbs/project-exhibit.jpg" alt="" width="1000" height="650" loading="lazy" decoding="async"></span><div class="project-copy"><h3>Withdrawn Pandemonium</h3><span class="project-meta">Olin Library, 2026</span><p>My solo show of eight original works, now in the library’s archive.</p><span class="project-link">See the exhibition →</span></div></a>
-        <a class="project-box" href="vector-ventures.html"><span class="project-thumb"><img src="Thumbs/project-matlab.jpg" alt="" width="1000" height="709" loading="lazy" decoding="async"></span><div class="project-copy"><h3>MATLAB Vector Ventures</h3><span class="project-meta">Intro to MATLAB final project</span><p>A three-level vector game that doubled as my calculus study tool.</p><span class="project-link">See the MATLAB game →</span></div></a>
-        <a class="project-box" href="anarchist-props.html"><span class="project-thumb"><img src="Thumbs/project-props.jpg?v=2" alt="" width="1000" height="560" loading="lazy" decoding="async"></span><div class="project-copy"><h3>Accidental Death of an Anarchist</h3><span class="project-meta">Lead Prop Designer, Spike Tape Wes, 2026</span><p>I ran the show’s props on a $150 budget and built the fake bomb and wooden hand myself.</p><span class="project-link">See the props →</span></div></a>
+        <a class="project-box project-lead" href="sketchy-secret.html"><span class="project-thumb"><img src="Thumbs/project-game.jpg" alt="" width="1000" height="560" loading="lazy" decoding="async"></span><div class="project-copy"><h3>Game Design Projects</h3><span class="project-meta">Construct3, Godot, Clip Studio Paint</span><p>Two illustrated games: Sunpuddle, made solo, and Sketchy Secret, made with Nadine McMahon (USC).</p><span class="project-link"><span>See the games</span><span aria-hidden="true">&gt;</span></span></div></a>
+        <a class="project-box" href="withdrawn-pandemonium.html"><span class="project-thumb"><img src="Thumbs/project-exhibit.jpg" alt="" width="1000" height="650" loading="lazy" decoding="async"></span><div class="project-copy"><h3>Withdrawn Pandemonium</h3><span class="project-meta">Olin Library, 2026</span><p>My solo show of eight original works, now in the library’s archive.</p><span class="project-link"><span>See the exhibition</span><span aria-hidden="true">&gt;</span></span></div></a>
+        <a class="project-box" href="vector-ventures.html"><span class="project-thumb"><img src="Thumbs/project-matlab.jpg" alt="" width="1000" height="709" loading="lazy" decoding="async"></span><div class="project-copy"><h3>MATLAB Vector Ventures</h3><span class="project-meta">Intro to MATLAB final project</span><p>A three-level vector game that doubled as my calculus study tool.</p><span class="project-link"><span>See the MATLAB game</span><span aria-hidden="true">&gt;</span></span></div></a>
+        <a class="project-box" href="anarchist-props.html"><span class="project-thumb"><img src="Thumbs/project-props.jpg?v=2" alt="" width="1000" height="560" loading="lazy" decoding="async"></span><div class="project-copy"><h3>Accidental Death of an Anarchist</h3><span class="project-meta">Lead Prop Designer, Spike Tape Wes, 2026</span><p>I ran the show’s props on a $150 budget and built the fake bomb and wooden hand myself.</p><span class="project-link"><span>See the props</span><span aria-hidden="true">&gt;</span></span></div></a>
       </div>
     </section>
 
     <section id="art" class="section content">
       <div class="big-head"><h2 class="big-title">Gallery</h2></div>
       <div class="art-grid single-art-grid">
-        <a href="art.html" class="art-card gallery gallery-doors"><span class="door door-left" aria-hidden="true"></span><span class="door-inside" aria-hidden="true"><span class="door-inside-label">Step inside →</span></span><span class="door door-right" aria-hidden="true"></span><div><small>Interactive · 3D</small><strong>My 3D Gallery Room</strong></div></a>
+        <a href="art.html" class="art-card gallery gallery-doors"><span class="door door-left" aria-hidden="true"></span><span class="door-inside" aria-hidden="true"><span class="door-inside-label">Step inside &gt;</span></span><span class="door door-right" aria-hidden="true"></span><div><small>Interactive · 3D</small><strong>My 3D Gallery Room</strong></div></a>
       </div>
     </section>
 
@@ -235,13 +278,20 @@
 
     <section id="contact" class="contact-section">
       <div class="content big-head"><h2 class="big-title">Contact</h2></div>
-      <div class="content contact-grid"><div><p>I'm always interested in collaboration and work opportunities.</p><div class="contact-actions"><button type="button" class="contact-action" id="copy-email" data-email="bluejjay25@gmail.com"><span class="contact-action-label">Copy email</span></button><a class="contact-action" href="Resume.pdf?v=4" download="Jianna-Shao-Resume.pdf">Download resume (PDF)</a></div></div><div class="contact-links"><a href="https://linkedin.com/in/jianna-shao-7a7360349/" target="_blank" rel="noopener"><span>LinkedIn</span><b>jianna-shao →</b></a><a href="mailto:bluejjay25@gmail.com"><span>Email</span><b>bluejjay25@gmail.com →</b></a><a href="https://instagram.com/whenbluejayscry" target="_blank" rel="noopener"><span>Instagram</span><b>@whenbluejayscry →</b></a></div></div>
+      <div class="content contact-card">
+        <p>I’m always interested in collaboration and work opportunities.</p>
+        <div class="contact-links">
+          <div class="contact-row"><a href="mailto:bluejjay25@gmail.com"><span>Email</span><b>bluejjay25@gmail.com</b></a><button type="button" class="contact-action" id="copy-email" data-email="bluejjay25@gmail.com" aria-label="Copy my email address"><span class="contact-action-label">Copy</span></button></div>
+          <a href="https://linkedin.com/in/jianna-shao-7a7360349/" target="_blank" rel="noopener"><span>LinkedIn</span><b>jianna-shao &gt;</b></a>
+          <a href="https://instagram.com/whenbluejayscry" target="_blank" rel="noopener"><span>Instagram</span><b>@whenbluejayscry &gt;</b></a>
+        </div>
+      </div>
     </section>
   </main>
 
   <footer><div class="content"><span>Jianna Shao</span><span>© 2026</span></div></footer>
   <script src="header-mat.js?v=3"></script>
-  <script src="script.js?v=157"></script>
+  <script src="script.js?v=158"></script>
   <script src="site-chrome.js?v=7"></script>
 </body>
 </html>

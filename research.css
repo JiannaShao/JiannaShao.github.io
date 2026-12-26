@@ -96,7 +96,7 @@ body {
 
 .eyebrow {
     color:var(--turquoise);
-    font-size: 13px;
+    font-size:14px;
     letter-spacing: 2px;
     margin-bottom: 25px;
 }
@@ -133,7 +133,7 @@ h1 {
 
 .section-label {
     color:var(--turquoise);
-    font-size: 12px;
+    font-size:14px;
     letter-spacing: 2px;
     font-weight: bold;
     margin-bottom: 40px;
@@ -190,7 +190,7 @@ h2 {
 
 .process-item span {
     color:var(--turquoise);
-    font-size: 13px;
+    font-size:14px;
     letter-spacing: 1px;
 }
 
@@ -235,7 +235,7 @@ h2 {
 
 figcaption {
     margin-top: 12px;
-    font-size: 13px;
+    font-size:14px;
     line-height: 1.5;
 }
 
@@ -254,7 +254,7 @@ figcaption {
 
 .note {
     margin-top: 50px;
-    font-size: 13px;
+    font-size:14px;
     font-style: italic;
     max-width: 600px;
 }
@@ -318,7 +318,7 @@ figcaption {
 
 .output > span {
     color:var(--turquoise);
-    font-size: 12px;
+    font-size:14px;
     letter-spacing: 1px;
     text-transform: uppercase;
 }
@@ -882,7 +882,7 @@ p{
     font-family:'Work Sans',Arial,sans-serif !important;
     font-size:17px !important;
     line-height:1.7 !important;
-    font-weight:300 !important;
+    font-weight:400 !important;
 }
 
 .section h2{
@@ -897,7 +897,7 @@ p{
     font-family:'Work Sans',Arial,sans-serif !important;
     font-size:15px !important;
     line-height:1.75 !important;
-    font-weight:300 !important;
+    font-weight:400 !important;
 }
 
 .process-item h3{
@@ -910,7 +910,7 @@ p{
     color:var(--t-muted) !important;
     font-size:15px !important;
     line-height:1.75 !important;
-    font-weight:300 !important;
+    font-weight:400 !important;
 }
 
 .process-item span,
@@ -923,16 +923,16 @@ p{
 
 figcaption{
     color:var(--t-muted) !important;
-    font-size:13px !important;
+    font-size:14px !important;
     line-height:1.5 !important;
-    font-weight:300 !important;
+    font-weight:400 !important;
 }
 
 .note{
     color:var(--t-muted) !important;
-    font-size:13px !important;
+    font-size:14px !important;
     line-height:1.6 !important;
-    font-weight:300 !important;
+    font-weight:400 !important;
 }
 
 .output h3{

@@ -14,6 +14,7 @@
   /* FEATURED PORTFOLIOS: hovering a card fades through a few more images */
   const reduceMotionPrefs = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('.work-image[data-previews]').forEach((card) => {
+    if (!window.matchMedia('(hover: hover)').matches) return;   // touch screens get the still strip instead
     const srcs = card.dataset.previews.split(/\s+/).filter(Boolean);
     if (!srcs.length) return;
     const layers = srcs.map((src) => {
@@ -66,7 +67,7 @@
       copyBtn.classList.add('is-copied');
       clearTimeout(copyBtn._t);
       copyBtn._t = setTimeout(() => {
-        label.textContent = 'Copy email';
+        label.textContent = 'Copy';
         copyBtn.classList.remove('is-copied');
       }, 1800);
     };
